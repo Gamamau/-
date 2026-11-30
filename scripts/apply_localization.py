@@ -149,6 +149,7 @@ PATCHES = {
          'const std::string caption = tr("TimeMenu.TimeOptions", "Time Options");', 1),
     ],
     "EnhancedNativeTrainer/src/features/anims.cpp": [
+        ('char* caption;', 'std::string caption;', 1),
         ('caption = "Facial Anims";',
          'caption = tr("AnimsMenu.FacialAnims", "Facial Anims");', 1),
         ('caption = "Player Anims";',
