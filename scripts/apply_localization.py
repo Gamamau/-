@@ -1774,8 +1774,8 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/speed_altitude.cpp"
     1,
 ))
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/speed_altitude.cpp", []).append((
-    '''ss << "\nALT:     " << floor(player_coords.z * 1) / 1;''',
-    '''ss << "\n" << tr("SpeedAltitude.AltitudeLabel", "ALT") << ":     " << floor(player_coords.z * 1) / 1;''',
+    r'''ss << "\nALT:     " << floor(player_coords.z * 1) / 1;''',
+    r'''ss << "\n" << tr("SpeedAltitude.AltitudeLabel", "ALT") << ":     " << floor(player_coords.z * 1) / 1;''',
     2,
 ))
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/speed_altitude.cpp", []).append((
