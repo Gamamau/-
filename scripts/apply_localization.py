@@ -585,7 +585,6 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Shirt/Jacket", "SkinsMenu.ShirtJacket"},
 		{"Hats/Masks/Helmets", "SkinsMenu.HatsMasksHelmets"},
 		{"Glasses", "SkinsMenu.Glasses"},
-		{"Earrings", "SkinsMenu.Earrings"},
 		{"Available Textures", "SkinsMenu.AvailableTextures"},
 		{"Available Drawables", "SkinsMenu.AvailableDrawables"},
 		{"Skin Details", "SkinsMenu.SkinDetails"},
@@ -2409,6 +2408,21 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.h", []).ap
     1,
 ))
 
+
+
+# Keep the skin component label translated at its source, rather than in the
+# generic caption map. This prevents the Object Spawner prop named "Earrings"
+# from being translated by the shared menu renderer.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/skins.cpp", []).append((
+    ```return "Earrings";```,
+    ```return tr("SkinsMenu.Earrings", "Earrings");```,
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/bodyguards.cpp", []).append((
+    ```return "Earrings";```,
+    ```return tr("SkinsMenu.Earrings", "Earrings");```,
+    1,
+))
 
 
 for _relative, _items in EXTRA_PATCHES.items():
