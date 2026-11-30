@@ -1438,6 +1438,10 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Yulemonster", "SkinsMenu.ModelYulemonster"},
 		{"Mode 1", "Common.Mode1"},
 		{"Mode 2", "Common.Mode2"},
+		{"Mistress", "SkinsMenu.ModelMistress"},
+		{"Tatoo", "SkinsMenu.ModelTatoo"},
+		{"Tatoocust", "SkinsMenu.ModelTatoocust"},
+		{"VIP Charter Pilot", "SkinsMenu.ModelVIPCharterPilot"},
 	};
 	auto it = menuTextKeys.find(englishText);
 	if(it != menuTextKeys.end()){
