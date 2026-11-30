@@ -1678,3 +1678,123 @@ prop_bikerack_1a	Велопарковка
 prop_busstop_02	Навес автобусной остановки №1
 prop_busstop_04	Навес автобусной остановки №2
 prop_busstop_05	Навес автобусной остановки №3
+prop_bus_stop_sign	Знак автобусной остановки
+prop_parkingpay	Автомат выдачи талонов у шлагбаума парковки
+prop_xmas_ext	Городская новогодняя ёлка
+prop_elecbox_08	Электрический шкаф №1
+prop_elecbox_09	Электрический шкаф №2
+prop_elecbox_11	Электрический шкаф №3
+prop_elecbox_01a	Электрический шкаф №4
+prop_elecbox_02b	Электрический шкаф №6
+prop_elecbox_04a	Электрический шкаф №7
+prop_elecbox_05a	Электрический шкаф №8
+prop_elecbox_06a	Электрический шкаф №9
+prop_elecbox_07a	Электрический шкаф №10
+prop_fire_hydrant_1	Пожарный гидрант №1
+prop_fire_hydrant_2	Пожарный гидрант №2
+prop_fire_hydrant_4	Пожарный гидрант №3
+prop_gumball_01	Автомат с жевательной резинкой №1
+prop_gumball_02	Автомат с жевательной резинкой №2
+prop_gumball_03	Автомат с жевательной резинкой №3
+prop_snow_light_01	Фонарный столб (заснеженный)
+prop_start_gate_01	Стартовая арка марафона №1
+prop_news_disp_01a	Газетный автомат №1
+prop_news_disp_02a	Газетный автомат №2
+prop_news_disp_02b	Газетный автомат №4
+prop_news_disp_02c	Газетный автомат №5
+prop_news_disp_02e	Газетный автомат №7
+prop_news_disp_03a	Газетный автомат №8
+prop_news_disp_03c	Газетный автомат №9
+prop_news_disp_05a	Газетный автомат №10
+prop_news_disp_06a	Газетный автомат №11
+prop_oldlight_01a	Старый уличный фонарь
+prop_oldlight_01c	Верхняя часть старого уличного фонаря
+prop_oldlight_01b	Верхняя часть старого фонаря с крюком
+prop_snow_oldlight_01b	Уличный фонарь (заснеженный)
+prop_parking_hut_2b	Пост парковщика
+prop_parknmeter_01	Паркомат №1
+prop_parknmeter_02	Паркомат №2
+prop_phonebox_01b	Телефонная будка №1
+prop_phonebox_03	Телефонная будка №4
+prop_phonebox_04	Телефонная будка №5
+prop_phonebox_01a	Телефонная будка №6
+prop_postbox_01a	Почтовый ящик №1
+prop_postbox_ss_01a	Почтовый ящик №2
+prop_streetlight_02	Уличный фонарь №1
+prop_streetlight_03	Уличный фонарь №2
+prop_streetlight_04	Уличный фонарь №3
+prop_streetlight_05	Уличный фонарь №4
+prop_streetlight_06	Уличный фонарь №5
+prop_streetlight_08	Уличный фонарь №6
+prop_streetlight_09	Уличный фонарь №7
+prop_streetlight_10	Уличный фонарь №8
+prop_streetlight_11b	Уличный фонарь №10
+prop_streetlight_11c	Уличный фонарь №11
+prop_streetlight_12a	Уличный фонарь №12
+prop_streetlight_12b	Уличный фонарь №13
+prop_streetlight_14a	Уличный фонарь №14
+prop_streetlight_15a	Уличный фонарь №15
+prop_streetlight_16a	Уличный фонарь №16
+prop_streetlight_01b	Уличный фонарь №17
+prop_streetlight_03b	Уличный фонарь №18
+prop_streetlight_03c	Уличный фонарь №19
+prop_streetlight_03e	Уличный фонарь №20
+prop_streetlight_07a	Уличный фонарь №21
+prop_streetlight_07b	Уличный фонарь №22
+prop_streetlight_05_b	Уличный фонарь №23
+prop_streetlight_01	Уличный фонарь №24
+prop_streetlight_03d	Уличный фонарь №25
+prop_snow_streetlight_09	Уличный фонарь (заснеженный) №1
+prop_snow_wall_light_09a	Уличный фонарь (заснеженный) №2
+prop_telescope	Туристический телескоп №1
+prop_telescope_01	Туристический телескоп №2
+prop_arm_wrestle_01	Стол для армрестлинга
+p_hw1_22_table_s	Яркая зелёная анимированная накладка на стол
+prop_chateau_table_01	Стол в стиле шато
+prop_table_para_comb_01	Стол с зонтом у кофейни
+prop_t_coffe_table	Журнальный столик
+prop_t_coffe_table_02	Стеклянный журнальный столик
+prop_lectern_01	Трибуна для выступлений
+prop_fbi3_coffee_table	Офисный журнальный столик
+prop_table_para_comb_05	Стол для пикника с зонтом
+prop_table_para_comb_02	Стол с зонтом №1
+prop_table_para_comb_03	Стол с зонтом №2
+prop_patio_lounger1_table	Столик у шезлонга
+prop_picnictable_01	Стол для пикника
+prop_protest_table_01	Стол протестующих
+prop_proxy_chateau_table	Макет стола в стиле шато
+prop_table_08	Стол №1
+prop_table_07	Стол №3
+prop_table_03	Стол №3
+prop_table_04	Стол №4
+prop_table_05	Стол №5
+prop_table_06	Стол №6
+prop_table_05_chr	Стол №7
+prop_table_06_chr	Стол №8
+prop_table_08_chr	Стол №9
+prop_table_08_side	Стол №10
+prop_table_03b	Стол №12
+prop_ld_farm_table02	Стол с едой и пивом
+prop_table_para_comb_04	Стол с зонтом
+prop_ld_farm_table01	Стол с телевизором
+prop_ven_market_table1	Стол на рынке Венеции
+prop_yacht_table_01	Стол на яхте №1
+prop_yacht_table_02	Стол на яхте №2
+prop_yacht_table_03	Стол на яхте №3
+prop_tool_adjspanner	Разводной ключ
+prop_tool_blowtorch	Паяльная лампа
+prop_bonesaw	Костная пила
+prop_tool_broom	Метла №1
+prop_bucket_01a	Ведро №1
+prop_buckets_02	Вёдра
+prop_tool_cable01	Катушка кабеля №1
+prop_tool_consaw	Бензорез
+prop_cranial_saw	Краниотомическая пила
+prop_ld_crocclips02	Зажим «крокодил» (минус)
+prop_ld_crocclips01	Зажим «крокодил» (плюс)
+prop_ing_crowbar	Лом
+prop_tool_drill	Дрель
+prop_ear_defenders_01	Противошумные наушники
+prop_ld_fireaxe	Пожарный топор
+prop_f_duster_01_s	Швабра для пола №1
+prop_floor_duster_01	Швабра для пола №3
