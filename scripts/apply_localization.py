@@ -60,6 +60,8 @@ PATCHES = {
          "draw_generic_menu<int>(menuItems, nullptr, tr(\"MiscMenu.PlayScriptedMusic\", \"Play Scripted Music\"), onconfirm_misc_musicevent_menu, nullptr, nullptr, nullptr);", 1),
         ("draw_generic_menu<int>(menuItems, nullptr, \"Freeze Radio to Station\", onconfirm_misc_freezeradio_menu, nullptr, nullptr, nullptr);",
          "draw_generic_menu<int>(menuItems, nullptr, tr(\"MiscMenu.FreezeRadioToStation\", \"Freeze Radio to Station\"), onconfirm_misc_freezeradio_menu, nullptr, nullptr, nullptr);", 1),
+        ('const std::string caption = "Miscellaneous Options";',
+         'const std::string caption = tr("MiscMenu.MiscellaneousOptions", "Miscellaneous Options");', 1),
         ('const std::string caption = "Trainer Options";',
          'const std::string caption = tr("MiscMenu.TrainerOptions", "Trainer Options");', 1),
         ('const std::string caption = "Airbrake Menu Options";',
