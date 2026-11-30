@@ -478,3 +478,123 @@ prop_sluicegatel	Шлюзовые ворота (левая секция)
 prop_sm_27_gate	Малые ворота №27 (вариант 1)
 prop_sm_27_gate_02	Малые ворота №27 (вариант 2)
 prop_sm_27_gate_04	Малые ворота №27 (вариант 4)
+prop_balcony_glass_02	Балконное стекло №2
+prop_ball_box	Коробка пляжных мячей
+prop_break_skylight_01	Разбиваемый световой люк
+prop_ch1_02_glass_02	Стекло Ch1 №2
+prop_cs6_04_glass	Стекло CS6 04
+prop_dealer_win_01	Окно дилера №1
+prop_dealer_win_02	Окно дилера №2
+prop_fib_broken_window	Разбитое окно FIB
+prop_fib_broken_window_3	Разбитое окно FIB с жалюзи №2
+prop_glass_panel_01	Стеклянная панель №1
+prop_glass_panel_03	Стеклянная панель №3
+prop_glass_panel_04	Стеклянная панель №4
+prop_glass_panel_07	Стеклянная панель №7
+prop_rcyl_win_01	Окно RCYL №1
+prop_rcyl_win_02	Окно RCYL №2
+prop_rcyl_win_03	Окно RCYL №3
+prop_win_trailer_ld	Прямоугольное стекло
+prop_showroom_glass_1	Стекло автосалона №1
+prop_showroom_glass_2	Стекло автосалона №2
+prop_golf_ball	Мяч для гольфа №1
+prop_golf_ball_tee	Подставка для мяча для гольфа
+prop_golf_driver	Драйвер для гольфа
+prop_golfflag	Флаг для гольфа
+prop_golf_iron_01	Айрон для гольфа
+prop_golf_marker_01	Маркер для гольфа
+prop_golf_pitcher_01	Клюшка для гольфа (питчер)
+prop_golf_putter_01	Паттер для гольфа
+prop_glf_roller	Каток для гольф-поля
+prop_glf_spreader	Разбрасыватель для гольф-поля
+prop_golf_tee	Подставка для мяча для гольфа
+prop_golf_wood_01	Вуд для гольфа
+prop_coffin_02	Гроб №1
+prop_coffin_02b	Гроб №2
+prop_coffin_01	Гроб №3
+prop_prlg_gravestone_01a	Надгробие Северного Янктона №1
+prop_prlg_gravestone_02a	Надгробие Северного Янктона №2
+prop_prlg_gravestone_03a	Надгробие Северного Янктона №3
+prop_prlg_gravestone_04a	Надгробие Северного Янктона №4
+prop_prlg_gravestone_05a	Надгробие Северного Янктона №5
+test_prop_gravestones_01a	Тестовое надгробие №1A
+test_prop_gravestones_02a	Тестовое надгробие №2A
+prop_j_heist_pic_02	Фото ограбления ювелирного магазина №2
+prop_j_heist_pic_04	Фото ограбления ювелирного магазина №4
+prop_ped_pic_01	Фото прохожего №1
+prop_ped_pic_02	Фото прохожего №2
+prop_ped_pic_03	Фото прохожего №3
+prop_ped_pic_04	Фото прохожего №4
+prop_ped_pic_05	Фото прохожего №5
+prop_ped_pic_06	Фото прохожего №6
+prop_ped_pic_07	Фото прохожего №7
+prop_ped_pic_08	Фото прохожего №8
+prop_cs_planning_photo	Фото плана ограбления
+prop_postit_drive	Стикер «Водитель»
+prop_postit_gun	Стикер «Оружие»
+prop_postit_it	Стикер «Техника»
+prop_postit_lock	Стикер «Замок»
+prop_blox_spray	Спрей Blox
+prop_xmas_tree_int	Новогодняя ёлка
+prop_clothes_rail_01	Вешалка для одежды
+prop_clothes_tub_01	Корзина для белья
+prop_detergent_01a	Моющее средство №1
+prop_ducktape_01	Клейкая лента
+prop_cs_ironing_board	Гладильная доска №1
+v_ret_fh_ironbrd	Гладильная доска №2
+prop_cs_mop_s	Швабра
+prop_cs_mopbucket_01	Ведро для швабры №1
+prop_rag_01	Тряпка
+v_ret_247_soappowder2	Стиральный порошок
+prop_iron_01	Паровой утюг
+prop_washing_basket_01	Корзина для белья
+v_ret_fh_washmach	Стиральная машина
+prop_basejump_target_01	Мишень для бейсджампинга
+prop_mp_base_marker	Базовая метка
+prop_mp_boost_01	Ускорение
+prop_mp_cant_place_lrg	Нельзя разместить (большой объект)
+prop_mp_cant_place_sm	Нельзя разместить (маленький объект)
+prop_mp_placement_maxd	Ошибка
+prop_start_finish_line_01	Финишная черта
+prop_quad_grid_line	Финишная черта (в 4 раза шире)
+prop_mk_arrow_flat	Плоская стрелка
+prop_mp_max_out_lrg	Достигнут максимум (большой объект)
+prop_mp_max_out_sm	Достигнут максимум (маленький объект)
+prop_mp_num_0	Число 0
+prop_mp_num_1	Число 1
+prop_mp_num_2	Число 2
+prop_mp_num_3	Число 3
+prop_mp_num_4	Число 4
+prop_mp_num_5	Число 5
+prop_mp_num_6	Число 6
+prop_mp_num_7	Число 7
+prop_mp_num_8	Число 8
+prop_mp_num_9	Число 9
+prop_mp_solid_ring	Простое кольцо
+prop_mk_plane	Значок самолёта
+prop_mp_pointer_ring	Кольцо-указатель
+prop_mp_repair_01	Синий значок ремонта
+prop_mp_respawn_02	Возрождение
+prop_mp_arrow_ring	Кольцо со стрелками
+prop_mp_rocket_01	Ракета
+prop_mp_icon_shad_lrg	Большая тень
+prop_mp_icon_shad_sm	Маленькая тень
+prop_mp_spike_01	Шип
+prop_bread_rack_01	Стеллаж для хлеба в пекарне
+p_beefsplitter_s	Машина для разделки говядины
+prop_biotech_store	Биотехнологическая установка
+prop_drug_bottle	Бутылка с химикатом
+prop_chem_vial_02	Флакон с химикатом №1
+prop_drug_erlenmeyer	Коническая колба
+prop_crane_01_truck1	Автокран №1
+prop_dog_cage_01	Клетка для собак №1
+prop_gaffer_arm_bind	Крепление для осветительного оборудования B
+prop_gaffer_leg_bind	Опора для осветительного оборудования B
+prop_gaffer_tape	Рулон тканевой ленты
+prop_gaffer_tape_strip	Полоса тканевой ленты
+prop_gascage01	Клетка для газовых баллонов
+prop_gascyl_01a	Газовый баллон №1
+prop_gascyl_02a	Газовый баллон №2
+prop_gascyl_02b	Газовый баллон №3
+prop_gascyl_03a	Газовый баллон №4
+prop_gascyl_03b	Газовый баллон №5
