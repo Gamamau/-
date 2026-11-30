@@ -2082,6 +2082,102 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).ext
          '''\t\treturn tr("PropsMenu.ExplosionLargeFireball4", "Large Fireball #4");''', 1),
 ])
 
+
+# Vehicle stats widget sizing: 16 independent steps from 50% to 200% in 10% increments.
+# The selected index is stored in ent_customization.ini and defaults to 100% (index 5).
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.h", []).append((
+    '''void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage);''',
+    '''void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage);
+extern int vehicleStatsWidgetScaleIndex;''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).extend([
+    ('''#include "vehicles.h"''',
+     '''#include "vehicles.h"
+#include "..\\\\io\\\\keyboard.h"''', 1),
+    ('''int curr_c_pos = -1;''',
+     '''int curr_c_pos = -1;
+
+// 0..15 maps to 0.5x..2.0x; index 5 preserves the current 1.0x widget size.
+int vehicleStatsWidgetScaleIndex = 5;''', 1),
+    ('''float desiredWidth = 256.0f / (float) screen_w; // Matches draw_ingame_sprite's fixed 256px preview image width, so the two read as one widget.''',
+     '''float desiredWidth = (256.0f / (float) screen_w) * (0.5f + (vehicleStatsWidgetScaleIndex * 0.1f)); // Independent widget scale; 1.0x keeps the original calibrated size.''', 1),
+])
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
+    '''const std::vector<std::string> MENU_SCALE_CAPTIONS = captionsOf(MENU_SCALE_OPTIONS);''',
+    '''const std::vector<std::string> MENU_SCALE_CAPTIONS = captionsOf(MENU_SCALE_OPTIONS);
+// Vehicle stats widget scale is independent of the overall menu scale.
+const std::vector<std::string> VEHICLE_STATS_WIDGET_SCALE_CAPTIONS{
+    "50%", "60%", "70%", "80%", "90%", "100%", "110%", "120%",
+    "130%", "140%", "150%", "160%", "170%", "180%", "190%", "200%"
+};''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/misc.h", []).append((
+    '''void onchange_misc_menuscale_index(int value, SelectFromListMenuItem* source);''',
+    '''void onchange_misc_menuscale_index(int value, SelectFromListMenuItem* source);
+void onchange_misc_vehicle_stats_widget_scale_index(int value, SelectFromListMenuItem* source);''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/misc.cpp", []).extend([
+    ('''void onchange_misc_menuscale_index(int value, SelectFromListMenuItem* source) {
+\tMenuScaleIndex = value;
+}''',
+     '''void onchange_misc_menuscale_index(int value, SelectFromListMenuItem* source) {
+\tMenuScaleIndex = value;
+}
+
+void onchange_misc_vehicle_stats_widget_scale_index(int value, SelectFromListMenuItem* source) {
+\tvehicleStatsWidgetScaleIndex = max(0, min(15, value));
+\twrite_config_ini_file();
+}''', 1),
+    ('''listItem->value = MenuScaleIndex;
+\tmenuItems.push_back(listItem);''',
+     '''listItem->value = MenuScaleIndex;
+\tmenuItems.push_back(listItem);
+
+\tlistItem = new SelectFromListMenuItem(&VEHICLE_STATS_WIDGET_SCALE_CAPTIONS, onchange_misc_vehicle_stats_widget_scale_index);
+\tlistItem->wrap = false;
+\tlistItem->caption = tr("MiscMenu.VehicleStatsWidgetScale", "Vehicle Stats Widget Scale");
+\tlistItem->value = vehicleStatsWidgetScaleIndex;
+\tmenuItems.push_back(listItem);''', 1),
+])
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/config_io.cpp", []).extend([
+    ('''#include "..\\\\features\\\\fuel.h"''',
+     '''#include "..\\\\features\\\\fuel.h"
+#include "..\\\\features\\\\vehicles.h"''', 1),
+    ('''if(notexist){
+\t\twrite_text_to_log_file("INI file does not exist.\\\\nUsing default settings.\\\\nINI file will be created upon saving in-game.");
+\t\treturn;
+\t}
+
+\tfor(int a = 0; a < ENTColor::colsVarsNum; a++){''',
+     '''if(notexist){
+\t\twrite_text_to_log_file("INI file does not exist.\\\\nUsing default settings.\\\\nINI file will be created upon saving in-game.");
+\t\treturn;
+\t}
+
+\tvehicleStatsWidgetScaleIndex = GetPrivateProfileInt("VehicleStats", "WidgetScaleIndex", 5, file);
+\tvehicleStatsWidgetScaleIndex = max(0, min(15, vehicleStatsWidgetScaleIndex));
+
+\tfor(int a = 0; a < ENTColor::colsVarsNum; a++){''', 1),
+    ('''for(int a = 0; a < ENTColor::colsVarsNum; a++){
+\t\tfor(int b = 0; b < 4; b++){
+\t\t\tWritePrivateProfileString(sectionMenuColor, (ENTColor::colsVarsReverse.at(a) + tmpk[b]).c_str(), std::to_string(ENTColor::colsMenu[a].rgba[b]).c_str(), file);
+\t\t}
+\t}
+
+\tif(notexist){''',
+     '''for(int a = 0; a < ENTColor::colsVarsNum; a++){
+\t\tfor(int b = 0; b < 4; b++){
+\t\t\tWritePrivateProfileString(sectionMenuColor, (ENTColor::colsVarsReverse.at(a) + tmpk[b]).c_str(), std::to_string(ENTColor::colsMenu[a].rgba[b]).c_str(), file);
+\t\t}
+\t}
+\tWritePrivateProfileString("VehicleStats", "WidgetScaleIndex", std::to_string(max(0, min(15, vehicleStatsWidgetScaleIndex))).c_str(), file);
+
+\tif(notexist){''', 1),
+])
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
