@@ -591,6 +591,8 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Available Textures", "SkinsMenu.AvailableTextures"},
 		{"Available Drawables", "SkinsMenu.AvailableDrawables"},
 		{"Skin Details", "SkinsMenu.SkinDetails"},
+		{"Time Settings", "TimeMenu.TimeSettings"},
+		{"Set Time To ", "TimeMenu.SetTimeTo"},
 		{"Choose Tire Smoke Color", "VehModMenu.ChooseTireSmokeColor"},
 		{"Choose Dash Color", "VehModMenu.ChooseDashColor"},
 		{"Choose Trim Color", "VehModMenu.ChooseTrimColor"},
