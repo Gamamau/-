@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - localization-visible-ui
     paths:
       - "translation.ini"
       - "scripts/apply_localization.py"

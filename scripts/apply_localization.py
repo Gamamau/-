@@ -2322,6 +2322,25 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/neonlightsmenu.cpp"
 
 
 
+# Localize date-change status text and the numeric vehicle-spawn prompt.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    ```ss << "Date is now: " << get_day_of_game_week() << " ";```,
+    ```ss << tr("TimeMenu.CurrentDatePrefix", "Current date: ") << tr_menu_text(get_day_of_game_week()) << " ";```,
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    ```ss << "Date is now " << get_day_of_game_week() << " ";```,
+    ```ss << tr("TimeMenu.CurrentDatePrefix", "Current date: ") << tr_menu_text(get_day_of_game_week()) << " ";```,
+    2,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).append((
+    ```set_status_text_centre_screen("\\n N: " + veh_to_spawn);```,
+    ```set_status_text_centre_screen("\\n " + tr("VehicleMenu.NumberPrefix", "N: ") + veh_to_spawn);```,
+    1,
+))
+
+
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
