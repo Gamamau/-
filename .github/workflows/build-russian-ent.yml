@@ -64,6 +64,9 @@ jobs:
 
           Copy-Item $builtAsi "$staging/EnhancedNativeTrainer.asi"
           Copy-Item "translation-project/translation_full.ini" "$staging/Enhanced Native Trainer/translation.ini"
+          if (Test-Path "ent-source/EnhancedNativeTrainer/Documents/previews") {
+            Copy-Item "ent-source/EnhancedNativeTrainer/Documents/previews" -Destination "$staging/Enhanced Native Trainer/previews" -Recurse
+          }
           if (Test-Path "ent-source/EnhancedNativeTrainer/Documents/ent-config.xml") {
             Copy-Item "ent-source/EnhancedNativeTrainer/Documents/ent-config.xml" "$staging/Enhanced Native Trainer/ent-config.xml"
           }
