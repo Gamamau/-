@@ -916,6 +916,34 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/paintmenu.cpp", [])
     1,
 ))
 
+# Localize the custom Windows file-dialog filter caption.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/file_dialog.cpp", []).append((
+    """#include "file_dialog.h" """,
+    """#include "file_dialog.h"
+#include "../io/translation.h" """,
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/file_dialog.cpp", []).append((
+    r"""ofn.lpstrFilter = "ENT XML Files\0*.XML\0\0";""",
+    r"""std::string fileFilter = tr("Common.ENTXMLFiles", "ENT XML Files");
+    fileFilter.push_back('\0');
+    fileFilter += "*.XML";
+    fileFilter.push_back('\0');
+    fileFilter.push_back('\0');
+    ofn.lpstrFilter = fileFilter.c_str();""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/file_dialog.cpp", []).append((
+    r"""sfn.lpstrFilter = "ENT XML Files\0*.XML\0\0";""",
+    r"""std::string fileFilter = tr("Common.ENTXMLFiles", "ENT XML Files");
+    fileFilter.push_back('\0');
+    fileFilter += "*.XML";
+    fileFilter.push_back('\0');
+    fileFilter.push_back('\0');
+    sfn.lpstrFilter = fileFilter.c_str();""",
+    1,
+))
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
