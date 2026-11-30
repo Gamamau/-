@@ -337,6 +337,8 @@ EXTRA_PATCHES = {
          '''\tdraw_generic_menu<int>(menuItems, &explosionSelection, tr("PropsMenu.Explosions", "Explosions"), onconfirm_prop_explosion, NULL, NULL, NULL);''', 1),
         ('''\t\tdraw_generic_menu<int>(menuItems, 0, "Saved Object Sets", onconfirm_savedprops_menu, NULL, NULL, props_save_slots_menu_interrupt);''',
          '''\t\tdraw_generic_menu<int>(menuItems, 0, tr("PropsMenu.SavedObjectSets", "Saved Object Sets"), onconfirm_savedprops_menu, NULL, NULL, props_save_slots_menu_interrupt);''', 1),
+        ('''		item->caption = prop.label;''',
+         '''		item->caption = tr(std::string("PropsMenu.Prop.") + prop.model, prop.label);''', 1),
     ],
     "EnhancedNativeTrainer/src/features/skins.cpp": [
         ('''\tdraw_generic_menu<int>(menuItems, &currentTexture, "Available Textures", onconfirm_skinchanger_texture_menu, onhighlight_skinchanger_texture_menu, onexit_skinchanger_texture_menu);''',
