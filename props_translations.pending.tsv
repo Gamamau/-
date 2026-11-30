@@ -1558,3 +1558,123 @@ prop_pharm_sign_01	Вывеска аптеки
 prop_cs_protest_sign_01	Плакат протеста №1
 prop_protest_sign_01	Плакат протеста №3
 prop_cs_protest_sign_03	Плакат протеста №5
+prop_cs_protest_sign_04a	Плакат протеста №6
+prop_cs_protest_sign_04b	Плакат протеста №7
+prop_06_sig1_a	Предупреждающий знак №1
+prop_06_sig1_b	Предупреждающий знак №2
+prop_06_sig1_d	Предупреждающий знак №3
+prop_06_sig1_h	Предупреждающий знак №4
+prop_06_sig1_i	Предупреждающий знак №5
+prop_06_sig1_j	Предупреждающий знак №6
+prop_06_sig1_k	Предупреждающий знак №7
+prop_06_sig1_l	Предупреждающий знак №8
+prop_06_sig1_m	Предупреждающий знак №9
+prop_consign_01b	Предупреждающий знак №10
+prop_afsign_amun	Штендер «Ammu-Nation»
+prop_afsign_vbike	Штендер «Прокат велосипедов»
+prop_shopsign_01	Штендер «ECola»
+prop_sign_sec_01	Знак охраны №1
+prop_sign_sec_02	Знак охраны №2
+prop_sign_sec_03	Знак охраны №3
+prop_sign_sec_04	Знак охраны №4
+prop_sign_sec_05	Знак охраны №5
+prop_sign_sec_06	Знак охраны №6
+prop_valet_02	Знак парковки с обслуживанием
+prop_valet_04	Знак «Остановитесь здесь» для парковщика
+prop_valet_01	Табличка «Спасибо» от парковщика
+prop_venice_board_01	Рекламный щит Венеции №1
+prop_venice_board_02	Рекламный щит Венеции №2
+prop_venice_board_03	Рекламный щит Венеции №3
+prop_venice_sign_19	Вывеска «Фастфуд» на пляже Венеции
+prop_venice_sign_02	Вывеска «Мороженое» на пляже Венеции
+prop_venice_sign_06	Вывеска «Натуральные товары» на пляже Венеции
+prop_venice_sign_04	Вывеска «Пирсинг» на пляже Венеции
+prop_venice_sign_07	Вывеска «Магазин трубок» на пляже Венеции
+prop_venice_sign_05	Вывеска «Пицца» на пляже Венеции
+prop_venice_sign_03	Вывеска «Распродажа» на пляже Венеции
+prop_venice_sign_08	Вывеска «Скейтборды и велосипеды» на пляже Венеции
+prop_venice_sign_01	Вывеска «Татуировки» на пляже Венеции
+prop_venice_sign_10	Вывеска Венеции №1
+prop_venice_sign_11	Вывеска Венеции №2
+prop_venice_sign_12	Вывеска Венеции №3
+prop_venice_sign_14	Вывеска Венеции №4
+prop_venice_sign_15	Вывеска Венеции №5
+prop_venice_sign_16	Вывеска Венеции №6
+prop_venice_sign_17	Вывеска Венеции №7
+prop_venice_sign_09	Вывеска Венеции №8
+prop_air_hoc_paddle_01	Клюшка для аэрохоккея №1
+prop_air_hoc_paddle_02	Клюшка для аэрохоккея №2
+prop_airhockey_01	Стол для аэрохоккея
+p_ld_am_ball_01	Мяч для американского футбола
+prop_barbell_01	Штанга №1
+prop_barbell_100kg	Штанга 100 кг
+prop_barbell_10kg	Штанга 10 кг
+prop_barbell_30kg	Штанга 30 кг
+prop_barbell_40kg	Штанга 40 кг
+prop_barbell_50kg	Штанга 50 кг
+prop_barbell_80kg	Штанга 80 кг
+prop_a_base_bars_01	Гимнастические брусья
+p_cs_bbbat_01	Бейсбольная бита
+prop_bskball_01	Баскетбольный мяч
+prop_beach_bars_01	Брусья на пляже №1
+prop_beach_dip_bars_01	Брусья для отжиманий на пляже №1
+prop_beach_dip_bars_02	Брусья для отжиманий на пляже №2
+prop_beach_volball01	Волейбольный мяч для пляжа №1
+prop_beach_volball02	Волейбольный мяч для пляжа №2
+prop_boogieboard_01	Бодиборд №1
+prop_boogieboard_02	Бодиборд №2
+prop_boogieboard_05	Бодиборд №5
+prop_boogbd_stack_02	Стопка бодибордов №2
+prop_boxing_glove_01	Боксёрская перчатка
+prop_can_canoe	Каноэ
+prop_curl_bar_01	Изогнутый гриф
+prop_dart_1	Дротик №1
+prop_dart_bd_01	Мишень для дартса
+prop_dart_bd_cab_01	Мишень для дартса в шкафу
+prop_swiss_ball_01	Гимнастический мяч
+prop_exer_bike_01	Велотренажёр
+p_ld_soc_ball_01	Футбольный мяч
+prop_freeweight_01	Гантель №1
+prop_freeweight_02	Гантель №2
+prop_goal_posts_01	Футбольные ворота
+proair_hoc_puck	Шайба
+prop_punch_bag_l	Большая боксёрская груша
+prop_rolled_yoga_mat	Скрученный коврик для йоги
+prop_speedball_01	Пневматическая груша
+prop_surf_board_ldn_01	Доска для сёрфинга №1
+prop_surf_board_ldn_02	Доска для сёрфинга №2
+prop_surf_board_ldn_03	Доска для сёрфинга №3
+prop_surf_board_ldn_04	Доска для сёрфинга №4
+prop_table_tennis	Стол для настольного тенниса
+prop_ping_pong	Шарик для настольного тенниса
+prop_table_ten_bat	Ракетка для настольного тенниса
+prop_tennis_ball	Теннисный мяч
+prop_tennis_ball_lobber	Пускатель теннисных мячей
+prop_tennis_rack_01b	Теннисная ракетка №2
+prop_tri_finish_banner	Финишный баннер триатлона
+prop_tri_start_banner	Стартовый баннер триатлона
+prop_tri_table_01	Стол для триатлона
+prop_weight_10k	Гиря 10 кг
+prop_weight_20k	Гиря 20 кг
+prop_weight_1_5k	Гиря 5 кг №1
+prop_weight_5k	Гиря 5 кг №3
+prop_muscle_bench_03	Скамья для жима
+prop_weight_bench_02	Скамья для жима №2
+prop_weight_squat	Скамья для жима №3
+prop_yoga_mat_01	Коврик для йоги №1
+prop_yoga_mat_03	Коврик для йоги №3
+p_airdancer_01_s	Надувная рекламная фигура
+prop_bench_01b	Скамейка №1
+prop_bench_04	Скамейка №3
+prop_bench_05	Скамейка №5
+prop_bench_08	Скамейка №6
+prop_bench_07	Скамейка №7
+prop_bench_02	Скамейка №9
+prop_bench_06	Скамейка №11
+prop_bench_10	Скамейка №12
+prop_bench_11	Скамейка №13
+prop_ld_bench01	Скамейка №14
+prop_bikerack_1a	Велопарковка
+prop_busstop_02	Навес автобусной остановки №1
+prop_busstop_04	Навес автобусной остановки №2
+prop_busstop_05	Навес автобусной остановки №3
