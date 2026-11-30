@@ -1198,3 +1198,123 @@ prop_pool_cue	Бильярдный кий
 prop_pool_rack_01	Треугольник для шаров №1
 prop_pool_rack_02	Треугольник для шаров №2
 prop_pooltable_02	Бильярдный стол №1
+prop_pool_tri	Треугольник для бильярдных шаров
+prop_ld_rail_01	Рельс №1
+prop_rail_points04	Стрелочный перевод
+prop_rail_boxcar	Грузовой вагон №1
+prop_rail_boxcar4	Грузовой вагон №2
+prop_rail_boxcar3	Грузовой вагон №3
+prop_rail_boxcar5_d	Дверь грузового вагона
+prop_rail_controller	Пульт управления железной дорогой
+prop_railway_barrier_01	Шлагбаум железнодорожного переезда №1
+prop_traffic_rail_2	Знак железнодорожного переезда
+prop_rail_points01	Стрелочный перевод №1
+prop_rail_sign03	Железнодорожный знак A
+prop_rail_sign01	Железнодорожный знак D
+prop_rail_sign02	Железнодорожный знак E
+prop_rail_sign05	Маркер железнодорожного знака
+prop_rail_sign06	Железнодорожный знак «Красный круг»
+prop_rail_sign04	Железнодорожный знак «Красный квадрат»
+prop_rail_signals01	Наземный железнодорожный сигнал
+prop_rail_signals03	Столб железнодорожного сигнала №1
+prop_rail_signals04	Столб железнодорожного сигнала №2
+prop_train_ticket_02	Автомат продажи билетов
+prop_rail_wheel01	Колесо поезда
+prop_jetski_ramp_01	Трамплин для гидроцикла
+prop_mp_ramp_01	Сетевая рампа №1
+prop_mp_ramp_02	Сетевая рампа №2
+prop_mp_ramp_03	Сетевая рампа №3
+prop_byard_rampold_cr	Фрагмент старого сгнившего трамплина
+prop_pile_dirt_07_cr	Куча земли
+prop_skate_flatramp_cr	Плоский трамплин скейт-парка
+prop_skate_funbox_cr	Фанбокс скейт-парка
+prop_skate_halfpipe_cr	Халфпайп скейт-парка
+prop_skate_kickers_cr	Трамплины скейт-парка
+prop_skate_quartpipe_cr	Квотерпайп скейт-парка
+prop_skate_spiner_cr	Спиннер скейт-парка
+prop_trials_seesaw	Качели-балансир для триала №1
+prop_trials_seesaw2	Качели-балансир для триала №2
+prop_water_ramp_01	Водный трамплин №1
+prop_water_ramp_02	Водный трамплин №2
+prop_water_ramp_03	Водный трамплин №3
+poro_06_sig1_c_source	Знак парковки аэропорта
+prop_barrier_wat_03b	Водоналивной дорожный барьер №1
+prop_barrier_wat_04c	Водоналивной дорожный барьер №2
+prop_barrier_wat_04b	Водоналивной дорожный барьер №5
+prop_bollard_04	Дорожный столбик №2
+prop_bollard_05	Дорожный столбик №3
+prop_bollard_02b	Дорожный столбик №4
+prop_bollard_02c	Дорожный столбик №5
+prop_bollard_02a	Дорожный столбик №6
+prop_cone_float_1	Плавающий конус
+prop_barriercrash_01	Дорожное отбойное ограждение №1
+prop_barriercrash_02	Дорожное отбойное ограждение №2
+prop_sign_road_callbox	Телефон экстренной связи
+prop_gas_pump_1b	Топливная колонка Global
+prop_gas_pump_1c	Топливная колонка LTD
+prop_gas_pump_old3	Старая топливная колонка LTD
+prop_gas_pump_1a	Топливная колонка RON
+prop_gas_pump_1d	Топливная колонка Xero
+prop_gas_airunit01	Колонка с воздухом и водой на АЗС
+prop_gas_binunit01	Урна на АЗС
+prop_gas_smallbin01	Маленькая урна на АЗС
+prop_sign_gas_02	Табличка «Открыто» на АЗС
+prop_sign_gas_01	Табло цен на АЗС
+prop_gas_rack01	Товары на АЗС
+prop_sign_gas_03	Знак «Подъезжайте вперёд» на АЗС
+prop_grapeseed_sign_02	Вывеска АЗС
+prop_grapeseed_sign_01	Стойка вывески АЗС
+prop_sign_gas_04	Табличка «Используйте другую сторону» на АЗС
+prop_highway_paddle	Жезл регулировщика на шоссе
+prop_maxheight_01	Знак ограничения высоты
+prop_sign_road_restriction_10	Знак «Посторонним вход запрещён»
+prop_offroad_bale01	Тюк сена для внедорожной гонки №1
+prop_offroad_bale02	Тюк сена для внедорожной гонки №2
+prop_offroad_bale03	Тюк сена для внедорожной гонки №3
+prop_offroad_barrel01	Бочка для внедорожной гонки №1
+prop_offroad_barrel02	Бочка для внедорожной гонки №2
+prop_offroad_tyres01	Шины для внедорожной гонки №1
+prop_offroad_tyres02	Шины для внедорожной гонки №2
+prop_parking_hut_2	Пост парковщика
+prop_plas_barier_01a	Пластиковый барьер
+prop_mp_arrow_barrier_01	Барьер со стрелкой
+prop_mp_barrier_01	Дорожный барьер №1
+prop_mp_barrier_02b	Дорожный барьер №3
+prop_mp_barrier_02	Барьер «Впереди дорожные работы»
+prop_mp_cone_01	Дорожный конус №1
+prop_mp_cone_02	Дорожный конус №2
+prop_mp_cone_03	Дорожный конус №3
+prop_mp_cone_04	Дорожный конус №4
+prop_road_memorial_01	Придорожный мемориал №1
+prop_road_memorial_02	Придорожный мемориал №2
+prop_sign_road_06a	Знак ограничения скорости 15 миль/ч №1
+prop_sign_road_06c	Знак ограничения скорости 15 миль/ч №2
+prop_sign_road_06d	Знак ограничения скорости 25 миль/ч
+prop_sign_road_06e	Знак ограничения скорости 35 миль/ч
+prop_sign_prologue_06e	Знак ограничения скорости 35 миль/ч (заснеженный)
+prop_sign_road_06f	Знак ограничения скорости 50 миль/ч
+prop_sign_road_06b	Знак ограничения скорости 5 миль/ч
+prop_sign_road_06g	Знак ограничения скорости 60 миль/ч
+prop_sign_prologue_06g	Знак ограничения скорости 60 миль/ч (заснеженный)
+prop_sign_road_05q	Знак «Самолёты»
+prop_sign_road_06h	Знак контроля воздушного пространства
+prop_sign_road_03c	Знак «Всем транспортным средствам»
+prop_sign_road_04c	Знак «Опасность на пляже» №1
+prop_sign_road_04f	Знак «Опасность на пляже» №2
+prop_sign_road_04d	Правила пляжа №1
+prop_sign_road_04e	Правила пляжа №2
+prop_sign_road_05x	Знак «Поворот»
+prop_sign_road_05y	Знак «Опасные повороты»
+prop_sign_road_04j	Знак «Велосипедная полоса»
+prop_sign_road_04h	Знак «Веломаршрут»
+prop_sign_road_04k	Знак «Только велосипеды»
+prop_sign_road_05g	Знак «Неровности»
+prop_sign_road_04l	Знак полосы для автомобилей с пассажирами
+prop_sign_road_09b	Знак направления поворота влево
+prop_sign_road_09a	Знак направления поворота вправо
+prop_sign_road_05b	Знак «Дети»
+prop_sign_road_05h	Знак «Коровы»
+prop_sign_road_05a	Знак «Пешеходный переход»
+prop_sign_road_05i	Знак «Олени»
+prop_06_sig1_e	Указатель направления
+prop_sign_road_04o	Знак «Убирайте за собакой»
