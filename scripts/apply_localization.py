@@ -450,6 +450,7 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Column", "TeleportMenu.Column"},
 		{"Restore Character", "SkinsMenu.RestoreCharacter"},
 		{"Saved Character Only", "SkinsMenu.SavedCharacterOnly"},
+		{"Restore On Respawn", "SkinsMenu.RestoreOnRespawn"},
 		{"Reset Weather", "WorldMenu.ResetWeather"},
 		{"Extra Sunny", "WorldMenu.ExtraSunny"},
 		{"Clear", "WorldMenu.ClearWeather"},
