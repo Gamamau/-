@@ -1,0 +1,101 @@
+name: Build Russian Enhanced Native Trainer
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "translation_full.ini"
+      - "scripts/apply_localization.py"
+      - ".github/workflows/build-russian-ent.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Russian translation project
+        uses: actions/checkout@v4
+        with:
+          path: translation-project
+
+      - name: Checkout official ENT source
+        uses: actions/checkout@v4
+        with:
+          repository: FIying-Scotsman/GTAV-EnhancedNativeTrainer
+          ref: cc30a4f52bb5fd665cf860252a61cdc629331417
+          path: ent-source
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Apply Russian localization hooks
+        shell: pwsh
+        run: |
+          python translation-project/scripts/apply_localization.py ent-source
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+        with:
+          vs-version: "[18.0,)"
+
+      - name: Build ENT
+        shell: pwsh
+        run: |
+          msbuild ent-source/EnhancedNativeTrainer.sln /restore /m /p:Configuration=Release /p:Platform=x64
+
+      - name: Package Russian build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $staging = "Russian-ENT-package"
+          New-Item -ItemType Directory -Path "$staging/Enhanced Native Trainer" -Force | Out-Null
+
+          $builtAsi = "ent-source/EnhancedNativeTrainer/bin/Release/EnhancedNativeTrainer.asi"
+          if (!(Test-Path $builtAsi)) {
+            throw "Build output not found: $builtAsi"
+          }
+
+          Copy-Item $builtAsi "$staging/EnhancedNativeTrainer.asi"
+          Copy-Item "translation-project/translation_full.ini" "$staging/Enhanced Native Trainer/translation.ini"
+          if (Test-Path "ent-source/EnhancedNativeTrainer/Documents/ent-config.xml") {
+            Copy-Item "ent-source/EnhancedNativeTrainer/Documents/ent-config.xml" "$staging/Enhanced Native Trainer/ent-config.xml"
+          }
+
+          @"
+          Русская сборка Enhanced Native Trainer
+
+          1. Скопируйте EnhancedNativeTrainer.asi в корневую папку GTA V.
+          2. Скопируйте папку Enhanced Native Trainer рядом с ним.
+          3. Внутри папки Enhanced Native Trainer находится translation.ini — файл русской локализации.
+
+          Сборка создана из официального исходного кода ENT с подключёнными переводами меню.
+          Если в меню останутся непереведённые динамические названия мест телепортации,
+          тренер автоматически добавит их английские ключи в translation.ini при первом показе.
+          "@ | Set-Content -Path "$staging/README_RU.txt" -Encoding utf8
+
+          Compress-Archive -Path "$staging/*" -DestinationPath "Russian-EnhancedNativeTrainer.zip" -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Russian-EnhancedNativeTrainer
+          path: Russian-EnhancedNativeTrainer.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish latest Russian build
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: russian-latest
+          name: Russian Enhanced Native Trainer — latest build
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: Russian-EnhancedNativeTrainer.zip
