@@ -2475,13 +2475,13 @@ def main() -> None:
     if not translation_path.is_file():
         raise SystemExit(f"translation.ini not found: {translation_path}")
     translation_text = translation_path.read_text(encoding="utf-8-sig")
-    prop_entries = re.findall(r"^(PropsMenu\\.Prop\\.[^=]+)=(.*)$", translation_text, re.MULTILINE)
-    if prop_entries:
+    if "PropsMenu.Prop." in translation_text:
         raise SystemExit(
             f"Object Spawner prop-name translations must be omitted; found {len(prop_entries)} PropsMenu.Prop.* entries."
         )
 
-    props_source_text = props_path.read_text(encoding="utf-8-sig")
+    props_ui_path = root / "EnhancedNativeTrainer/src/features/props.cpp"
+    props_source_text = props_ui_path.read_text(encoding="utf-8-sig")
     if props_source_text.count("item->caption = prop.label;") != 1:
         raise SystemExit("Object Spawner prop names must remain untranslated (expected one direct prop.label caption).")
 
