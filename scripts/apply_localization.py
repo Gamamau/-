@@ -2147,13 +2147,13 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/config_io.cpp", []).exten
      '''#include "..\\features\\fuel.h"
 #include "..\\features\\vehicles.h"''', 1),
     ('''if(notexist){
-\t\twrite_text_to_log_file("INI file does not exist.\\\\nUsing default settings.\\\\nINI file will be created upon saving in-game.");
+\t\twrite_text_to_log_file("INI file does not exist.\\nUsing default settings.\\nINI file will be created upon saving in-game.");
 \t\treturn;
 \t}
 
 \tfor(int a = 0; a < ENTColor::colsVarsNum; a++){''',
      '''if(notexist){
-\t\twrite_text_to_log_file("INI file does not exist.\\\\nUsing default settings.\\\\nINI file will be created upon saving in-game.");
+\t\twrite_text_to_log_file("INI file does not exist.\\nUsing default settings.\\nINI file will be created upon saving in-game.");
 \t\treturn;
 \t}
 
