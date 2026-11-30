@@ -1,0 +1,36 @@
+name: Temporary ASI transfer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/temporary-download-asi.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the exact Release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            "https://github.com/Gamamau/-/releases/download/analysis-files/AddonCarSpawnerPlus.asi" \
+            --output AddonCarSpawnerPlus.asi
+          echo "Downloaded size:"
+          stat -c '%s bytes' AddonCarSpawnerPlus.asi
+          echo "Verifying SHA-256..."
+          echo "032b752c6dea7695e094951c596a120369564e06ccb4db9531d4d6f8172c913f  AddonCarSpawnerPlus.asi" | sha256sum --check
+      - name: Create ZIP
+        run: zip AddonCarSpawnerPlus-transfer.zip AddonCarSpawnerPlus.asi
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AddonCarSpawnerPlus-transfer
+          path: AddonCarSpawnerPlus-transfer.zip
+          retention-days: 1
