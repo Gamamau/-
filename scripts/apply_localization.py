@@ -2194,7 +2194,7 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).
 
 // 0..15 maps to 0.5x..2.0x; index 5 preserves the current 1.0x widget size.
 int vehicleStatsWidgetScaleIndex = 5;''', 1),
-    ('''float desiredWidth = (256.0f / (float) screen_w) * (0.5f + (vehicleStatsWidgetScaleIndex * 0.1f)); // Independent widget scale; 1.0x keeps the original calibrated size.''',
+    ('''float desiredWidth = 256.0f / (float) screen_w; // Matches draw_ingame_sprite's fixed 256px preview image width, so the two read as one widget.''',
      '''float desiredWidth = (256.0f / (float) screen_w) * (0.5f + (vehicleStatsWidgetScaleIndex * 0.1f)); // Independent widget scale; 1.0x keeps the original calibrated size.''', 1),
 ])
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
