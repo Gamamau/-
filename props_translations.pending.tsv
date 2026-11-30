@@ -1078,3 +1078,123 @@ p_cs_locker_01_s	Шкафчик №1 с дверцей
 p_cs_locker_door_01	Дверца шкафчика №1
 p_cs_locker_door_02	Дверца шкафчика №2
 prop_cs_marker_01	Маркер
+p_notepad_01_s	Блокнот
+prop_ld_planning_pin_01	Кнопка для доски объявлений №1
+prop_fbibombcupbrd	Кондиционер офиса
+prop_fbibombfile	Офисный шкаф
+prop_fbibombplant	Офисное растение
+prop_fib_plant_01	Офисное растение №1
+prop_fib_plant_02	Офисное растение №2
+v_res_paperfolders	Папки для бумаг
+prop_pencil_01	Карандаш
+prop_cd_folder_pile1	Стопка папок-регистраторов №1
+prop_cd_folder_pile2	Стопка папок-регистраторов №2
+prop_cd_folder_pile4	Стопка папок-регистраторов №4
+prop_cd_paper_pile1	Стопка документов №1
+p_planning_board_01	Доска планирования №1
+p_planning_board_03	Доска планирования №3
+p_planning_board_04	Доска планирования №4
+prop_poster_tube_01	Тубус для плакатов №1
+p_ringbinder_01_s	Открытая папка-регистратор
+v_ret_gc_shred	Шредер
+prop_tea_trolly	Чайная тележка
+prop_watercooler	Кулер для воды
+prop_water_bottle	Бутыль для кулера
+prop_paint_wpaper01	Коробка обоев
+prop_paints_can01	Банка краски №1
+prop_paints_can03	Банка краски №3
+prop_paints_can04	Банка краски №4
+prop_paints_can05	Банка краски №5
+prop_paints_can06	Банка краски №6
+prop_paints_can07	Банка краски №7
+prop_paint_tray	Малярная ванночка
+prop_paint_stepl01	Стремянка маляра №1
+prop_paint_stepl01b	Стремянка маляра №2
+prop_paint_stepl02	Стремянка маляра №3
+prop_paints_bench01	Краски на верстаке
+prop_paints_pallete01	Краски на поддоне
+prop_cs_spray_can	Аэрозольный баллон
+prop_paint_spray01a	Баллончик краски №1
+prop_paint_spray01b	Баллончик краски №2
+prop_a4_pile_01	Стопка листов A4
+prop_a4_sheet_01	Лист A4 №1
+prop_amanda_note_01b	Записка Аманды №2
+prop_arc_blueprints_01	Чертежи Arc
+prop_tool_bluepnt	Чертёж
+prop_cs_business_card	Визитка
+prop_casey_sec_id	Пропуск Кейси
+prop_cs_documents_01	Документы
+prop_cs_envolope_01	Конверт
+prop_fib_badge	Значок FIB
+prop_cs_focussheet1	Лист для заметок
+prop_franklin_dl	Водительское удостоверение Франклина
+prop_cs_magazine	Журнал
+prop_michael_sec_id	Пропуск Майкла
+prop_cliff_paper	Газета: трагедия на скалах
+prop_cs_newspaper	Газета «Daily Globe»
+prop_notepad_01	Блокнот №1
+prop_cs_pamphlet_01	Брошюра
+prop_passport_01	Паспорт
+prop_cs_polaroid	Фотография Polaroid
+prop_porn_mag_02	Порножурнал №2
+prop_porn_mag_03	Порножурнал №3
+prop_cs_r_business_card	Визитка R
+prop_cs_rolled_paper	Свёрнутый лист бумаги
+prop_cs_swipe_card	Карта доступа
+prop_tourist_map_01	Туристическая карта
+prop_trev_sec_id	Пропуск Тревора
+prop_ing_camera_01	Фотоаппарат
+prop_flash_unit	Вспышка фотоаппарата
+prop_camera_strap	Ремень фотоаппарата
+p_car_keys_01	Ключи от автомобиля
+prop_sh_cigar_01	Сигара №1
+prop_cigar_pack_01	Пачка сигар №1
+prop_amb_ciggy_01	Сигарета №1
+p_cs_lighter_01	Зажигалка
+v_ret_ml_cigs	Пачка сигарет №1
+v_ret_ml_cigs5	Пачка сигарет №5
+v_ret_ml_cigs6	Пачка сигарет №6
+prop_ld_fags_01	Пачка сигарет №7
+prop_ld_fags_02	Пачка сигарет №8
+p_cs_papers_01	Бумага для самокруток №1
+prop_cs_diaphram	Диафрагма
+prop_cs_dildo_01	Фаллоимитатор
+prop_fag_packet_01	Пачка сигарет
+prop_ld_gold_tooth	Золотой зуб
+prop_huf_rag_01	Тряпка для вдыхания
+prop_inhaler_01	Ингалятор
+prop_cs_lipstick	Помада
+prop_pap_camera_01	Фотоаппарат папарацци
+prop_ld_purse_01	Женская сумочка
+p_amb_brolly_01	Зонт №1
+prop_cs_walking_stick	Трость
+prop_ld_wallet_01	Кошелёк №1
+prop_ld_wallet_pickup	Подбираемый кошелёк
+prop_ballistic_shield	Баллистический щит
+prop_cuff_keys_01	Ключи от наручников
+prop_cs_cuffs_01	Наручники
+prop_police_id_board	Доска опознания полиции
+prop_police_phone	Полицейский телефон
+prop_police_radio_handset	Микрофон полицейской рации
+prop_police_radio_main	Блок полицейской рации
+prop_cs_police_torch	Полицейский фонарь №1
+prop_riot_shield	Щит для разгона беспорядков
+p_ld_stinger_s	Полоса с шипами №1
+p_stinger_02	Полоса с шипами №2
+p_stinger_03	Полоса с шипами №3
+p_stinger_piece_01	Секция полосы с шипами №1
+prop_tyre_spike_01	Дорожный шип
+prop_pool_ball_01	Бильярдный шар №1
+prop_poolball_2	Бильярдный шар №2
+prop_poolball_3	Бильярдный шар №3
+prop_poolball_4	Бильярдный шар №4
+prop_poolball_5	Бильярдный шар №5
+prop_poolball_6	Бильярдный шар №6
+prop_poolball_7	Бильярдный шар №7
+prop_poolball_8	Бильярдный шар №8
+prop_poolball_9	Бильярдный шар №9
+prop_poolball_10	Бильярдный шар №10
+prop_pool_cue	Бильярдный кий
+prop_pool_rack_01	Треугольник для шаров №1
+prop_pool_rack_02	Треугольник для шаров №2
+prop_pooltable_02	Бильярдный стол №1
