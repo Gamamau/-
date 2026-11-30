@@ -2360,6 +2360,12 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).
      1),
 ])
 
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.h", []).append((
+    '''const char* get_class_label(int vehicle_class);''',
+    '''std::string get_class_label(int vehicle_class);''',
+    1,
+))
+
 
 
 for _relative, _items in EXTRA_PATCHES.items():
