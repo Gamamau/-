@@ -119,6 +119,8 @@ PATCHES = {
          'const std::string caption = tr("MiscMenu.AirbrakeMode", "Airbrake Mode");', 1),
     ],
     "EnhancedNativeTrainer/src/features/script.cpp": [
+        ('std::string result_p = show_keyboard("Enter Name Manually", (char *)lastPowerWeapon.c_str());',
+         'std::string keyboardTitle = tr("MiscMenu.EnterNameManually", "Enter Name Manually");\n\t\tstd::string result_p = show_keyboard((char*)keyboardTitle.c_str(), (char *)lastPowerWeapon.c_str());', 1),
         ('{"Player Data",', ' {tr("MainMenu.PlayerData", "Player Data"),', 1),
         ('{"Prison Break",', ' {tr("MainMenu.PrisonBreak", "Prison Break"),', 1),
         ("{\"Heal Player\",",
