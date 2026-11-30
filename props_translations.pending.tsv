@@ -238,3 +238,123 @@ prop_food_cb_juice01	Стакан колы Cluckin' Bell №1
 prop_food_cb_juice02	Открытый стакан колы Cluckin' Bell №1
 prop_food_cb_tray_03	Поднос с едой Cluckin' Bell №2
 prop_cocktail	Коктейль
+prop_coffee_cup_trailer	Кофейная чашка
+prop_crisp	Чипс
+prop_ld_snack_01	Пакет чипсов №1
+prop_cs_crisps_01	Пакет чипсов №2
+prop_donut_01	Пончик №1
+prop_donut_02	Пончик №2
+prop_ecola_can	Банка напитка ECola
+prop_orang_can_01	Банка апельсодовой газировки
+v_ret_247_eggs	Коробка яиц
+prop_energy_drink	Энергетик
+v_ret_247_flour	Мука
+prop_ld_flow_bottle	Бутылка Flow
+prop_food_bag1	Пакет с едой №1
+prop_food_bag2	Пакет с едой №2
+prop_food_bs_bag_01	Пакет с едой Burger Shot №1
+prop_food_bs_bag_02	Пакет с едой Burger Shot №2
+prop_food_napkin_01	Салфетка
+prop_food_tray_01	Поднос для еды
+prop_food_van_01	Фургон с едой №1
+prop_food_van_02	Фургон с едой №2
+prop_drink_champ	Бокал шампанского
+prop_drink_redwine	Бокал красного вина
+prop_drink_whisky	Стакан виски
+prop_drink_whtwine	Бокал белого вина
+prop_grapes_01	Большая гроздь винограда
+prop_cs_hotdog_01	Хот-дог №1
+prop_ice_cube_01	Кубик льда №1
+prop_juice_dispenser	Диспенсер для сока
+prop_food_ketchup	Кетчуп
+v_ret_247_ketchup2	Кетчуп
+v_ret_247_popbot4	Большая бутылка ECola
+prop_food_tray_03	Поднос с едой №2
+prop_cs_milk_01	Молоко
+prop_mojito	Мохито
+prop_food_mustard	Горчица
+prop_ff_noodle_01	Лапша №1
+prop_ff_noodle_02	Лапша №2
+prop_cs_paper_cup	Бумажный стаканчик
+prop_peanut_bowl_01	Миска арахиса
+prop_pinacolada	Пина колада
+prop_pineapple	Ананас
+prop_pizza_box_01	Коробка пиццы №1
+prop_pizza_box_02	Коробка пиццы №2
+prop_pizza_box_03	Коробка пиццы №3
+v_ret_247_noodle1	Лапша быстрого приготовления
+prop_rum_bottle	Бутылка рома
+prop_sandwich_01	Сэндвич
+v_ret_ml_beeram	Упаковка из шести бутылок пива AM
+v_ret_ml_beerbar	Упаковка из шести бутылок пива Barracho
+v_ret_247_bread1	Нарезанный хлеб
+prop_bottle_brandy	Бутылка бренди
+prop_bottle_cognac	Бутылка коньяка
+prop_bottle_macbeth	Бутылка виски Macbeth
+prop_cherenkov_01	Бутылка водки Cherenkov №1
+prop_vodka_bottle	Бутылка водки Nogo
+prop_cs_steak	Стейк
+prop_food_sugarjar	Сахарница
+prop_taco_01	Тако №1
+prop_tequila	Текила
+prop_tequila_bottle	Бутылка текилы
+prop_tequsunrise	Коктейль «Текила санрайз»
+v_ret_247_swtcorn2	Банка сладкой кукурузы
+prop_turkey_leg_01	Ножка индейки
+prop_vend_coffe_01	Кофейный автомат
+prop_vend_fags_01	Автомат с сигаретами
+prop_vend_fridge01	Торговый холодильник
+prop_vend_snak_01	Автомат с закусками
+prop_vend_soda_01	Автомат с газировкой №1
+prop_vend_soda_02	Автомат с газировкой №2
+prop_vend_water_01	Автомат с водой
+prop_wheat_grass_half	Наполовину выпитый напиток из ростков пшеницы
+prop_cs_whiskey_bottle	Бутылка виски
+prop_wooden_barrel	Бочка для вина
+prop_wine_bot_02	Бутылка вина №2
+winerow	Ряд бутылок вина
+prop_champ_01a	Бутылка шампанского №1
+prop_boxcar5_handle	Ручка грузового вагона
+prop_container_01mb	Контейнер №1
+prop_container_03_ld	Контейнер №2
+prop_container_03b	Контейнер №3
+prop_container_ld_pu	Контейнер №7 (Merryweather)
+prop_contr_03b_ld	Контейнер №8 (ThriftEx)
+prop_container_05a	Контейнер №9
+prop_container_hole	Контейнер с отверстием
+prop_container_old1	Старый контейнер
+prop_cont_chiller_01	Панель охлаждения контейнера
+prop_cs1_14b_traind	Дверь контейнера
+prop_cs1_14b_traind_dam	Повреждённая дверь контейнера
+prop_container_door_mb_l	Левая дверь контейнера
+prop_container_door_mb_r	Правая дверь контейнера
+prop_cs_cont_latch	Защёлка контейнера
+prop_ld_container	Морской контейнер
+prop_ld_contain_dl	Левая дверь морского контейнера №1
+prop_ld_contain_dl2	Левая дверь морского контейнера №2
+prop_tanktrailer_01a	Прицеп-цистерна
+prop_trailer01	Самосвальный прицеп (опущен)
+prop_trailer01_up	Самосвальный прицеп (поднят)
+prop_snow_trailer01	Заснеженный прицеп самосвала
+prop_trailer_door_closed	Закрытая дверь прицепа
+prop_cs_truck_ladder	Лестница грузовика
+prop_truktrailer_01a	Грузовой прицеп
+prop_carjack	Домкрат
+prop_carcreeper	Тележка автомеханика №1
+prop_engine_hoist	Подъёмник для двигателя
+prop_cs_fuel_hose	Топливный шланг
+prop_cs_fuel_nozle	Заправочный пистолет
+prop_oiltub_04	Бутылка масла
+prop_oilcan_01a	Маслёнка №1
+prop_oilcan_02a	Маслёнка №2
+prop_oiltub_01	Бочка масла №1
+prop_oiltub_02	Бочка масла №2
+prop_oiltub_03	Бочка масла №3
+prop_oiltub_06	Бочка масла №4
+prop_oiltub_05	Бочка масла №5
+prop_partsbox_01	Ящик с запчастями
+prop_cs_petrol_can	Канистра бензина
+prop_valet_03	Шкаф парковщика
+prop_bbq_3	Кирпичный мангал
+prop_bbq_1	Газовый гриль №1
+prop_bbq_5	Газовый гриль №2
