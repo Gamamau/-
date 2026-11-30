@@ -2531,65 +2531,30 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 		draw_vehicle_compare_bar(barX, rowY + 0.027f, barWidth, barHeight, currentPercents[i], 100, 160, 225);
 	}
 }''', 1),
-    ('''// Drawn just below the preview image in the vehicle spawner - choice.value is the model hash, the same one vehicle_image_preview_finder above matches on.
-// No live vehicle instance exists yet at this point, so this uses the model-hash-based GET_VEHICLE_MODEL_* natives rather than the instance-based ones used in the mod menu (see update_vehicle_stats_mod_menu_widget in vehmodmenu.cpp).
-void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
+    ('''void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
 	if(!is_vehicle_preview_enabled()){
 		return;
-	}
+	}''',
+     '''void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
+	update_vehicle_compare_toggle();''', 1),
+    ('''draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);''',
+     '''if(is_vehicle_preview_enabled()) draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
 
-	Hash modelHash = (Hash) choice.value;
-	float estMaxSpeed = VEHICLE::GET_VEHICLE_MODEL_ESTIMATED_MAX_SPEED(modelHash);
-	float acceleration = VEHICLE::GET_VEHICLE_MODEL_ACCELERATION(modelHash);
-	float braking = VEHICLE::GET_VEHICLE_MODEL_MAX_BRAKING(modelHash);
-	float traction = VEHICLE::GET_VEHICLE_MODEL_MAX_TRACTION(modelHash);
-
-	VehicleStatBars stats = normalize_vehicle_stats(estMaxSpeed, acceleration, braking, traction);
-
-	int screen_w, screen_h;
-	GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
-	float desiredWidth = (256.0f / (float) screen_w) * (0.5f + (vehicleStatsWidgetScaleIndex * 0.1f)); // Independent widget scale; 1.0x keeps the original calibrated size.
-
-	float boxX, boxY, boxWidth, boxHeight;
-	compute_stats_widget_box(x, yBelowImage, desiredWidth, &boxX, &boxY, &boxWidth, &boxHeight);
-	draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
-}''',
-     '''// The selected entry is a model hash (not yet spawned); the player's comparison side is read from the live vehicle instance.
-void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
-	update_vehicle_compare_toggle();
-
-	Hash modelHash = (Hash) choice.value;
-	float estMaxSpeed = VEHICLE::GET_VEHICLE_MODEL_ESTIMATED_MAX_SPEED(modelHash);
-	float acceleration = VEHICLE::GET_VEHICLE_MODEL_ACCELERATION(modelHash);
-	float braking = VEHICLE::GET_VEHICLE_MODEL_MAX_BRAKING(modelHash);
-	float traction = VEHICLE::GET_VEHICLE_MODEL_MAX_TRACTION(modelHash);
-
-	if(is_vehicle_preview_enabled()){
-		VehicleStatBars stats = normalize_vehicle_stats(estMaxSpeed, acceleration, braking, traction);
-		int screen_w, screen_h;
-		GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
-		float desiredWidth = 256.0f / (float) screen_w;
-		float boxX, boxY, boxWidth, boxHeight;
-		compute_stats_widget_box(x, yBelowImage, desiredWidth, &boxX, &boxY, &boxWidth, &boxHeight);
-		draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
-	}
-
-	if(!vehicleCompareEnabled) return;
-	Ped playerPed = PLAYER::PLAYER_PED_ID();
-	if(!PED::IS_PED_IN_ANY_VEHICLE(playerPed, 0)) return;
-
-	Vehicle currentVehicle = PED::GET_VEHICLE_PED_IS_USING(playerPed);
-	if(currentVehicle == 0 || !ENTITY::DOES_ENTITY_EXIST(currentVehicle)) return;
-
-	float currentSpeed = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(currentVehicle);
-	float currentAcceleration = VEHICLE::GET_VEHICLE_ACCELERATION(currentVehicle);
-	float currentBraking = VEHICLE::GET_VEHICLE_MAX_BRAKING(currentVehicle);
-	float currentTraction = VEHICLE::GET_VEHICLE_MAX_TRACTION(currentVehicle);
-
-	draw_vehicle_comparison_widget(x, yBelowImage,
-		estMaxSpeed, acceleration, braking, traction,
-		currentSpeed, currentAcceleration, currentBraking, currentTraction);
-}''', 1),
+	if(vehicleCompareEnabled){
+		Ped playerPed = PLAYER::PLAYER_PED_ID();
+		if(PED::IS_PED_IN_ANY_VEHICLE(playerPed, 0)){
+			Vehicle currentVehicle = PED::GET_VEHICLE_PED_IS_USING(playerPed);
+			if(currentVehicle != 0 && ENTITY::DOES_ENTITY_EXIST(currentVehicle)){
+				float currentSpeed = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(currentVehicle);
+				float currentAcceleration = VEHICLE::GET_VEHICLE_ACCELERATION(currentVehicle);
+				float currentBraking = VEHICLE::GET_VEHICLE_MAX_BRAKING(currentVehicle);
+				float currentTraction = VEHICLE::GET_VEHICLE_MAX_TRACTION(currentVehicle);
+				draw_vehicle_comparison_widget(x, yBelowImage,
+					estMaxSpeed, acceleration, braking, traction,
+					currentSpeed, currentAcceleration, currentBraking, currentTraction);
+			}
+		}
+	}''', 1),
 ])
 
 # The comparison panel must remain available for models without a preview image.
