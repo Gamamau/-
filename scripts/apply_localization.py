@@ -2475,7 +2475,8 @@ def main() -> None:
     if not translation_path.is_file():
         raise SystemExit(f"translation.ini not found: {translation_path}")
     translation_text = translation_path.read_text(encoding="utf-8-sig")
-    if "PropsMenu.Prop." in translation_text:
+    prop_entries = [line for line in translation_text.splitlines() if line.startswith("PropsMenu.Prop.")]
+    if prop_entries:
         raise SystemExit(
             f"Object Spawner prop-name translations must be omitted; found {len(prop_entries)} PropsMenu.Prop.* entries."
         )
