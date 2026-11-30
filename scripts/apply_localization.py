@@ -2548,7 +2548,7 @@ void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelow
 
 	int screen_w, screen_h;
 	GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
-	float desiredWidth = (256.0f / (float) screen_w) * (0.5f + (vehicleStatsWidgetScaleIndex * 0.1f)); // Matches draw_ingame_sprite's fixed 256px preview image width, so the two read as one widget.
+	float desiredWidth = (256.0f / (float) screen_w) * (0.5f + (vehicleStatsWidgetScaleIndex * 0.1f)); // Independent widget scale; 1.0x keeps the original calibrated size.
 
 	float boxX, boxY, boxWidth, boxHeight;
 	compute_stats_widget_box(x, yBelowImage, desiredWidth, &boxX, &boxY, &boxWidth, &boxHeight);
