@@ -2291,6 +2291,18 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehmodmenu.cpp", []
     1,
 ))
 
+
+# Neon position labels are concatenated with a translated prefix before rendering,
+# so the generic tr_menu_text() caption lookup cannot translate them individually.
+# Translate the five position values at their source.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/neonlightsmenu.cpp", []).extend([
+    ('''return "Left";''', '''return tr("NeonMenu.Left", "Left");''', 1),
+    ('''return "Right";''', '''return tr("NeonMenu.Right", "Right");''', 1),
+    ('''return "Front";''', '''return tr("NeonMenu.Front", "Front");''', 1),
+    ('''return "Back";''', '''return tr("NeonMenu.Back", "Back");''', 1),
+    ('''return "Unknown";''', '''return tr("NeonMenu.Unknown", "Unknown");''', 1),
+])
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
