@@ -591,6 +591,8 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Available Textures", "SkinsMenu.AvailableTextures"},
 		{"Available Drawables", "SkinsMenu.AvailableDrawables"},
 		{"Skin Details", "SkinsMenu.SkinDetails"},
+		{"Weapon Categories", "WeaponMenu.WeaponCategories"},
+		{"Saved Weapons", "WeaponMenu.SavedWeapons"},
 		{"Saved Skins", "SkinsMenu.SavedSkins"},
 		{"Skin Categories", "SkinsMenu.SkinCategories"},
 		{"Player Appearance", "SkinsMenu.PlayerAppearance"},
@@ -2311,6 +2313,15 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/neonlightsmenu.cpp"
     ('''return "Back";''', '''return tr("NeonMenu.Back", "Back");''', 1),
     ('''return "Unknown";''', '''return tr("NeonMenu.Unknown", "Unknown");''', 1),
 ])
+
+
+# The weapon livery caption includes a changing number, so translate its prefix
+# before concatenation rather than relying on an exact full-caption lookup.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/weapons.cpp", []).append((
+    '''item->caption = label.empty() ? ("Livery " + std::to_string(i)) : label;''',
+    '''item->caption = label.empty() ? (tr("WeaponMenu.LiveryNumberPrefix", "Livery ") + std::to_string(i)) : tr_menu_text(label);''',
+    1,
+))
 
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
