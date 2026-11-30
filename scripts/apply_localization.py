@@ -1784,6 +1784,13 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/speed_altitude.cpp"
     1,
 ))
 
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/translation.cpp", []).append((
+    """#include "translation.h" """,
+    """#include "translation.h"
+#include <map> """,
+    1,
+))
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
