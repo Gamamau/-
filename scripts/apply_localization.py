@@ -2206,12 +2206,25 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehmodmenu.cpp", []
 \t\tstatic int previousDiagnosticEngine = -2, previousDiagnosticBrakes = -2;
 \t\tstatic int previousDiagnosticTransmission = -2, previousDiagnosticSuspension = -2;
 \t\tstatic bool previousDiagnosticTurbo = false;
+\t\t// Capture every standard mod slot as well as toggle mods and wheel variations.
+\t\t// This lets one continuous session identify which installed part changed the live stats.
+\t\tstd::string diagnosticModSnapshot;
+\t\tfor (int modType = 0; modType < 50; ++modType) {
+\t\t\tdiagnosticModSnapshot += "|" + std::to_string(modType) + "=" + std::to_string(VEHICLE::GET_VEHICLE_MOD(diagnosticVeh, modType));
+\t\t}
+\t\tdiagnosticModSnapshot += "|wheelType=" + std::to_string(VEHICLE::GET_VEHICLE_WHEEL_TYPE(diagnosticVeh));
+\t\tdiagnosticModSnapshot += "|frontWheelVariation=" + std::to_string(VEHICLE::GET_VEHICLE_MOD_VARIATION(diagnosticVeh, 23) ? 1 : 0);
+\t\tdiagnosticModSnapshot += "|rearWheelVariation=" + std::to_string(VEHICLE::GET_VEHICLE_MOD_VARIATION(diagnosticVeh, 24) ? 1 : 0);
+\t\tfor (int toggleType : {17, 18, 20, 22}) {
+\t\t\tdiagnosticModSnapshot += "|toggle" + std::to_string(toggleType) + "=" + std::to_string(VEHICLE::IS_TOGGLE_MOD_ON(diagnosticVeh, toggleType) ? 1 : 0);
+\t\t}
+\t\tstatic std::string previousDiagnosticModSnapshot;
 \t\tif (!hasPreviousDiagnostic || diagnosticVeh != previousDiagnosticVeh || diagnosticModel != previousDiagnosticModel ||
 \t\t\tdiagnosticSpeed != previousDiagnosticSpeed || diagnosticAcceleration != previousDiagnosticAcceleration ||
 \t\t\tdiagnosticBraking != previousDiagnosticBraking || diagnosticTraction != previousDiagnosticTraction ||
 \t\t\tdiagnosticEngine != previousDiagnosticEngine || diagnosticBrakes != previousDiagnosticBrakes ||
 \t\t\tdiagnosticTransmission != previousDiagnosticTransmission || diagnosticSuspension != previousDiagnosticSuspension ||
-\t\t\tdiagnosticTurbo != previousDiagnosticTurbo) {
+\t\t\tdiagnosticTurbo != previousDiagnosticTurbo || diagnosticModSnapshot != previousDiagnosticModSnapshot) {
 \t\t\twrite_text_to_log_file("VehicleStatsDiag|vehicle=" + std::to_string(diagnosticVeh) +
 \t\t\t\t"|model=" + std::to_string(diagnosticModel) +
 \t\t\t\t"|speed=" + std::to_string(diagnosticSpeed) +
@@ -2222,7 +2235,8 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehmodmenu.cpp", []
 \t\t\t\t"|brakes=" + std::to_string(diagnosticBrakes) +
 \t\t\t\t"|transmission=" + std::to_string(diagnosticTransmission) +
 \t\t\t\t"|suspension=" + std::to_string(diagnosticSuspension) +
-\t\t\t\t"|turbo=" + std::to_string(diagnosticTurbo ? 1 : 0) + "\\n");
+\t\t\t\t"|turbo=" + std::to_string(diagnosticTurbo ? 1 : 0) +
+\t\t\t\t"|mods=" + diagnosticModSnapshot + "\\n");
 \t\t\tpreviousDiagnosticVeh = diagnosticVeh;
 \t\t\tpreviousDiagnosticModel = diagnosticModel;
 \t\t\tpreviousDiagnosticSpeed = diagnosticSpeed;
@@ -2234,6 +2248,7 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehmodmenu.cpp", []
 \t\t\tpreviousDiagnosticTransmission = diagnosticTransmission;
 \t\t\tpreviousDiagnosticSuspension = diagnosticSuspension;
 \t\t\tpreviousDiagnosticTurbo = diagnosticTurbo;
+\t\t\tpreviousDiagnosticModSnapshot = diagnosticModSnapshot;
 \t\t\thasPreviousDiagnostic = true;
 \t\t}
 \t}
