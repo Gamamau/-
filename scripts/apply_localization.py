@@ -514,6 +514,7 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Hold", "Common.Hold"},
 		{"Manually", "Common.Manually"},
 		{"Default", "WeaponMenu.Default"},
+		{"DEFAULT", "WeaponMenu.Default"},
 		{"Yes", "Common.Yes"},
 		{"No", "Common.No"},
 		{"Simple", "WorldMenu.Simple"},
