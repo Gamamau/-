@@ -800,6 +800,7 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Thu", "TimeMenu.DayThu"},
 		{"Fri", "TimeMenu.DayFri"},
 		{"Sat", "TimeMenu.DaySat"},
+		{"Minimum", "TimeMenu.MinimumSpeed"},
 		{"Frozen Time (0s/s)", "TimeMenu.FlowRateFrozen"},
 		{"Half a Second per Second", "TimeMenu.FlowRateHalfSecond"},
 		{"Real Time (1s/s)", "TimeMenu.FlowRateRealTime"},
