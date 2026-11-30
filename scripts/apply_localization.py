@@ -338,8 +338,6 @@ EXTRA_PATCHES = {
          '''\tdraw_generic_menu<int>(menuItems, &explosionSelection, tr("PropsMenu.Explosions", "Explosions"), onconfirm_prop_explosion, NULL, NULL, NULL);''', 1),
         ('''\t\tdraw_generic_menu<int>(menuItems, 0, "Saved Object Sets", onconfirm_savedprops_menu, NULL, NULL, props_save_slots_menu_interrupt);''',
          '''\t\tdraw_generic_menu<int>(menuItems, 0, tr("PropsMenu.SavedObjectSets", "Saved Object Sets"), onconfirm_savedprops_menu, NULL, NULL, props_save_slots_menu_interrupt);''', 1),
-        ('''		item->caption = prop.label;''',
-         '''		item->caption = tr(std::string("PropsMenu.Prop.") + prop.model, prop.label);''', 1),
     ],
     "EnhancedNativeTrainer/src/features/skins.cpp": [
         ('''\tdraw_generic_menu<int>(menuItems, &currentTexture, "Available Textures", onconfirm_skinchanger_texture_menu, onhighlight_skinchanger_texture_menu, onexit_skinchanger_texture_menu);''',
@@ -2461,7 +2459,7 @@ def main() -> None:
         total += file_count
         print(f"Patched {relative}: {file_count} localization change(s)")
 
-    # Verify that every object in the upstream prop catalog has a Russian key.
+    # Verify the upstream prop catalog, but localize only its categories.
     props_path = root / "EnhancedNativeTrainer/src/datasets/data_props.h"
     if not props_path.is_file():
         raise SystemExit(f"Required prop catalog not found: {props_path}")
@@ -2477,18 +2475,15 @@ def main() -> None:
     if not translation_path.is_file():
         raise SystemExit(f"translation.ini not found: {translation_path}")
     translation_text = translation_path.read_text(encoding="utf-8-sig")
-    prop_entries = re.findall(r"^(PropsMenu\.Prop\.[^=]+)=(.*)$", translation_text, re.MULTILINE)
-    prop_keys = [key for key, _ in prop_entries]
-    expected_prop_keys = {f"PropsMenu.Prop.{model}" for model, _, _ in props}
-    missing_prop_keys = sorted(expected_prop_keys - set(prop_keys))
-    extra_prop_keys = sorted(set(prop_keys) - expected_prop_keys)
-    empty_prop_keys = sorted(key for key, value in prop_entries if not value.strip())
-    if len(prop_keys) != len(set(prop_keys)) or missing_prop_keys or extra_prop_keys or empty_prop_keys:
+    prop_entries = re.findall(r"^(PropsMenu\\.Prop\\.[^=]+)=(.*)$", translation_text, re.MULTILINE)
+    if prop_entries:
         raise SystemExit(
-            "Prop translation validation failed: "
-            f"{len(missing_prop_keys)} missing, {len(extra_prop_keys)} extra, "
-            f"{len(empty_prop_keys)} empty, {len(prop_keys) - len(set(prop_keys))} duplicate key(s)."
+            f"Object Spawner prop-name translations must be omitted; found {len(prop_entries)} PropsMenu.Prop.* entries."
         )
+
+    props_source_text = props_path.read_text(encoding="utf-8-sig")
+    if props_source_text.count("item->caption = prop.label;") != 1:
+        raise SystemExit("Object Spawner prop names must remain untranslated (expected one direct prop.label caption).")
 
     categories = {category for _, _, category in props}
     category_keys = set(re.findall(r"^(PropsMenu\.Category\.[^=]+)=", translation_text, re.MULTILINE))
@@ -2497,8 +2492,8 @@ def main() -> None:
         raise SystemExit("Missing prop category translations: " + ", ".join(missing_categories))
 
     print(
-        f"Prop catalog translation check passed: {len(props)} models, "
-        f"{len(categories)} categories, no missing or duplicate keys."
+        f"Prop catalog category check passed: {len(props)} models, "
+        f"{len(categories)} categories; object names remain English."
     )
 
     print(f"Localization patch completed: {total} source replacements.")
