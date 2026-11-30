@@ -337,6 +337,492 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/misc.cpp", []).appe
     '''\t\t{tr("MiscMenu.NoPoliceScanner", "No Police Scanner"), &featurePoliceScanner, NULL, true},''',
     1,
 ))
+
+# Translate additional hardcoded menu captions centrally at render time.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/translation.h", []).append((
+    """std::string tr(const std::string& key, const std::string& englishDefault);""",
+    """std::string tr(const std::string& key, const std::string& englishDefault);
+
+// Translate a known hardcoded menu caption or option label without changing its internal value.
+std::string tr_menu_text(const std::string& englishText);""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/translation.cpp", []).append((
+    """	// Never seen this key before - register it so translation.ini is self-documenting.
+	translations.emplace(key, englishDefault);
+	save_translations();
+	return englishDefault;
+}""",
+    """	// Never seen this key before - register it so translation.ini is self-documenting.
+	translations.emplace(key, englishDefault);
+	save_translations();
+	return englishDefault;
+}
+
+std::string tr_menu_text(const std::string& englishText){
+	static const std::map<std::string, std::string> menuTextKeys = {
+		{"People Effects", "AreaEffectMenu.PeopleEffects"},
+		{"Vehicle Effects", "AreaEffectMenu.VehicleEffects"},
+		{"Peds Angry Options", "AreaEffectMenu.PedsAngryOptions"},
+		{"Peds Weapons Options", "AreaEffectMenu.PedsWeaponsOptions"},
+		{"Only Men Are Angry", "AreaEffectMenu.OnlyMenAreAngry"},
+		{"Only Women Are Angry", "AreaEffectMenu.OnlyWomenAreAngry"},
+		{"OFF", "Common.Off"},
+		{"ON", "Common.On"},
+		{"Always", "Common.Always"},
+		{"Never", "Common.Never"},
+		{"Normal", "Common.Normal"},
+		{"Big", "Common.Big"},
+		{"Full", "Common.Full"},
+		{"ALL", "Common.All"},
+		{"Hold", "Common.Hold"},
+		{"Manually", "Common.Manually"},
+		{"Default", "WeaponMenu.Default"},
+		{"Yes", "Common.Yes"},
+		{"No", "Common.No"},
+		{"Simple", "WorldMenu.Simple"},
+		{"Advanced", "WorldMenu.Advanced"},
+		{"Circle Around Leader", "BodyguardMenu.CircleAroundLeader"},
+		{"Line With Leader At Center", "BodyguardMenu.LineWithLeaderAtCenter"},
+		{"When Menu Is Open", "BodyguardMenu.WhenMenuIsOpen"},
+		{"Chop", "BodyguardMenu.AnimalChop"},
+		{"German Shepherd", "BodyguardMenu.AnimalGermanShepherd"},
+		{"Husky", "BodyguardMenu.AnimalHusky"},
+		{"Mountain Lion", "BodyguardMenu.AnimalMountainLion"},
+		{"Panther", "BodyguardMenu.AnimalPanther"},
+		{"Retriever", "BodyguardMenu.AnimalRetriever"},
+		{"Head/Face", "SkinsMenu.HeadFace"},
+		{"Beard/Mask", "SkinsMenu.BeardMask"},
+		{"Hair/Hat", "SkinsMenu.HairHat"},
+		{"Top", "SkinsMenu.Top"},
+		{"Legs", "SkinsMenu.Legs"},
+		{"Accessory/Gloves", "SkinsMenu.AccessoryGloves"},
+		{"Accessory/Shoes", "SkinsMenu.AccessoryShoes"},
+		{"Accessory", "SkinsMenu.Accessory"},
+		{"Badges", "SkinsMenu.Badges"},
+		{"Shirt/Jacket", "SkinsMenu.ShirtJacket"},
+		{"Hats/Masks/Helmets", "SkinsMenu.HatsMasksHelmets"},
+		{"Glasses", "SkinsMenu.Glasses"},
+		{"Earrings", "SkinsMenu.Earrings"},
+		{"Available Textures", "SkinsMenu.AvailableTextures"},
+		{"Available Drawables", "SkinsMenu.AvailableDrawables"},
+		{"Skin Details", "SkinsMenu.SkinDetails"},
+		{"Available Props", "SkinsMenu.AvailableProps"},
+		{"Prop Categories", "SkinsMenu.PropCategories"},
+		{"Animal Skins", "SkinsMenu.AnimalSkins"},
+		{"Player Skins", "BodyguardMenu.PlayerSkins"},
+		{"NPC Skins", "BodyguardMenu.NPCSkins"},
+		{"Online Skins", "BodyguardMenu.OnlineSkins"},
+		{"Bodyguard Skins", "BodyguardMenu.BodyguardSkins"},
+		{"Saved Bodyguards", "BodyguardMenu.SavedBodyguards"},
+		{"Choose Bodyguard Weapons", "BodyguardMenu.ChooseBodyguardWeapons"},
+		{"Hotkey Config", "MiscMenu.HotkeySetup"},
+		{"Trainer Menu Colors", "MiscMenu.MenuColors"},
+		{"View Cutscene", "MiscMenu.ViewCutscene"},
+		{"Screen Filters", "MiscMenu.ScreenFilters"},
+		{"Play Scripted Music", "MiscMenu.PlayScriptedMusic"},
+		{"Freeze Radio to Station", "MiscMenu.FreezeRadioToStation"},
+		{"For Bikes Only", "MiscMenu.ForBikesOnly"},
+		{"Page Scrolling", "MiscMenu.PageScrolling"},
+		{"Fast Scroll", "MiscMenu.FastScroll"},
+		{"On Release", "MiscMenu.OnRelease"},
+		{"On Press", "MiscMenu.OnPress"},
+		{"Via 'Next Radio Track'", "MiscMenu.ViaNextRadioTrack"},
+		{"Michael's", "MiscMenu.PhoneMichael"},
+		{"Trevor's", "MiscMenu.PhoneTrevor"},
+		{"Franklin's", "MiscMenu.PhoneFranklin"},
+		{"Military", "MiscMenu.PhoneMilitary"},
+		{"Prologue", "MiscMenu.PhonePrologue"},
+		{"Only When Already Moving", "VehicleMenu.OnlyWhenAlreadyMoving"},
+		{"Nothing Can Stop Me", "VehicleMenu.NothingCanStopMe"},
+		{"Fastest In The World", "VehicleMenu.FastestInTheWorld"},
+		{"Manual Only", "VehicleMenu.ManualOnly"},
+		{"Daytime Only", "VehicleMenu.DaytimeOnly"},
+		{"Hold Exit To Kill Engine", "VehicleMenu.HoldExitToKillEngine"},
+		{"Street Kid", "VehicleMenu.StreetKid"},
+		{"Professional", "VehicleMenu.Professional"},
+		{"Mech. Only", "VehicleMenu.MechOnly"},
+		{"Mech. + Visual", "VehicleMenu.MechPlusVisual"},
+		{"Mech. + Vis. + Cosmetic", "VehicleMenu.MechPlusVisualCosmetic"},
+		{"Both Colours", "VehicleMenu.BothColours"},
+		{"Primary Colour Only", "VehicleMenu.PrimaryColourOnly"},
+		{"Secondary Colour Only", "VehicleMenu.SecondaryColourOnly"},
+		{"Front Left Door", "VehicleMenu.DoorFrontLeft"},
+		{"Front Right Door", "VehicleMenu.DoorFrontRight"},
+		{"Rear Left Door", "VehicleMenu.DoorRearLeft"},
+		{"Rear Right Door", "VehicleMenu.DoorRearRight"},
+		{"Hood", "VehicleMenu.DoorHood"},
+		{"Trunk ", "VehicleMenu.DoorTrunk"},
+		{"Trunk 2", "VehicleMenu.DoorTrunk2"},
+		{"Driver", "VehicleMenu.Driver"},
+		{"Front Passenger", "VehicleMenu.FrontPassenger"},
+		{"Below Radar", "FuelMenu.BelowRadar"},
+		{"Above Radar", "FuelMenu.AboveRadar"},
+		{"On The Left Of Radar", "FuelMenu.OnTheLeftOfRadar"},
+		{"On The Right Of Radar", "FuelMenu.OnTheRightOfRadar"},
+		{"Everywhere", "FuelMenu.Everywhere"},
+		{"On Radar Only", "FuelMenu.OnRadarOnly"},
+		{"If Phone In Hand Only", "FuelMenu.IfPhoneInHandOnly"},
+		{"Via Hotkey", "WeaponMenu.ViaHotkey"},
+		{"Night Vision", "WeaponMenu.NightVision"},
+		{"Thermal Vision", "WeaponMenu.ThermalVision"},
+		{"For First Person Mode Only", "WeaponMenu.ForFirstPersonModeOnly"},
+		{"Add To Inventory", "WeaponMenu.AddToInventory"},
+		{"Saved Weapons Only", "WeaponMenu.SavedWeaponsOnly"},
+		{"One Star", "WeaponMenu.OneStar"},
+		{"Two Stars Or Less", "WeaponMenu.TwoStarsOrLess"},
+		{"Three Stars Or Less", "WeaponMenu.ThreeStarsOrLess"},
+		{"Four Stars Or Less", "WeaponMenu.FourStarsOrLess"},
+		{"Five Stars Or Less", "WeaponMenu.FiveStarsOrLess"},
+		{"Melee", "WeaponMenu.Melee"},
+		{"Handguns", "WeaponMenu.Handguns"},
+		{"Submachine Guns", "WeaponMenu.SubmachineGuns"},
+		{"Assault Rifles", "WeaponMenu.AssaultRifles"},
+		{"Shotguns", "WeaponMenu.Shotguns"},
+		{"Sniper Rifles", "WeaponMenu.SniperRifles"},
+		{"Heavy Weapons", "WeaponMenu.HeavyWeapons"},
+		{"Thrown Weapons", "WeaponMenu.ThrownWeapons"},
+		{"Army", "WeaponMenu.TintArmy"},
+		{"LSPD", "WeaponMenu.TintLSPD"},
+		{"Platinum", "WeaponMenu.TintPlatinum"},
+		{"Calm", "WorldMenu.Calm"},
+		{"Gentle Breeze", "WorldMenu.GentleBreeze"},
+		{"Strong Breeze", "WorldMenu.StrongBreeze"},
+		{"Often", "WorldMenu.Often"},
+		{"Very Often", "WorldMenu.VeryOften"},
+		{"Base Jumps", "WorldMenu.BaseJumps"},
+		{"Races", "WorldMenu.Races"},
+		{"Darts", "WorldMenu.Darts"},
+		{"Golf", "WorldMenu.Golf"},
+		{"Hunting", "WorldMenu.Hunting"},
+		{"Pilot School", "WorldMenu.PilotSchool"},
+		{"Shooting Range", "WorldMenu.ShootingRange"},
+		{"Tennis", "WorldMenu.Tennis"},
+		{"Triathlon", "WorldMenu.Triathlon"},
+		{"Yoga", "WorldMenu.Yoga"},
+		{"Random Weather", "WorldMenu.RandomWeather"},
+		{"Mixed Weather", "WorldMenu.MixedWeather"},
+		{"Custom Order", "WorldMenu.CustomOrder"},
+		{"Every 1 Min", "WorldMenu.Every1Min"},
+		{"Every 3 Min", "WorldMenu.Every3Min"},
+		{"Every 5 Min", "WorldMenu.Every5Min"},
+		{"Every 7 Min", "WorldMenu.Every7Min"},
+		{"Every 10 Min", "WorldMenu.Every10Min"},
+		{"Every 15 Min", "WorldMenu.Every15Min"},
+		{"Every 30 Min", "WorldMenu.Every30Min"},
+		{"Primary", "PaintMenu.Primary"},
+		{"Secondary", "PaintMenu.Secondary"},
+		{"Primary & Secondary", "PaintMenu.PrimaryAndSecondary"},
+		{"Pearlescent", "PaintMenu.Pearlescent"},
+		{"Wheels", "PaintMenu.Wheels"},
+		{"Interior", "PaintMenu.Interior"},
+		{"Dash", "PaintMenu.Dash"},
+		{"Classic", "PaintMenu.Classic"},
+		{"Metallic", "PaintMenu.Metallic"},
+		{"Matte", "PaintMenu.Matte"},
+		{"Metals", "PaintMenu.Metals"},
+		{"Util", "PaintMenu.Util"},
+		{"Worn", "PaintMenu.Worn"},
+		{"Chrome", "PaintMenu.Chrome"},
+		{"Index", "PaintMenu.Index"},
+		{"Custom", "PaintMenu.Custom"},
+		{"Saved Colour Sets", "PaintMenu.SavedColourSets"},
+		{"Random Colour", "PaintMenu.RandomColour"},
+		{"Molotov", "PropsMenu.ExplosionMolotov"},
+		{"Water Jet (Short)", "PropsMenu.ExplosionWaterJetShort"},
+		{"Gas Jet (Brief)", "PropsMenu.ExplosionGasJetBrief"},
+		{"Water Jet (Tall)", "PropsMenu.ExplosionWaterJetTall"},
+		{"Gas Jet (Prolonged)", "PropsMenu.ExplosionGasJetProlonged"},
+		{"Grenade", "PropsMenu.ExplosionGrenade"},
+		{"Smoke Bomb", "PropsMenu.ExplosionSmokeBomb"},
+		{"CS Gas 1", "PropsMenu.ExplosionCSGas1"},
+		{"CS Gas 2", "PropsMenu.ExplosionCSGas2"},
+		{"Flare", "PropsMenu.ExplosionFlare"},
+		{"Mine", "PropsMenu.ExplosionMine"},
+		{"Water Jet (Brief)", "PropsMenu.ExplosionWaterJetBrief"},
+		{"Blimp Explosion", "PropsMenu.ExplosionBlimp"},
+		{"Mini Detonation", "PropsMenu.ExplosionMiniDetonation"},
+		{"Small Fireball With Radius", "PropsMenu.ExplosionSmallFireballWithRadius"},
+		{"Small Fireball #1", "PropsMenu.ExplosionSmallFireball1"},
+		{"Small Fireball #2", "PropsMenu.ExplosionSmallFireball2"},
+		{"Small Fireball #3", "PropsMenu.ExplosionSmallFireball3"},
+		{"Medium Fireball #1", "PropsMenu.ExplosionMediumFireball1"},
+		{"Medium Fireball #2", "PropsMenu.ExplosionMediumFireball2"},
+		{"Medium Fireball #3", "PropsMenu.ExplosionMediumFireball3"},
+		{"Large Fireball #1", "PropsMenu.ExplosionLargeFireball1"},
+		{"Large Fireball #2", "PropsMenu.ExplosionLargeFireball2"},
+		{"Large Fireball #3", "PropsMenu.ExplosionLargeFireball3"},
+		{"Large Fireball #4", "PropsMenu.ExplosionLargeFireball4"},
+		{"Left", "NeonMenu.Left"},
+		{"Right", "NeonMenu.Right"},
+		{"Front", "NeonMenu.Front"},
+		{"Back", "NeonMenu.Back"},
+		{"Unknown", "NeonMenu.Unknown"},
+		{"Bright White", "NeonMenu.BrightWhite"},
+		{"Dim White", "NeonMenu.DimWhite"},
+		{"Electric Blue", "NeonMenu.ElectricBlue"},
+		{"Mint Green", "NeonMenu.MintGreen"},
+		{"Lime Green", "NeonMenu.LimeGreen"},
+		{"Golden Shower", "NeonMenu.GoldenShower"},
+		{"Pony Pink", "NeonMenu.PonyPink"},
+		{"Hot Pink", "NeonMenu.HotPink"},
+		{"Blacklight", "NeonMenu.Blacklight"},
+		{"Black Light", "NeonMenu.BlackLight"},
+		{"Stock", "NeonMenu.Stock"},
+		{"Wheel Category", "VehModMenu.WheelCategory"},
+		{"Wheel Choice", "VehModMenu.WheelChoice"},
+		{"Engine Sound", "VehModMenu.EngineSound"},
+		{"Xenon Lights Colour", "VehModMenu.XenonLightsColour"},
+		{"Sport", "VehModMenu.WheelSport"},
+		{"Muscle", "VehModMenu.WheelMuscle"},
+		{"Lowrider", "VehModMenu.WheelLowrider"},
+		{"SUV", "VehModMenu.WheelSUV"},
+		{"Offroad", "VehModMenu.WheelOffroad"},
+		{"Tuner", "VehModMenu.WheelTuner"},
+		{"Bike", "VehModMenu.WheelBike"},
+		{"High-End", "VehModMenu.WheelHighEnd"},
+		{"Benny's Originals", "VehModMenu.WheelBennysOriginals"},
+		{"Benny's Bespoke", "VehModMenu.WheelBennysBespoke"},
+		{"Formula", "VehModMenu.WheelFormula"},
+		{"Street", "VehModMenu.WheelStreet"},
+		{"Track", "VehModMenu.WheelTrack"},
+		{"Classical Horn Loop 1 Preview", "VehModMenu.HornClassicalLoop1Preview"},
+		{"Classical Horn 8 Preview", "VehModMenu.HornClassical8Preview"},
+		{"Classical Horn Loop 2 Preview", "VehModMenu.HornClassicalLoop2Preview"},
+		{"Halloween Loop 1 Preview", "VehModMenu.HornHalloweenLoop1Preview"},
+		{"Halloween Loop 2 Preview", "VehModMenu.HornHalloweenLoop2Preview"},
+		{"San Andreas Loop Preview", "VehModMenu.HornSanAndreasLoopPreview"},
+		{"Liberty City Loop Preview", "VehModMenu.HornLibertyCityLoopPreview"},
+		{"Festive Bells 1", "VehModMenu.HornFestiveBells1"},
+		{"Festive Bells 2", "VehModMenu.HornFestiveBells2"},
+		{"Festive Bells 3", "VehModMenu.HornFestiveBells3"},
+		{"Unknown Horn", "VehModMenu.UnknownHorn"},
+		{"Sun", "TimeMenu.DaySun"},
+		{"Mon", "TimeMenu.DayMon"},
+		{"Tue", "TimeMenu.DayTue"},
+		{"Wed", "TimeMenu.DayWed"},
+		{"Thu", "TimeMenu.DayThu"},
+		{"Fri", "TimeMenu.DayFri"},
+		{"Sat", "TimeMenu.DaySat"},
+		{"IsFreeAiming", "AimbotMenu.IsFreeAiming"},
+		{"Nearest Crosshair", "AimbotMenu.NearestCrosshair"},
+		{"Title Text", "MiscMenu.MenuColorTitleText"},
+		{"Title Box", "MiscMenu.MenuColorTitleBox"},
+		{"Item Text", "MiscMenu.MenuColorItemText"},
+		{"Item Box", "MiscMenu.MenuColorItemBox"},
+		{"Active Item Text", "MiscMenu.MenuColorActiveItemText"},
+		{"Active Item Box", "MiscMenu.MenuColorActiveItemBox"},
+		{"Locked List Item", "MiscMenu.MenuColorLockedListItem"},
+		{"Unlocked List Item", "MiscMenu.MenuColorUnlockedListItem"},
+		{"Filled Wanted Star", "MiscMenu.MenuColorFilledWantedStar"},
+		{"Empty Wanted Star", "MiscMenu.MenuColorEmptyWantedStar"},
+		{"Symbol When Sub-Menu Exists", "MiscMenu.MenuColorSymbolWhenSubMenuExists"},
+		{"Preview Image Borders", "MiscMenu.MenuColorPreviewImageBorders"},
+		{"Alpha (Opacity)", "MiscMenu.AlphaOpacity"},
+		{"White", "Common.ColorWhite"},
+		{"Black", "Common.ColorBlack"},
+		{"Red", "Common.ColorRed"},
+		{"Green", "Common.ColorGreen"},
+		{"Blue", "Common.ColorBlue"},
+		{"Orange", "Common.ColorOrange"},
+		{"Purple", "Common.ColorPurple"},
+		{"Grey", "Common.ColorGrey"},
+		{"Brown", "Common.ColorBrown"},
+		{"Pink", "Common.ColorPink"},
+		{"Yellow", "Common.ColorYellow"},
+		{"Gold", "Common.ColorGold"},
+		{"Dark Green", "Common.ColorDarkGreen"},
+		{"Dark Purple", "Common.ColorDarkPurple"},
+		{"Dark Blue", "Common.ColorDarkBlue"},
+		{"Player Skins", "BodyguardMenu.PlayerSkins"},
+		{"NPC Skins", "BodyguardMenu.NPCSkins"},
+		{"Online Skins", "BodyguardMenu.OnlineSkins"},
+		{"Bodyguard Skins", "BodyguardMenu.BodyguardSkins"},
+		{"Choose Neon Lights Color", "NeonMenu.ChooseNeonLightsColor"},
+		{"Vehicle Control Options", "VehicleMenu.VehicleControlOptions"},
+		{"Object Placement", "PropsMenu.ObjectPlacement"},
+	};
+	auto it = menuTextKeys.find(englishText);
+	if(it != menuTextKeys.end()){
+		return tr(it->second, englishText);
+	}
+	const std::string mphSuffix = " (MPH)";
+	if(englishText.size() >= mphSuffix.size() &&
+		englishText.compare(englishText.size() - mphSuffix.size(), mphSuffix.size(), mphSuffix) == 0){
+		return englishText.substr(0, englishText.size() - mphSuffix.size()) + " (" + tr("Common.MPH", "MPH") + ")";
+	}
+	return englishText;
+}""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
+    """void draw_menu_header_line(std::string caption, float lineWidth, float lineHeight, float lineTop, float lineLeft, float textLeft, bool active, bool rescaleText = true, int curPage = 1, int pageCount = 1){""",
+    """void draw_menu_header_line(std::string caption, float lineWidth, float lineHeight, float lineTop, float lineLeft, float textLeft, bool active, bool rescaleText = true, int curPage = 1, int pageCount = 1){
+	caption = tr_menu_text(caption);""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
+    """set_status_text("Current health modified");""",
+    """set_status_text(tr("MainMenu.CurrentHealthModified", "Current health modified"));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
+    """set_status_text("Maximum health modified");""",
+    """set_status_text(tr("MainMenu.MaximumHealthModified", "Maximum health modified"));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
+    """set_status_text("Current armor modified");""",
+    """set_status_text(tr("MainMenu.CurrentArmorModified", "Current armor modified"));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
+    """set_status_text("Maximum armor modified");""",
+    """set_status_text(tr("MainMenu.MaximumArmorModified", "Maximum armor modified"));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
+    """set_status_text("Whoops, nothing to see here");""",
+    """set_status_text(tr("MainMenu.WhoopsNothingToSeeHere", "Whoops, nothing to see here"));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.cpp", []).append((
+    """void draw_menu_line(std::string caption, float lineWidth, float lineHeight, float lineTop, float lineLeft, float textLeft, bool active, bool title, bool rescaleText){""",
+    """void draw_menu_line(std::string caption, float lineWidth, float lineHeight, float lineTop, float lineLeft, float textLeft, bool active, bool title, bool rescaleText){
+	caption = tr_menu_text(caption);""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.cpp", []).append((
+    """return this->captions().at(this->value);""",
+    """return tr_menu_text(this->captions().at(this->value));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.cpp", []).append((
+    """cash >= 0 ? set_status_text("Cash added") : set_status_text("Cash removed");""",
+    """cash >= 0 ? set_status_text(tr("MainMenu.CashAdded", "Cash added")) : set_status_text(tr("MainMenu.CashRemoved", "Cash removed"));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """return "Unknown Explosion ID " + std::to_string(id);""",
+    """return tr("PropsMenu.UnknownExplosionIDPrefix", "Unknown Explosion ID ") + std::to_string(id);""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label A");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "A");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label B");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "B");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label C");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "C");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label D");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "D");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label E");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "E");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label F");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "F");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label G");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "G");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label H");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "H");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label J");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "J");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """set_status_text_centre_screen("Null prop - label K");""",
+    """set_status_text_centre_screen(tr("PropsMenu.NullPropLabelPrefix", "Null prop - label ") + "K");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/script.cpp", []).append((
+    """~HUD_COLOUR_WHITE~ ver. ~HUD_COLOUR_MENU_YELLOW~""",
+    """~HUD_COLOUR_WHITE~" + tr("MainMenu.VersionPrefix", " ver. ") + "~HUD_COLOUR_MENU_YELLOW~""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/vehicle_weapons.cpp", []).append((
+    """set_status_text("Player isn't in a vehicle");""",
+    """set_status_text(tr("VehicleMenu.PlayerIsnTInAVehicle", "Player isn't in a vehicle"));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/weapons.cpp", []).append((
+    """item->caption = label.empty() ? ("Livery " + std::to_string(i)) : label;""",
+    """item->caption = label.empty() ? (tr("WeaponMenu.LiveryNumberPrefix", "Livery ") + std::to_string(i)) : label;""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    """return "Sun";""",
+    """return tr("TimeMenu.DaySun", "Sun");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    """return "Mon";""",
+    """return tr("TimeMenu.DayMon", "Mon");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    """return "Tue";""",
+    """return tr("TimeMenu.DayTue", "Tue");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    """return "Wed";""",
+    """return tr("TimeMenu.DayWed", "Wed");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    """return "Thu";""",
+    """return tr("TimeMenu.DayThu", "Thu");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    """return "Fri";""",
+    """return tr("TimeMenu.DayFri", "Fri");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    """return "Sat";""",
+    """return tr("TimeMenu.DaySat", "Sat");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehmodmenu.cpp", []).append((
+    """return ("Modded Plate " + std::to_string(index - 5));""",
+    """return (tr("VehModMenu.ModdedPlatePrefix", "Modded Plate ") + std::to_string(index - 5));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).append((
+    """SEAT_NAMES.push_back("Rear Passenger " + std::to_string(i + 1));""",
+    """SEAT_NAMES.push_back(tr("VehicleMenu.RearPassengerPrefix", "Rear Passenger ") + std::to_string(i + 1));""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/paintmenu.cpp", []).append((
+    """item->caption = paints.at(a).name;""",
+    """item->caption = tr("PaintMenu.Color." + paints.at(a).name, paints.at(a).name);""",
+    1,
+))
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
