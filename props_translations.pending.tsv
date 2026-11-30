@@ -1318,3 +1318,123 @@ prop_sign_road_05a	Знак «Пешеходный переход»
 prop_sign_road_05i	Знак «Олени»
 prop_06_sig1_e	Указатель направления
 prop_sign_road_04o	Знак «Убирайте за собакой»
+prop_sign_road_03e	Знак «Не перекрывайте перекрёсток»
+prop_sign_road_05j	Знак «Утки»
+prop_sign_road_06i	Знак «Выезд: 25 миль/ч»
+prop_sign_road_06j	Знак «Выезд: 55 миль/ч»
+prop_06_sig1_g	Указатель направления к выезду
+prop_sign_road_03y	Знак «Только выезд»
+prop_sign_road_05k	Знак «Камнепад»
+prop_sign_road_05l	Знак «Возможны наводнения»
+prop_sign_freewayentrance	Знак «Въезд на скоростную автомагистраль»
+prop_sign_road_02a	Знак «Уступите дорогу»
+prop_sign_road_05m	Знак «Скрытый перекрёсток»
+prop_sign_road_05n	Знак «Лошади»
+prop_sign_road_03d	Знак «Больница»
+prop_sign_interstate_01	Знак межштатной автомагистрали №1
+prop_sign_interstate_02	Знак межштатной автомагистрали №2
+prop_sign_interstate_03	Знак межштатной автомагистрали №3
+prop_sign_interstate_04	Знак межштатной автомагистрали №4
+prop_sign_interstate_05	Знак межштатной автомагистрали №5
+prop_sign_road_05p	Знак «Слияние дорог»
+prop_sign_road_05z	Знак «Перекрёсток»
+prop_sign_road_04m	Знак «Не ходить по дамбе»
+prop_sign_road_03g	Знак «Держитесь правее»
+prop_sign_road_03f	Знак «Держитесь правее»
+prop_sign_road_09c	Знак со стрелкой налево
+prop_sign_road_05c	Знак «Поворот налево»
+prop_sign_road_06q	Знак «Только налево»
+prop_sign_road_05e	Знак «Поворот налево»
+prop_sign_loading_1	Знак «Только погрузка»
+prop_sign_road_03j	Знак «Местный проезд»
+prop_sign_road_03k	Знак «Осторожно, поезд»
+prop_sign_road_05o	Знак «Слияние полос»
+prop_sign_road_04i	Знак «Велосипедам запрещено»
+prop_sign_road_04n	Знак «Собакам запрещено»
+prop_sign_road_03a	Знак «Въезд запрещён»
+prop_sign_road_03b	Знак «Въезд запрещён, встречное направление»
+prop_sign_road_04v	Знак «Не кормить»
+prop_sign_road_04g	Знак «Рыбалка запрещена»
+prop_sign_road_06s	Знак «Попутчиков не брать»
+prop_sign_road_03o	Знак «Не сигналить»
+prop_sign_road_03n	Знак «Не оставлять двигатель работающим»
+prop_sign_road_03l	Знак «Поворот налево запрещён»
+prop_sign_road_03h	Знак «Не мусорить» №1
+prop_sign_road_03i	Знак «Не мусорить» №2
+prop_sign_road_04r	Знак «Не задерживаться»
+prop_sign_road_04a	Знак «Стоянка запрещена» №1
+prop_sign_road_04w	Знак «Стоянка запрещена» №2
+prop_sign_road_04za	Знак «Стоянка запрещена» №3
+prop_sign_road_04zb	Знак «Стоянка запрещена» №4
+prop_sign_road_06l	Знак «Обгон запрещён»
+prop_sign_road_03p	Знак «Не включать музыку»
+prop_sign_road_04x	Знак «Остановка запрещена»
+prop_sign_road_05r	Знак «Сквозной проезд запрещён»
+prop_sign_road_03v	Знак «Проезд грузовиков запрещён»
+prop_sign_road_03u	Знак «Грузовикам поворот направо запрещён»
+prop_sign_road_03t	Знак «Грузовикам повороты запрещены»
+prop_sign_road_03s	Знак «Грузовикам запрещено»
+prop_sign_road_03m	Знак «Разворот запрещён»
+prop_sign_road_07b	Знак «Одностороннее движение налево»
+prop_sign_road_07a	Знак «Одностороннее движение направо»
+prop_sign_road_09f	Оранжево-белые шевроны
+prop_sign_parking_1	Знак «Выезд с парковки»
+prop_sign_road_04z	Знак «Часы работы парковки»
+prop_sign_road_04p	Знак «Не выгуливать животных на газоне»
+prop_sign_road_05s	Знак «Конец пирса»
+prop_sign_road_04q	Знак «Просьба соблюдать тишину»
+prop_sign_road_08a	Знак «Железнодорожный переезд с двумя путями»
+prop_sign_road_08b	Знак «Железнодорожный переезд с тремя путями»
+prop_sign_road_06k	Знак «Скорость на съезде: 35 миль/ч»
+prop_sign_road_03x	Знак «Гремучие змеи»
+prop_sign_road_09d	Знак со стрелкой направо
+prop_sign_road_05d	Знак «Поворот направо»
+prop_sign_road_06r	Знак «Только направо»
+prop_sign_road_05f	Знак «Поворот направо»
+prop_sign_road_03q	Знак «Дорога закрыта»
+prop_sign_route_01	Знак «Маршрут №1»
+prop_sign_route_11	Знак «Маршрут №11»
+prop_sign_route_13	Знак «Маршрут №13»
+prop_sign_road_04s	Знак «Правила штата Сан-Андреас»
+prop_sign_road_03r	Знак «Тротуар закрыт»
+prop_sign_road_05t	Знак «Скользкая дорога»
+prop_sign_road_05za	Знак «Разделение дороги»
+prop_sign_road_03z	Знак «Держитесь своей полосы»
+prop_sign_road_01a	Знак «Стоп»
+prop_sign_prologue_01a	Знак «Стоп» (заснеженный)
+prop_sign_road_01c	Знак «Впереди знак „Стоп“»
+prop_traffic_rail_3	Знак «Стоп перед железнодорожным переездом»
+prop_sign_road_01b	Знак «Стоп, встречное направление»
+prop_sign_taxi_1	Знак «Зона такси»
+prop_06_sig1_f	Знак «Направление сквозного движения»
+prop_sign_road_04y	Знак «Зона эвакуации»
+prop_sign_road_05u	Знак «Тракторы»
+prop_sign_road_05v	Знак «Трамваи»
+prop_sign_road_05w	Знак «Въезд для грузовиков»
+prop_sign_road_06n	Знак «Грузовикам: 20 миль/ч»
+prop_sign_road_06o	Знак «Грузовикам: 45 миль/ч»
+prop_sign_road_06p	Знак «Грузовикам: 55 миль/ч»
+prop_sign_road_06m	Знак «Грузовикам: 5 миль/ч»
+prop_sign_road_04t	Знак «Цунами»
+prop_sign_road_04u	Знак «Пользуйтесь пешеходным переходом»
+prop_sign_road_04b	Знак «Добро пожаловать на пляж»
+prop_sign_road_03w	Знак «Место обитания диких животных»
+prop_sign_road_09e	Жёлтый знак с красными точками
+prop_barrier_work01b	Знак дорожных работ №2
+prop_sec_barier_02b	Охранный барьер №1
+prop_sec_barier_04a	Охранный барьер №5
+prop_sec_barier_base_01	Основание охранного барьера
+prop_sec_barier_01a	Двойной охранный барьер
+prop_sec_barrier_ld_01a	Стойка охранного барьера №1
+prop_sec_barrier_ld_02a	Стойка охранного барьера №2
+prop_tollbooth_1	Пункт оплаты проезда
+prop_trafficdiv_01	Электронный знак объезда №1
+prop_trafficdiv_02	Электронный знак объезда №2
+prop_traffic_01a	Светофор
+prop_traffic_03a	Светофор №2
+prop_traffic_lightset_01	Отдельный четырёхсторонний светофор
+prop_traffic_03b	Пешеходный светофор
+prop_traffic_01b	Комплект светофоров №1
+prop_traffic_rail_1a	Светофоры железнодорожного переезда
+prop_tyre_wall_01	Стена из шин №1
+prop_tyre_wall_01b	Стена из шин №2
