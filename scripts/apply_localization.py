@@ -123,8 +123,8 @@ PATCHES = {
     "EnhancedNativeTrainer/src/features/weapons.cpp": [
         ('const std::string caption = "Cop Weapons Options";',
          'const std::string caption = tr("WeaponMenu.CopWeaponsOptions", "Cop Weapons Options");', 1),
-        ('const std::string caption = "Peds Don\'t Like Weapons Options";',
-         'const std::string caption = tr("WeaponMenu.PedsDontLikeWeaponsOptions", "Peds Don\'t Like Weapons Options");', 1),
+        ('\tconst std::string caption = "Peds Don\'t Like Weapons Options";',
+         '\tconst std::string caption = tr("WeaponMenu.PedsDontLikeWeaponsOptions", "Peds Don\'t Like Weapons Options");', 1),
         ('const std::string caption = "Weapon Options";',
          'const std::string caption = tr("WeaponMenu.WeaponOptions", "Weapon Options");', 1),
         ('label_caption = "Pistol 50";',
@@ -1891,12 +1891,7 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).app
 ))
 
 
-# This submenu heading is a visible label and was missing from the original patch list.
-EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/weapons.cpp", []).append((
-    """\tconst std::string caption = \"Peds Don't Like Weapons Options\";""",
-    """\tconst std::string caption = tr(\"WeaponMenu.PedsDontLikeWeaponsOptions\", \"Peds Don't Like Weapons Options\");""",
-    1,
-))
+
 
 # Explosion labels belong to Object Spawner's props.cpp, not bodyguards.cpp.
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).extend([
