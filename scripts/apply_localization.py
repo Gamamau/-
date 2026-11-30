@@ -2435,8 +2435,14 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).
 #include <iomanip>
 #include <sstream>
 #include <cmath>''', 1),
-    ('''int curr_c_pos = -1;''',
+    ('''int curr_c_pos = -1;
+
+// 0..15 maps to 0.5x..2.0x; index 5 preserves the current 1.0x widget size.
+int vehicleStatsWidgetScaleIndex = 5;''',
      '''int curr_c_pos = -1;
+
+// 0..15 maps to 0.5x..2.0x; index 5 preserves the current 1.0x widget size.
+int vehicleStatsWidgetScaleIndex = 5;
 
 static bool vehicleCompareEnabled = true;
 static bool vehicleCompareStateLoaded = false;
