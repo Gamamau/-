@@ -918,9 +918,9 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/paintmenu.cpp", [])
 
 # Localize the custom Windows file-dialog filter caption.
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/file_dialog.cpp", []).append((
-    """#include "file_dialog.h""" ,
-    """#include "file_dialog.h"
-#include "../io/translation.h""" ,
+    '''#include "file_dialog.h''',
+    '''#include "file_dialog.h"
+#include "../io/translation.h''',
     1,
 ))
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/file_dialog.cpp", []).append((
