@@ -838,3 +838,123 @@ prop_dock_bouy_1	Буй у причала №1
 prop_dock_bouy_3	Буй у причала №3
 prop_dock_bouy_5	Буй у причала №5
 prop_dock_rtg_ld	Подъёмник для контейнеров у причала
+prop_dock_crane_02_cab	Кабина портового крана №1
+p_dock_rtg_ld_cab	Кабина портового крана №2
+p_dock_crane_cable_s	Кабельный жгут портового крана
+p_dock_crane_cabl_s	Тросы портового крана
+p_dock_crane_sld_s	Центральная секция портового крана №1
+prop_dock_crane_02_hook	Крюк портового крана
+prop_dock_crane_lift	Подъёмник портового крана
+prop_dock_crane_02_ld	Башня портового крана
+p_dock_rtg_ld_wheel	Колесо портового крана
+prop_dock_float_1	Понтон у причала №1
+prop_kayak_01	Каяк №1
+p_steve_scuba_hood_s	Капюшон для дайвинга
+p_d_scuba_mask_s	Маска для дайвинга №1
+p_d_scuba_tank_s	Баллон для дайвинга №1
+p_michael_scuba_tank_s	Баллон для дайвинга №2
+p_s_scuba_tank_s	Баллон для дайвинга №3
+prop_mast_01	Корабельная мачта
+prop_ld_fan_01_old	Корабельный винт
+prop_ld_fan_01	Кожух корабельного винта
+prop_sub_chunk_01	Фрагмент подлодки
+prop_sub_cover_01	Крышка подлодки
+prop_sub_release	Пульт управления краном подлодки
+prop_sub_gantry	Опора крана подлодки
+prop_sub_crane_hook	Крюк крана подлодки
+prop_cs_sub_hook_01	Крюк подлодки
+prop_cs_sub_rope_01	Подъёмный трос подлодки
+prop_ld_bomb_01	Авиационная бомба
+prop_ld_bomb_01_open	Открытая авиационная бомба
+p_cargo_chute_s	Грузовой парашют
+prop_mb_cargo_02a	Груз военной базы №1
+prop_mb_cargo_03a	Груз военной базы №2
+prop_mb_cargo_04a	Груз военной базы №3
+prop_mb_crate_01a	Ящик военной базы №1
+prop_mb_crate_01a_set	Набор ящиков военной базы
+prop_mb_hesco_06	Барьер HESCO военной базы
+prop_mb_ordnance_03	Военное снаряжение базы
+prop_mb_sandblock_01	Песчаный блок военной базы №1
+prop_mb_sandblock_02	Песчаный блок военной базы №2
+prop_mil_crate_01	Военный ящик №1
+prop_mil_crate_02	Военный ящик №2
+prop_military_pickup_01	Неизвестное оружие военной базы
+prop_mb_ordnance_02	Ракеты на тележке
+prop_temp_carrier	Макет авианосца
+p_secret_weapon_02	Ящик с секретным оружием
+prop_sam_01	Зенитная ракета
+prop_flag_us	Американский флаг
+prop_artifact_01	Артефакт
+v_res_msonbed_s	Кровать
+prop_big_shit_02	Большая куча экскрементов №2
+p_finale_bld_pool_s	Лужа крови
+prop_novel_01	Книга: роман
+prop_cs_book_01	Книга: самооценка
+prop_cs_stock_book	Книга: крах фондового рынка
+prop_carwash_roller_horz	Горизонтальный ролик автомойки
+prop_carwash_roller_vert	Вертикальный ролик автомойки
+prop_hole_plug_01	Заглушка бетонного отверстия
+prop_defilied_ragdoll_01	Испачканный манекен
+prop_devin_box_01	Ящик Девина
+prop_cs_dog_lead_2a	Поводок для собаки №1
+prop_cs_dog_lead_2b	Поводок для собаки №2
+p_amb_drain_water_single	Слив воды (одиночный поток)
+prop_dummy_car	Пустой ящик
+prop_dummy_light	Макет светильника
+prop_ecg_01	Электрокардиограф
+prop_ecg_01_cable_01	Кабель электрокардиографа №1
+prop_employee_month_01	Награда «Сотрудник месяца» №1
+prop_employee_month_02	Награда «Сотрудник месяца» №2
+prop_fib_skylight_plug	Заглушка светового люка FIB
+prop_hand_toilet	Нога в унитазе
+prop_cs_frank_photo	Фото Франклина
+prop_idol_01	Идол №2
+prop_idol_case_01	Футляр для идола №1
+prop_idol_case_02	Футляр для идола №2 (закрытый)
+prop_idol_case	Футляр для идола №2 (открытый)
+prop_cs_rage_statue_p1	Статуя «Бессильная ярость», часть 1
+prop_cs_rage_statue_p2	Статуя «Бессильная ярость», часть 2
+prop_inflategate_01	Надувная арка авиагонки
+prop_inflatearch_01	Надувная арка
+prop_cs_leg_chain_01	Цепь на ноге
+p_lestersbed_s	Кровать Лестера
+p_lifeinv_neck_01_s	Шнурок с пропуском Lifeinvader
+prop_juice_pool_01	Брызги жидкости
+prop_mem_candle_01	Поминальная свеча №1
+prop_mem_candle_04	Поминальная свеча №4
+prop_mem_candle_05	Поминальная свеча №5
+prop_mem_candle_06	Поминальная свеча №6
+p_mbbed_s	Кровать Майкла
+prop_mr_raspberry_01	Мистер Малина №1
+prop_mr_rasberryclean	Чистый Мистер Малина
+prop_mugs_rm_flashb	Освещение для фото задержанного
+p_oil_slick_01	Масляное пятно
+prop_parachute	Парашют №1
+prop_v_parachute	Парашют №2
+prop_cs_para_ropes	Стропы парашюта
+p_parachute1_mp_dec	Парашют без рисунка
+p_parachute1_mp_s	Радужный парашют №1
+prop_cs_photoframe_01	Фоторамка
+prop_rad_waste_barrel_01	Бочка с радиоактивными отходами
+prop_recycle_light	Световой знак переработки
+prop_ld_int_safe_01	Сейф №1
+p_v_43_safe_s	Сейф №2
+prop_securityvan_lightrig	Световая установка инкассаторского фургона
+prop_sprink_park_01	Система полива в парке
+prop_spycam	Скрытая камера
+p_para_broken1_s	Запутавшийся парашют №1
+p_parachute_fallen_s	Запутавшийся парашют №2
+prop_time_capsule_01	Капсула времени
+p_v_res_tt_bed_s	Кровать Тревора
+prop_trailr_backside	Задняя часть трейлера Тревора (2D)
+p_spinning_anus_s	НЛО с мигающими огнями
+prop_water_corpse_01	Подводный труп №1
+prop_water_corpse_02	Подводный труп №2
+prop_vinewood_sign_01	Опора вывески Vinewood
+prop_wheelchair_01	Инвалидная коляска №1
+bike_test	Белый велосипед (призрачный)
+prop_amb_phone	Мобильный телефон
+prop_phone_ing	Телефон ING
+prop_phone_ing_02	Телефон ING №2
+prop_phone_ing_03	Телефон ING №3
+prop_phone_overlay_01	Макет телефона №1
