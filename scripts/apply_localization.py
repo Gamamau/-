@@ -2426,6 +2426,37 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/bodyguards.cpp", []
 
 
 
+# Read steering lock from the actual CHandlingData block. The pointer offset is
+# already used by ENT's fuel code and was cross-checked for Legacy and Enhanced.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/fuel.cpp", []).extend([
+    ('''#include <algorithm>''', '''#include <algorithm>
+#include <cmath>''', 1),
+    ('''int get_fuel_tank_offset()
+{
+	return 0x960;
+}''',
+     '''int get_fuel_tank_offset()
+{
+	return 0x960;
+}
+
+float get_vehicle_steering_lock(Vehicle vehicle)
+{
+	uint64_t handlingPtr = GetHandlingPtr(vehicle, get_fuel_tank_offset());
+	if (!handlingPtr) return 0.0f;
+	// CHandlingData::fSteeringLock (degrees).
+	float steeringLock = *reinterpret_cast<float*>(handlingPtr + 0x80);
+	if (!std::isfinite(steeringLock) || steeringLock < 1.0f || steeringLock > 90.0f) return 0.0f;
+	return steeringLock;
+}''', 1),
+])
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/fuel.h", []).append((
+    '''void fuel();''',
+    '''void fuel();
+float get_vehicle_steering_lock(Vehicle vehicle);''',
+    1,
+))
+
 # Compare the highlighted vehicle against the player's actual current vehicle.
 # This is implemented inside ENT's existing vehicle spawner; no external ASI is used.
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).extend([
@@ -2487,15 +2518,47 @@ static std::string vehicle_compare_value(float value, bool isSpeed){
 	return stream.str();
 }
 
+static std::unordered_map<Hash, float> vehicleSteeringLockCache;
+
+static float get_model_steering_lock(Hash modelHash){
+	auto cached = vehicleSteeringLockCache.find(modelHash);
+	if(cached != vehicleSteeringLockCache.end()) return cached->second;
+	if(!STREAMING::IS_MODEL_IN_CDIMAGE(modelHash) || !STREAMING::IS_MODEL_VALID(modelHash) || !VEHICLE::IS_MODEL_A_VEHICLE(modelHash)) return 0.0f;
+	if(!STREAMING::HAS_MODEL_LOADED(modelHash)){
+		STREAMING::REQUEST_MODEL(modelHash);
+		return 0.0f;
+	}
+
+	// A short-lived, invisible, collisionless probe reads the candidate model's
+	// own handling data. It is created far below the map and deleted immediately;
+	// the player's current vehicle is never modified or replaced.
+	Ped playerPed = PLAYER::PLAYER_PED_ID();
+	Vector3 playerCoords = ENTITY::GET_ENTITY_COORDS(playerPed, true);
+	Vehicle probe = VEHICLE::CREATE_VEHICLE(modelHash, playerCoords.x, playerCoords.y, playerCoords.z - 1000.0f, 0.0f, false, false, false);
+	if(probe == 0){
+		STREAMING::SET_MODEL_AS_NO_LONGER_NEEDED(modelHash);
+		return 0.0f;
+	}
+	ENTITY::SET_ENTITY_AS_MISSION_ENTITY(probe, true, true);
+	ENTITY::SET_ENTITY_VISIBLE(probe, false, false);
+	ENTITY::SET_ENTITY_COLLISION(probe, false, false);
+	ENTITY::FREEZE_ENTITY_POSITION(probe, true);
+	float steeringLock = get_vehicle_steering_lock(probe);
+	VEHICLE::DELETE_VEHICLE(&probe);
+	STREAMING::SET_MODEL_AS_NO_LONGER_NEEDED(modelHash);
+	if(steeringLock > 0.0f) vehicleSteeringLockCache[modelHash] = steeringLock;
+	return steeringLock;
+}
+
 static void draw_vehicle_comparison_widget(float x, float yBelowImage,
-	float selectedSpeed, float selectedAcceleration, float selectedBraking, float selectedTraction,
-	float currentSpeed, float currentAcceleration, float currentBraking, float currentTraction){
+	float selectedSpeed, float selectedAcceleration, float selectedBraking, float selectedHandling, float selectedTraction,
+	float currentSpeed, float currentAcceleration, float currentBraking, float currentHandling, float currentTraction){
 	int screen_w, screen_h;
 	GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
 	if(screen_w <= 0 || screen_h <= 0) return;
 
 	const float panelWidth = 420.0f / (float)screen_w;
-	const float panelHeight = 0.205f;
+	const float panelHeight = 0.235f;
 	const float panelX = x;
 	// MP_CAR_STATS' visible panel ends about 146px below its requested top at 1080p.
 	const float panelY = yBelowImage + (150.0f / (float)screen_h);
@@ -2505,21 +2568,24 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 		panelX + 0.006f, panelY + 0.003f, 0.17f, 245, 245, 245, 255);
 
 	const float rowTop = panelY + 0.029f;
-	const float rowHeight = 0.043f;
+	const float rowHeight = 0.037f;
 	const float barX = panelX + 0.008f;
 	const float barWidth = panelWidth - 0.016f;
 	const float barHeight = 0.0035f;
-	const std::string labels[4] = {
+	const std::string labels[5] = {
 		tr("VehicleMenu.StatTopSpeed", "Макс. скорость"),
 		tr("VehicleMenu.StatAcceleration", "Разгон"),
 		tr("VehicleMenu.StatBraking", "Торможение"),
+		tr("VehicleMenu.StatHandling", "Управляемость"),
 		tr("VehicleMenu.StatTraction", "Сцепление")
 	};
-	const float selectedValues[4] = { selectedSpeed, selectedAcceleration, selectedBraking, selectedTraction };
-	const float currentValues[4] = { currentSpeed, currentAcceleration, currentBraking, currentTraction };
-	for(int i = 0; i < 4; ++i){
+	const float selectedValues[5] = { selectedSpeed, selectedAcceleration, selectedBraking, selectedHandling, selectedTraction };
+	const float currentValues[5] = { currentSpeed, currentAcceleration, currentBraking, currentHandling, currentTraction };
+	for(int i = 0; i < 5; ++i){
 		float rowY = rowTop + (i * rowHeight);
-		std::string values = labels[i] + ": " + vehicle_compare_value(selectedValues[i], i == 0) + " / " + vehicle_compare_value(currentValues[i], i == 0);
+		std::string selectedText = i == 3 ? vehicle_compare_value(selectedValues[i], false) + "°" : vehicle_compare_value(selectedValues[i], i == 0);
+		std::string currentText = i == 3 ? vehicle_compare_value(currentValues[i], false) + "°" : vehicle_compare_value(currentValues[i], i == 0);
+		std::string values = labels[i] + ": " + selectedText + " / " + currentText;
 		draw_vehicle_compare_text(values, panelX + 0.007f, rowY, 0.145f, 238, 238, 238, 255);
 
 		float comparisonMaximum = max(0.0001f, max(selectedValues[i], currentValues[i]));
@@ -2552,9 +2618,11 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 				float currentAcceleration = VEHICLE::GET_VEHICLE_ACCELERATION(currentVehicle);
 				float currentBraking = VEHICLE::GET_VEHICLE_MAX_BRAKING(currentVehicle);
 				float currentTraction = VEHICLE::GET_VEHICLE_MAX_TRACTION(currentVehicle);
+				float selectedHandling = get_model_steering_lock(modelHash);
+				float currentHandling = get_vehicle_steering_lock(currentVehicle);
 				draw_vehicle_comparison_widget(x, yBelowImage,
-					estMaxSpeed, acceleration, braking, traction,
-					currentSpeed, currentAcceleration, currentBraking, currentTraction);
+					estMaxSpeed, acceleration, braking, selectedHandling, traction,
+					currentSpeed, currentAcceleration, currentBraking, currentHandling, currentTraction);
 			}
 		}
 	}''', 1),
