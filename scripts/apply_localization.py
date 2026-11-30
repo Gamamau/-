@@ -1449,6 +1449,16 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Rifles", "WeaponMenu.Rifles"},
 		{"Heavy", "WeaponMenu.Heavy"},
 		{"Explosives", "WeaponMenu.Explosives"},
+		{"Azteca", "SkinsMenu.ModelAzteca"},
+		{"Car 3 Guy 1", "SkinsMenu.ModelCar3Guy1"},
+		{"Car 3 Guy 2", "SkinsMenu.ModelCar3Guy2"},
+		{"Moped Guy", "SkinsMenu.ModelMopedGuy"},
+		{"Movie Star", "SkinsMenu.ModelMovieStar"},
+		{"Old Man", "SkinsMenu.ModelOldMan"},
+		{"Ranger", "SkinsMenu.ModelRanger"},
+		{"Stranger", "SkinsMenu.ModelStranger"},
+		{"Tramp", "SkinsMenu.ModelTramp"},
+		{"Vagos", "SkinsMenu.ModelVagos"},
 	};
 	auto it = menuTextKeys.find(englishText);
 	if(it != menuTextKeys.end()){
