@@ -2355,7 +2355,7 @@ def main() -> None:
     if not translation_path.is_file():
         raise SystemExit(f"translation.ini not found: {translation_path}")
     translation_text = translation_path.read_text(encoding="utf-8-sig")
-    prop_entries = re.findall(r"^(PropsMenu\\.Prop\\.[^=]+)=(.*)$", translation_text, re.MULTILINE)
+    prop_entries = re.findall(r"^(PropsMenu\.Prop\.[^=]+)=(.*)$", translation_text, re.MULTILINE)
     prop_keys = [key for key, _ in prop_entries]
     expected_prop_keys = {f"PropsMenu.Prop.{model}" for model, _, _ in props}
     missing_prop_keys = sorted(expected_prop_keys - set(prop_keys))
@@ -2369,7 +2369,7 @@ def main() -> None:
         )
 
     categories = {category for _, _, category in props}
-    category_keys = set(re.findall(r"^(PropsMenu\\.Category\\.[^=]+)=", translation_text, re.MULTILINE))
+    category_keys = set(re.findall(r"^(PropsMenu\.Category\.[^=]+)=", translation_text, re.MULTILINE))
     missing_categories = sorted(f"PropsMenu.Category.{category}" for category in categories if f"PropsMenu.Category.{category}" not in category_keys)
     if missing_categories:
         raise SystemExit("Missing prop category translations: " + ", ".join(missing_categories))
