@@ -2341,6 +2341,15 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).
 
 
 
+# Reuse the existing 161 paint translations for dashboard and trim colour menus.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehmod_interiorcols.cpp", []).append((
+    '''item->caption = b.name;''',
+    '''item->caption = tr("PaintMenu.ColourId" + std::to_string(b.colorIndex), b.name);''',
+    2,
+))
+
+
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
