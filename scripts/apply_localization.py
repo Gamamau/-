@@ -302,6 +302,29 @@ EXTRA_PATCHES = {
         ('''\treturn draw_generic_menu<int>(menuItems, 0, "Choose Xenon Color", onconfirm_xenon_selection, onhighlight_xenon_selection, NULL, vehicle_menu_interrupt);''',
          '''\treturn draw_generic_menu<int>(menuItems, 0, tr("VehModMenu.ChooseXenonColor", "Choose Xenon Color"), onconfirm_xenon_selection, onhighlight_xenon_selection, NULL, vehicle_menu_interrupt);''', 1),
     ],
+    "EnhancedNativeTrainer/src/io/translation.cpp": [
+        ('''\t\t// getline on a \\r\\n file leaves a trailing \\r - trim() below handles that too, but
+\t\t// strip it first so an all-whitespace-after-\\r line isn't mistaken for having content.
+\t\tline = trim(line);
+\t\tif(line.empty() || line[0] == ';' || line[0] == '#' || line[0] == '[') continue;
+
+\t\tsize_t eq = line.find('=');
+\t\tif(eq == std::string::npos) continue;
+
+\t\tstd::string key = trim(line.substr(0, eq));
+\t\tstd::string value = trim(line.substr(eq + 1));''',
+         '''\t\t// Preserve leading/trailing spaces in values: translated prefixes and suffixes rely on them.
+\t\t// Strip only CR from CRLF files; do not trim the value itself.
+\t\tif(!line.empty() && line.back() == '\\r') line.pop_back();
+\t\tstd::string trimmedLine = trim(line);
+\t\tif(trimmedLine.empty() || trimmedLine[0] == ';' || trimmedLine[0] == '#' || trimmedLine[0] == '[') continue;
+
+\t\tsize_t eq = line.find('=');
+\t\tif(eq == std::string::npos) continue;
+
+\t\tstd::string key = trim(line.substr(0, eq));
+\t\tstd::string value = line.substr(eq + 1);''', 1),
+    ],
 }
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
@@ -331,7 +354,7 @@ def main() -> None:
             file_count += found
 
         include = '#include "../io/translation.h"'
-        if include not in updated:
+        if include not in updated and relative != "EnhancedNativeTrainer/src/io/translation.cpp":
             first_include_end = updated.find("\n", updated.find("#include"))
             if first_include_end < 0:
                 raise SystemExit(f"{relative}: could not find include block")
