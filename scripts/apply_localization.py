@@ -123,8 +123,8 @@ PATCHES = {
     "EnhancedNativeTrainer/src/features/weapons.cpp": [
         ('const std::string caption = "Cop Weapons Options";',
          'const std::string caption = tr("WeaponMenu.CopWeaponsOptions", "Cop Weapons Options");', 1),
-        ('const std::string caption = "Peds Don\\'t Like Weapons Options";',
-         'const std::string caption = tr("WeaponMenu.PedsDontLikeWeaponsOptions", "Peds Don\\'t Like Weapons Options");', 1),
+        ('const std::string caption = "Peds Don\'t Like Weapons Options";',
+         'const std::string caption = tr("WeaponMenu.PedsDontLikeWeaponsOptions", "Peds Don\'t Like Weapons Options");', 1),
         ('const std::string caption = "Weapon Options";',
          'const std::string caption = tr("WeaponMenu.WeaponOptions", "Weapon Options");', 1),
         ('label_caption = "Pistol 50";',
