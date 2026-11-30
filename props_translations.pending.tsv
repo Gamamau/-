@@ -1,0 +1,120 @@
+# model\tRussian label\nprop_kt1_06_door_l	Дверь KT1 06 (левая)
+prop_kt1_06_door_r	Дверь KT1 06 (правая)
+prop_kt1_10_mpdoor_l	Дверь KT1 10 MP (левая)
+prop_kt1_10_mpdoor_r	Дверь KT1 10 MP (правая)
+kt1_11_mp_door	Дверь KT1 11 MP
+prop_faceoffice_door_l	Дверь Lifeinvader (левая)
+prop_faceoffice_door_r	Дверь Lifeinvader (правая)
+prop_magenta_door	Пурпурная дверь
+prop_section_garage_01	Гаражная дверь автомастерской
+prop_michael_door	Дверь Майкла
+prop_mineshaft_door	Дверь шахты
+prop_motel_door_09	Дверь мотеля
+p_cut_door_01	Дверь для кат-сцены №1
+p_cut_door_02	Дверь для кат-сцены №2
+p_cut_door_03	Дверь для кат-сцены №3
+prop_paynspray_door_l	Дверь автомастерской Pay ’n’ Spray (левая)
+prop_police_door_l	Дверь полицейского участка (левая)
+prop_police_door_l_dam	Повреждённая дверь полицейского участка (левая)
+prop_police_door_r	Дверь полицейского участка (правая)
+prop_police_door_r_dam	Повреждённая дверь полицейского участка (правая)
+pop_v_bank_door_l	Дверь банка (левая)
+pop_v_bank_door_r	Дверь банка (правая)
+prop_pris_door_02	Тюремная дверь №2
+prop_ret_door	Дверь Ret №1
+prop_ret_door_02	Дверь Ret №2
+prop_ret_door_03	Дверь Ret №3
+prop_ret_door_04	Дверь Ret №4
+prop_ql_revolving_door	Вращающаяся дверь
+p_po1_01_doorm_s	Ржавая дверь корабля
+prop_shop_front_door_l	Входная дверь магазина (левая)
+prop_shop_front_door_r	Входная дверь магазина (правая)
+prop_showroom_door_l	Дверь автосалона (левая)
+prop_showroom_door_r	Дверь автосалона (правая)
+sm_14_mp_door_l	Дверь SM14 MP (левая)
+sm_14_mp_door_r	Дверь SM14 MP (правая)
+prop_sm1_11_doorl	Дверь SM1 11 (левая)
+prop_sm1_11_doorr	Дверь SM1 11 (правая)
+prop_ss1_10_door_l	Дверь SS1 10 (левая)
+prop_ss1_10_door_r	Дверь SS1 10 (правая)
+prop_ss1_mpint_door_l	Дверь SS1 MP (левая)
+prop_ss1_mpint_door_r	Дверь SS1 MP (правая)
+prop_bs_map_door_01	Дверь «Только для персонала»
+prop_strip_door_01	Дверь стрип-клуба
+prop_sec_gate_01c	Рольставни хранилища Union Depository №1
+prop_v_door_44	Дверь V №44
+v_ilev_fib_door1_s	Дверь FIB
+prop_ld_vault_door	Дверь хранилища №1
+p_fin_vaultdoor_s	Дверь хранилища №2
+prop_vault_shutter	Рольставни хранилища
+prop_wardrobe_door_01	Дверца шкафа
+prop_bh1_09_mp_l	Дверь Weazel Plaza (левая)
+prop_bh1_09_mp_r	Дверь Weazel Plaza (правая)
+prop_ld_garaged_01	Деревянные гаражные ворота
+prop_amb_beer_bottle	Бутылка пива №1
+prop_bong_01	Бонг №1
+prop_coke_block_01	Блок кокаина
+prop_coke_block_half_a	Половина блока кокаина (A)
+prop_cs_crackpipe	Трубка для крэка
+prop_drug_burner	Горелка для наркотиков
+prop_new_drug_pack_01	Пакет с наркотиками и парашютом
+prop_drug_package	Пакет с наркотиками №1
+prop_drug_package_02	Пакет с наркотиками №2
+prop_mp_drug_pack_blue	Синий пакет с наркотиками
+prop_cs_meth_pipe	Трубка для метамфетамина
+prop_syringe_01	Шприц
+prop_weed_bottle	Бутылка с марихуаной
+prop_weed_pallet	Поддон с марихуаной
+prop_weed_01	Куст марихуаны №1
+prop_weed_tub_01	Контейнер с марихуаной
+prop_weed_tub_01b	Контейнер с марихуаной и ремнями
+p_cablecar_s	Канатная кабинка
+p_cablecar_s_door_l	Дверь канатной кабинки (левая)
+p_cablecar_s_door_r	Дверь канатной кабинки (правая)
+prop_cup_saucer_01	Чашка с блюдцем (аттракцион)
+prop_ld_ferris_wheel	Колесо обозрения
+prop_ferris_car_01	Кабинка колеса обозрения
+prop_roller_car_01	Вагончик американских горок №1
+prop_funfair_zoltan	Витрина Золтана
+prop_fncbeach_01a	Пляжное ограждение №1
+prop_ld_barrier_01	Брезентовое ограждение
+prop_ch2_wdfence_01	Деревянный забор Ch2 №1
+prop_fnclink_01d	Сетчатый забор №1
+prop_fnclink_02p	Сетчатый забор №2
+prop_fnclink_04d	Сетчатый забор №3
+prop_fnclink_06a	Сетчатый забор №5
+prop_fnclink_06c	Сетчатый забор №7
+prop_fncglass_01a	Сетчатый забор №9
+prop_fnclink_01a	Сетчатый забор №10
+prop_fnclink_01f	Сетчатый забор №14
+prop_fnclink_02i	Сетчатый забор №24
+prop_fnclink_02k	Сетчатый забор №26
+prop_fnclink_03a	Сетчатый забор №31
+prop_fnclink_04g	Сетчатый забор №44
+prop_fnclink_04j	Сетчатый забор №46
+prop_fnclink_05b	Сетчатый забор №51
+prop_fnclink_07a	Сетчатый забор №54
+prop_fnclink_08b	Сетчатый забор №58
+prop_fnclink_09a	Сетчатый забор №60
+prop_fnclink_02a_sdt	Сетчатый забор №64
+prop_fnclink_10d_ld	Сетчатый забор №65
+prop_fnclink_05crnr1	Угол сетчатого забора №1
+prop_fnclink_09crnr1	Угол сетчатого забора №2
+prop_fnclink_09frame	Рама сетчатого забора
+prop_fnclink_05pole	Столб сетчатого забора
+prop_fnclink_08post	Стойка сетчатого забора
+prop_fncconstruc_ld	Строительное ограждение
+prop_fnccorgm_02a	Забор из профнастила №1
+prop_fnccorgm_02c	Забор из профнастила №3
+prop_fnccorgm_02d	Забор из профнастила №4
+prop_fnccorgm_04a	Забор из профнастила №11
+prop_fnc_farm_01b	Фермерский забор №2
+prop_fnc_farm_01d	Фермерский забор №4
+prop_gold_vault_fence_l	Ограждение золотого хранилища (левая секция)
+prop_ld_balastrude	Балюстрада LD
+prop_ld_balcfnc_01b	Балконное ограждение LD №1B
+prop_fnclog_01c	Забор из брёвен №1
+prop_fnclog_02b	Забор из брёвен №3
+prop_fnclog_03a	Забор из брёвен №4
+prop_premier_fence_01	Ограждение кинопремьеры №1
+prop_premier_fence_02	Ограждение кинопремьеры №2
