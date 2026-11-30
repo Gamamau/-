@@ -2494,9 +2494,6 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
 	if(screen_w <= 0 || screen_h <= 0) return;
 
-	VehicleStatBars selectedBars = normalize_vehicle_stats(selectedSpeed, selectedAcceleration, selectedBraking, selectedTraction);
-	VehicleStatBars currentBars = normalize_vehicle_stats(currentSpeed, currentAcceleration, currentBraking, currentTraction);
-
 	const float panelWidth = 420.0f / (float)screen_w;
 	const float panelHeight = 0.205f;
 	const float panelX = x;
@@ -2520,21 +2517,21 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	};
 	const float selectedValues[4] = { selectedSpeed, selectedAcceleration, selectedBraking, selectedTraction };
 	const float currentValues[4] = { currentSpeed, currentAcceleration, currentBraking, currentTraction };
-	const float selectedPercents[4] = { selectedBars.topSpeedPct, selectedBars.accelerationPct, selectedBars.brakingPct, selectedBars.tractionPct };
-	const float currentPercents[4] = { currentBars.topSpeedPct, currentBars.accelerationPct, currentBars.brakingPct, currentBars.tractionPct };
-
 	for(int i = 0; i < 4; ++i){
 		float rowY = rowTop + (i * rowHeight);
 		std::string values = labels[i] + ": " + vehicle_compare_value(selectedValues[i], i == 0) + " / " + vehicle_compare_value(currentValues[i], i == 0);
 		draw_vehicle_compare_text(values, panelX + 0.007f, rowY, 0.145f, 238, 238, 238, 255);
 
+		float comparisonMaximum = max(0.0001f, max(selectedValues[i], currentValues[i]));
+		float selectedPercent = selectedValues[i] * 100.0f / comparisonMaximum;
+		float currentPercent = currentValues[i] * 100.0f / comparisonMaximum;
 		bool selectedIsBetter = selectedValues[i] > currentValues[i];
 		bool valuesEqual = std::fabs(selectedValues[i] - currentValues[i]) < 0.0001f;
 		int selectedR = valuesEqual ? 190 : (selectedIsBetter ? 80 : 240);
 		int selectedG = valuesEqual ? 190 : (selectedIsBetter ? 210 : 80);
 		int selectedB = valuesEqual ? 190 : (selectedIsBetter ? 110 : 80);
-		draw_vehicle_compare_bar(barX, rowY + 0.019f, barWidth, barHeight, selectedPercents[i], selectedR, selectedG, selectedB);
-		draw_vehicle_compare_bar(barX, rowY + 0.027f, barWidth, barHeight, currentPercents[i], 100, 160, 225);
+		draw_vehicle_compare_bar(barX, rowY + 0.019f, barWidth, barHeight, selectedPercent, selectedR, selectedG, selectedB);
+		draw_vehicle_compare_bar(barX, rowY + 0.027f, barWidth, barHeight, currentPercent, 100, 160, 225);
 	}
 }''', 1),
     ('''void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
