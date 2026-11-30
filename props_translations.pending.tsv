@@ -718,3 +718,123 @@ prop_cs_bowl_01b	Миска №2
 v_res_tt_bowlpile02	Стопка чистых мисок
 v_res_tt_bowl	Грязная миска
 v_res_tt_bowlpile01	Стопка грязных мисок
+prop_cs_champ_flute	Бокал для шампанского
+v_res_fa_chopbrd	Разделочная доска
+prop_cleaver	Тесак
+prop_coffee_mac_02	Кофемашина
+prop_coolbox_01	Термоконтейнер
+prop_copper_pan	Медная сковорода
+v_res_mcofcup	Чашка для эспрессо
+prop_fish_slice_01	Лопатка для рыбы
+v_res_foodjara	Банка для еды №1
+v_res_foodjarc	Банка для еды №3
+prop_foodprocess_01	Кухонный комбайн
+prop_cs_fork	Вилка
+prop_fridge_01	Холодильник №1
+prop_cs_fridge	Холодильник №2
+prop_cs_fridge_door	Дверца холодильника №2
+prop_fridge_03	Холодильник №3
+prop_sh_tt_fridgedoor	Дверца холодильника №3
+v_res_tt_pot02	Сковорода №1
+prop_wheat_grass_glass	Стакан напитка из ростков пшеницы
+prop_cs_kettle_01	Чайник №1
+prop_kettle	Чайник №2
+prop_kitch_juicer	Кухонная соковыжималка
+prop_kitch_pot_fry	Кастрюля для жарки
+prop_kitch_pot_huge	Огромная кастрюля
+prop_kitch_pot_lrg	Большая кастрюля №1
+prop_kitch_pot_lrg2	Большая кастрюля №2
+prop_kitch_pot_sm	Маленькая кастрюля
+v_ret_ta_paproll	Рулон кухонных полотенец
+prop_knife	Нож
+prop_ladel	Половник
+prop_lime_jar	Банка с лаймом
+prop_micro_02	Микроволновка №2
+prop_micro_cs_01	Микроволновка №3
+prop_micro_cs_01_door	Дверца микроволновки №3
+prop_mug_04	Кружка №1
+prop_mug_01	Кружка №2
+prop_mug_03	Кружка №4
+v_res_tt_mug01	Кружка №6
+v_serv_bs_mug	Кружка №8
+prop_pitcher_01_cs	Кувшин
+prop_cs_plate_01	Тарелка №1
+prop_plate_01	Тарелка №2
+prop_plate_04	Тарелка №3
+prop_plate_03	Тарелка №5
+v_res_tt_platepile	Стопка чистых тарелок
+v_res_tt_plate01	Грязная тарелка
+v_res_mplatelrg	Большая тарелка
+v_res_mplatesml	Маленькая тарелка
+prop_plate_stand_01	Подставка для тарелок
+prop_pot_01	Кастрюля №1
+prop_pot_02	Кастрюля №2
+prop_pot_03	Кастрюля №3
+v_ret_fh_pot01	Кастрюля №9
+v_ret_fh_pot02	Кастрюля №10
+v_res_fa_potcof	Кофейник
+prop_cs_saucer_01	Блюдце
+prop_scourer_01	Мочалка для посуды
+prop_shot_glass	Рюмка
+prop_sh_shot_glass	Рюмка №2
+prop_cs_silver_tray	Серебряный поднос
+prop_cs_sink_filler	Смеситель для раковины №1
+prop_cs_sink_filler_02	Смеситель для раковины №2
+v_res_fa_basket	Маленькая корзина №1
+v_res_tt_basket	Маленькая корзина №2
+prop_sh_tall_glass	Высокий стакан №1
+prop_toaster_01	Тостер №1
+prop_toaster_02	Тостер №2
+prop_trailr_fridge	Холодильник Тревора
+prop_tumbler_01_empty	Пустой стакан №1
+prop_tumbler_01b	Стакан №2
+prop_whisk	Венчик
+prop_wok	Вок
+prop_acc_guitar_01	Акустическая гитара
+prop_acc_guitar_01_d1	Повреждённая акустическая гитара
+prop_arcade_01	Игровой автомат
+prop_bball_arcade_01	Баскетбольный игровой автомат
+prop_binoc_01	Бинокль
+prop_bongos_01	Бонго
+prop_bowling_ball	Шар для боулинга
+prop_bowling_pin	Кегля
+prop_skid_tent_01	Палатка для кемпинга №1
+prop_skid_tent_01b	Палатка для кемпинга №2
+prop_el_guitar_01	Электрогитара №1
+prop_el_guitar_02	Электрогитара №2
+prop_el_guitar_03	Электрогитара №3
+prop_fishing_rod_01	Удочка №1
+p_ld_frisbee_01	Фрисби
+prop_hacky_sack_01	Мяч для хакки-сэка
+prop_50s_jukebox	Музыкальный автомат (1950-е)
+p_ld_sax	Саксофон
+p_ing_skiprope_01	Скакалка №1
+prop_skip_rope_01	Скакалка (свёрнутая)
+prop_t_telescope_01b	Телескоп
+prop_lev_des_barge_01	Баржа №1
+prop_lev_des_barge_02	Баржа №2
+prop_byard_bench01	Скамья на верфи №1
+prop_byard_bench02	Скамья на верфи №2
+prop_byard_net02	Конус на верфи
+prop_byard_dingy	Лодка на верфи
+prop_byard_float_01	Понтон на верфи №1
+prop_byard_float_02b	Понтон на верфи №4
+prop_byard_floatpile	Стопка понтонов на верфи
+prop_byard_gastank01	Газовый баллон на верфи №1
+prop_byard_gastank02	Газовый баллон на верфи №2
+prop_byard_ladder01	Лестница на верфи
+prop_byard_motor_01	Мотор на верфи №1
+prop_byard_motor_02	Мотор на верфи №2
+prop_byard_motor_03	Мотор на верфи №3
+prop_byard_pipe_01	Труба на верфи
+prop_byard_rowboat1	Гребная лодка на верфи №1
+prop_byard_rowboat4	Гребная лодка на верфи №2
+prop_byard_rowboat3	Гребная лодка на верфи №3
+prop_byard_scfhold01	Стеллаж строительных лесов на верфи
+prop_byard_sleeper01	Шпала на верфи №1
+prop_byard_sleeper02	Шпала на верфи №2
+prop_byard_benchset	Рабочий стол на верфи
+prop_dock_bouy_1	Буй у причала №1
+prop_dock_bouy_3	Буй у причала №3
+prop_dock_bouy_5	Буй у причала №5
+prop_dock_rtg_ld	Подъёмник для контейнеров у причала
