@@ -598,3 +598,123 @@ prop_gascyl_02a	Газовый баллон №2
 prop_gascyl_02b	Газовый баллон №3
 prop_gascyl_03a	Газовый баллон №4
 prop_gascyl_03b	Газовый баллон №5
+prop_gascyl_ramp_01	Пандус для газовых баллонов
+prop_gascyl_ramp_door_01	Дверца пандуса для газовых баллонов
+prop_gas_tank_01a	Газовый резервуар №1
+prop_gas_tank_02a	Газовый резервуар №2
+prop_int_cf_chick_03	Крючок для подвешивания курицы №2
+prop_ind_conveyor_01	Промышленный конвейер №1
+prop_ind_conveyor_02	Промышленный конвейер №2
+prop_ind_conveyor_04	Промышленный конвейер №3
+prop_ind_crusher	Промышленная дробилка
+prop_ind_deiseltank	Промышленный дизельный бак
+prop_ind_light_04	Промышленная опора освещения №1
+prop_ind_light_05	Промышленная опора освещения №2
+prop_ind_light_02a	Промышленная опора освещения №3
+prop_ind_light_02b	Промышленная опора освещения №4
+prop_ind_light_03a	Промышленная опора освещения №6
+prop_ind_light_03b	Промышленная опора освещения №7
+prop_fac_machine_02	Промышленный станок №1
+prop_ind_mech_02a	Промышленный станок №2
+prop_ind_mech_02b	Промышленный станок №3
+prop_ind_pipe_01	Промышленная труба
+prop_ind_mech_01c	Промышленный резервуар
+prop_meth_setup_01	Установка для производства метамфетамина №1
+prop_steps_big_01	Передвижная лестница
+p_oil_pjack_03_s	Большая нефтяная качалка
+p_oil_pjack_02_s	Средняя нефтяная качалка
+p_oil_pjack_01_s	Малая нефтяная качалка
+prop_pallettruck_01	Грузовая тележка
+prop_power_cell	Элемент питания №2
+prop_sewing_fabric	Ткань для шитья
+prop_sewing_machine	Швейная машина
+prop_storagetank_01_cr	Резервуары с лестницей
+prop_windmill_01	Ветрогенератор
+prop_j_disptray_01	Витрина ювелирного магазина №1
+prop_j_disptray_01_dam	Повреждённая витрина ювелирного магазина №1
+prop_j_disptray_01b	Витрина ювелирного магазина №1B
+prop_j_disptray_03	Витрина ювелирного магазина №3
+prop_j_disptray_04	Витрина ювелирного магазина №4
+prop_j_neck_disp_01	Подставка для ожерелий №1
+prop_j_neck_disp_02	Подставка для ожерелий №2
+prop_jewel_02a	Ювелирное изделие №1
+prop_jewel_03a	Ювелирное изделие №4
+prop_jewel_04a	Ювелирное изделие №6
+p_new_j_counter_01	Прилавок ювелирного магазина №1
+p_new_j_counter_02	Прилавок ювелирного магазина №2
+p_new_j_counter_03	Прилавок ювелирного магазина №3
+p_jewel_door_l	Дверь ювелирного магазина (левая)
+p_jewel_door_r1	Дверь ювелирного магазина (правая)
+p_int_jewel_plant_01	Растение в ювелирном магазине №1
+p_int_jewel_plant_02	Растение в ювелирном магазине №2
+p_int_jewel_mirror	Небольшое зеркало ювелирного магазина
+prop_rub_bike_01	Велосипед №1
+prop_rub_bike_02	Велосипед №2
+prop_ld_binbag_01	Мешок для мусора №8
+prop_rub_binbag_05	Мешок для мусора №1
+prop_ld_rub_binbag_01	Мешок для мусора №2
+prop_rub_binbag_sd_01	Мешок для мусора №3
+prop_rub_binbag_04	Мешок для мусора №7
+prop_rub_binbag_01b	Мешки для мусора №3
+v_tre_sofa_mess_c_s	Повреждённый синий диван
+v_tre_sofa_mess_a_s	Разрушенный синий диван
+prop_rub_busdoor_01	Дверь автобуса №1
+prop_rub_buswreck_01	Остов автобуса №1
+prop_rub_buswreck_06	Остов автобуса №2
+prop_rub_carpart_03	Дверь автомобиля №2
+prop_rub_carpart_04	Выхлопная труба автомобиля
+prop_rub_carpart_05	Автомобильное сиденье
+prop_rub_couch04	Диван
+prop_rub_couch02	Диван №1
+prop_rub_couch03	Диван №2
+prop_rub_couch01	Диван №4
+prop_rub_flotsam_01	Плавающий мусор №1
+prop_rub_flotsam_02	Плавающий мусор №2
+prop_rub_generator	Генератор
+prop_homeles_shelter_02	Укрытие бездомных
+prop_homeles_shelter_01	Укрытие бездомных №1
+prop_jyard_block_01a	Бетонный блок со свалки
+prop_rub_monitor	Монитор
+prop_rub_bike_03	Мотоцикл
+prop_ld_rubble_02	Завалы №1
+prop_ld_rubble_01	Горящие завалы №1
+prop_ld_rubble_03	Завалы №2
+prop_rub_scrap_07	Металлолом №1
+prop_rub_scrap_02	Металлолом №2
+prop_rub_scrap_03	Металлолом №3
+prop_rub_scrap_06	Металлолом №6
+prop_rub_cont_01b	Морской контейнер
+prop_skid_tent_cloth	Ткань палатки Скид-Роу
+prop_rub_stool	Табурет
+prop_cs_street_card_01	Картон на улице №1
+prop_rub_trolley02a	Тележка супермаркета
+prop_rub_table_01	Стол №1
+prop_rub_table_02	Стол №2
+prop_rub_tyre_01	Шина №1
+prop_rub_tyre_03	Шина №3
+prop_rub_pile_03	Куча шин №1
+prop_rub_pile_04	Куча шин №2
+prop_rub_tyre_dam1	Обломки шин №1
+prop_rub_tyre_dam2	Обломки шин №2
+prop_rub_wheel_01	Колесо №1
+prop_rub_cabinet01	Деревянный шкаф №1
+prop_rub_cabinet02	Деревянный шкаф №2
+prop_rub_cabinet03	Деревянный шкаф №3
+prop_rub_carwreck_11	Разбитый автомобиль №1
+prop_rub_carwreck_13	Разбитый автомобиль №3
+prop_rub_carwreck_14	Разбитый автомобиль №4
+prop_rub_carwreck_2	Разбитый автомобиль №5
+prop_rub_carwreck_3	Разбитый автомобиль №6
+prop_rub_carwreck_5	Разбитый автомобиль №7
+prop_rub_carwreck_7	Разбитый автомобиль №8
+prop_rub_carwreck_10	Разбитый автомобиль №10
+prop_rub_carwreck_15	Разбитый автомобиль №11
+prop_rub_carwreck_16	Разбитый автомобиль №12
+prop_rub_railwreck_2	Разбитый вагон
+prop_rub_carwreck_9	Разбитый фургон
+prop_cs_bottle_opener	Открывалка для бутылок
+v_res_mbowl	Миска
+prop_cs_bowl_01b	Миска №2
+v_res_tt_bowlpile02	Стопка чистых мисок
+v_res_tt_bowl	Грязная миска
+v_res_tt_bowlpile01	Стопка грязных мисок
