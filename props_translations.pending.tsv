@@ -1438,3 +1438,123 @@ prop_traffic_01b	Комплект светофоров №1
 prop_traffic_rail_1a	Светофоры железнодорожного переезда
 prop_tyre_wall_01	Стена из шин №1
 prop_tyre_wall_01b	Стена из шин №2
+prop_tyre_wall_02	Стена из шин №4
+prop_tyre_wall_02b	Стена из шин №5
+prop_tyre_wall_03	Стена из шин №7
+prop_tyre_wall_04	Стена из шин №10
+prop_barrier_work01d	Знак «Неровная дорога»
+prop_vintage_pump	Старинная топливная колонка
+prop_bison_winch	Лебёдка Bison
+prop_ld_cable	Трос
+prop_cable_hook_01	Крюк для троса
+prop_devin_rope_01	Верёвка Девина
+prop_flatbed_strap	Ремень платформы №1
+prop_flatbed_strap_b	Ремень платформы №2
+prop_cs_heist_rope_b	Верёвка для ограбления №2
+prop_ld_hook	Крюк
+prop_rope_hook_01	Крюк для верёвки
+prop_cs_rope_tie_01	Крепление для верёвки
+prop_rope_family_3	Верёвка с крюком
+prop_sky_cover_01	Магнит небесного крана
+prop_stag_do_rope	Верёвка для мальчишника
+prop_trevor_rope_01	Верёвка Тревора
+prop_vehicle_hook	Крюк для транспорта
+prop_winch_hook_short	Длинный крюк лебёдки
+prop_astro_table_01	Стол астрологической лавки №1
+prop_astro_table_02	Стол астрологической лавки №2
+v_ret_247_pharmstuff	Стенд с батарейками
+prop_horo_box_01	Коробка с книгами гороскопов №1
+prop_tshirt_box_01	Коробка с футболками
+prop_burgerstand_01	Бургерная стойка
+v_ret_ml_sweet5	Пакет конфет Pow №1
+v_ret_ml_sweet3	Пакет конфет Ps And Qs
+v_ret_ml_sweet4	Пакет конфет Sweet Nothings
+v_ret_247_popcan2	Упаковка из четырёх банок газировки
+prop_carrier_bag_01	Пакет для покупок
+v_ret_ml_sweet2	Шоколадные батончики Captain's Log
+v_ret_ml_sweet8	Шоколадные батончики Earthquakes
+v_ret_ml_sweetego	Шоколадные батончики Ego Chaser
+v_ret_247_cigs	Стенд с сигаретами
+p_ld_coffee_vend_01	Кофейная тележка
+v_ret_247_pharmdeo	Стенд с дезодорантами
+v_ret_247_donuts	Стенд с пончиками
+prop_dress_disp_01	Стенд с платьями №1
+prop_dress_disp_02	Стенд с платьями №2
+prop_dress_disp_03	Стенд с платьями №3
+v_ret_247shelves01	Полки с продуктами №1
+v_ret_247shelves02	Полки с продуктами №2
+v_ret_247shelves03	Полки с продуктами №3
+v_ret_247shelves04	Полки с продуктами №4
+prop_fruit_stand_01	Фруктовая лавка №1
+prop_fruit_stand_02	Фруктовая лавка №2
+prop_fruit_stand_03	Фруктовая лавка №3
+prop_fruitstand_b_nite	Фруктовая лавка (пустая)
+prop_fruitstand_b	Фруктовая лавка (полная)
+prop_fruitstand_01	Вывеска фруктовой лавки
+v_ret_gassweetcount	Прилавок со сладостями на АЗС
+v_ret_gassweets	Витрина сладостей на АЗС
+prop_henna_disp_01	Стенд с хной №1
+prop_henna_disp_03	Стенд с хной №3
+prop_hotdogstand_01	Стойка с хот-догами
+prop_cs_ice_locker	Морозильный шкаф
+v_ret_247_ketchup1	Пакетики кетчупа
+v_ret_247_lottery	Стенд с лотерейными билетами
+v_ret_247_lotterysign	Вывеска лотереи
+prop_dummy_01	Манекен
+v_ret_247_mustard	Пакетики горчицы
+p_pharm_unit_01	Шкаф аптеки №1
+v_ret_247_pharmbetta	Витрина аптеки №1
+prop_poly_bag_01	Пластиковый пакет
+prop_postcard_rack	Стойка для открыток
+v_ret_247_noodle2	Упаковка лапши быстрого приготовления №1
+prop_till_01	Касса магазина №1
+prop_till_01_dam	Повреждённая касса магазина №1
+prop_till_03	Касса магазина №3
+prop_cs_shopping_bag	Пакет для покупок
+prop_shopping_bags01	Пакеты для покупок №1
+prop_sock_box_01	Коробка с носками №1
+prop_sglasses_stand_1b	Стенд с солнцезащитными очками
+prop_rub_trolley01a	Тележка супермаркета
+v_ret_247_tuna	Упаковка из четырёх банок тунца
+v_ret_247_choptom	Банки нарезанных помидоров
+prop_airport_sale_sign	Табличка «Аэропорт продаётся»
+prop_beggers_sign_01	Табличка нищего №1
+prop_beggers_sign_02	Табличка нищего №2
+prop_beggers_sign_03	Табличка нищего №3
+prop_beggers_sign_04	Табличка нищего №4
+prop_beware_dog_sign	Знак «Осторожно, собака»
+prop_06_sig1_o	Указатель «Регистрация»
+prop_ld_filmset	Кинореклама
+prop_forsale_dyn_01	Табличка «Продаётся» (Dynasty) №1
+prop_forsale_dyn_02	Табличка «Продаётся» (Dynasty) №2
+prop_forsalejr2	Табличка «Продаётся» (Johnsons) №1
+prop_forsale_lrg_08	Табличка «Продаётся» (Johnsons) №1
+prop_forsalejr1	Табличка «Продаётся» (Johnsons) №2
+prop_forsale_lenny_01	Табличка «Продаётся» (Lenny)
+prop_forsale_sign_01	Маленькая табличка «Продаётся» №1
+prop_forsale_sign_02	Маленькая табличка «Продаётся» №2
+prop_forsale_sign_03	Маленькая табличка «Продаётся» №3
+prop_forsale_sign_04	Маленькая табличка «Продаётся» №4
+prop_forsale_sign_05	Маленькая табличка «Продаётся» №5
+prop_forsale_sign_06	Маленькая табличка «Продаётся» №6
+prop_forsale_sign_fs	Маленькая табличка «Продаётся» №8
+prop_forsale_sign_jb	Маленькая табличка «Продаётся» №9
+prop_forsale_tri_01	Треугольная табличка «Продаётся»
+prop_forsale_lrg_01	Табличка о продаже за долги №1
+prop_forsale_lrg_02	Табличка о продаже за долги №2
+prop_forsale_lrg_03	Табличка о продаже за долги №3
+prop_forsale_lrg_04	Табличка о продаже за долги №4
+prop_forsale_lrg_05	Табличка о продаже за долги №5
+prop_forsale_lrg_09	Табличка о продаже за долги №8
+prop_forsale_lrg_10	Табличка о продаже за долги №9
+prop_fruit_sign_01	Вывеска фруктовой лавки
+prop_juicestand	Огромный апельсин
+prop_lifeblurb_02	Полный чёрный логотип Lifeinvader
+prop_lifeblurb_01	Чёрный логотип Lifeinvader (буква L)
+prop_lifeblurb_02b	Полный красный логотип Lifeinvader
+prop_lifeblurb_01b	Красный логотип Lifeinvader (буква L)
+prop_beer_neon_01	Неоновая вывеска «Алкоголь»
+prop_pharm_sign_01	Вывеска аптеки
+prop_cs_protest_sign_01	Плакат протеста №1
+prop_protest_sign_01	Плакат протеста №3
+prop_cs_protest_sign_03	Плакат протеста №5
