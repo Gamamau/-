@@ -2351,12 +2351,14 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehmod_interiorcols
 
 
 # Localize vehicle class names in the custom vehicle statistics widget.
-EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).append((
-    '''\treturn HUD::GET_FILENAME_FOR_AUDIO_CONVERSATION(label.c_str());''',
-    '''\tstd::string className = HUD::GET_FILENAME_FOR_AUDIO_CONVERSATION(label.c_str());
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).extend([
+    ('''const char* get_class_label(int vehicle_class)''',
+     '''std::string get_class_label(int vehicle_class)''', 1),
+    ('''\treturn HUD::GET_FILENAME_FOR_AUDIO_CONVERSATION(label.c_str());''',
+     '''\tstd::string className = HUD::GET_FILENAME_FOR_AUDIO_CONVERSATION(label.c_str());
 \treturn tr("VehicleMenu.VehicleClass" + std::to_string(vehicle_class), className);''',
-    1,
-))
+     1),
+])
 
 
 
