@@ -2178,6 +2178,69 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/config_io.cpp", []).exten
 \tif(notexist){''', 1),
 ])
 
+
+# Temporary runtime diagnostic for validating vehicle-instance stats against installed upgrades.
+# Runs only while the existing vehicle-mod menu per-frame callback is active.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehmodmenu.cpp", []).append((
+    """void update_vehicle_stats_mod_menu_widget(){
+\tif(!is_vehicle_preview_enabled()) return;""",
+    """void update_vehicle_stats_mod_menu_widget(){
+\tPed diagnosticPed = PLAYER::PLAYER_PED_ID();
+\tif (PED::IS_PED_IN_ANY_VEHICLE(diagnosticPed, 0)) {
+\t\tVehicle diagnosticVeh = PED::GET_VEHICLE_PED_IS_USING(diagnosticPed);
+\t\tHash diagnosticModel = ENTITY::GET_ENTITY_MODEL(diagnosticVeh);
+\t\tfloat diagnosticSpeed = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(diagnosticVeh);
+\t\tfloat diagnosticAcceleration = VEHICLE::GET_VEHICLE_ACCELERATION(diagnosticVeh);
+\t\tfloat diagnosticBraking = VEHICLE::GET_VEHICLE_MAX_BRAKING(diagnosticVeh);
+\t\tfloat diagnosticTraction = VEHICLE::GET_VEHICLE_MAX_TRACTION(diagnosticVeh);
+\t\tint diagnosticEngine = VEHICLE::GET_VEHICLE_MOD(diagnosticVeh, 11);
+\t\tint diagnosticBrakes = VEHICLE::GET_VEHICLE_MOD(diagnosticVeh, 12);
+\t\tint diagnosticTransmission = VEHICLE::GET_VEHICLE_MOD(diagnosticVeh, 13);
+\t\tint diagnosticSuspension = VEHICLE::GET_VEHICLE_MOD(diagnosticVeh, 15);
+\t\tbool diagnosticTurbo = VEHICLE::IS_TOGGLE_MOD_ON(diagnosticVeh, 18);
+\t\tstatic bool hasPreviousDiagnostic = false;
+\t\tstatic Vehicle previousDiagnosticVeh = 0;
+\t\tstatic Hash previousDiagnosticModel = 0;
+\t\tstatic float previousDiagnosticSpeed = 0.0f, previousDiagnosticAcceleration = 0.0f;
+\t\tstatic float previousDiagnosticBraking = 0.0f, previousDiagnosticTraction = 0.0f;
+\t\tstatic int previousDiagnosticEngine = -2, previousDiagnosticBrakes = -2;
+\t\tstatic int previousDiagnosticTransmission = -2, previousDiagnosticSuspension = -2;
+\t\tstatic bool previousDiagnosticTurbo = false;
+\t\tif (!hasPreviousDiagnostic || diagnosticVeh != previousDiagnosticVeh || diagnosticModel != previousDiagnosticModel ||
+\t\t\tdiagnosticSpeed != previousDiagnosticSpeed || diagnosticAcceleration != previousDiagnosticAcceleration ||
+\t\t\tdiagnosticBraking != previousDiagnosticBraking || diagnosticTraction != previousDiagnosticTraction ||
+\t\t\tdiagnosticEngine != previousDiagnosticEngine || diagnosticBrakes != previousDiagnosticBrakes ||
+\t\t\tdiagnosticTransmission != previousDiagnosticTransmission || diagnosticSuspension != previousDiagnosticSuspension ||
+\t\t\tdiagnosticTurbo != previousDiagnosticTurbo) {
+\t\t\twrite_text_to_log_file("VehicleStatsDiag|vehicle=" + std::to_string(diagnosticVeh) +
+\t\t\t\t"|model=" + std::to_string(diagnosticModel) +
+\t\t\t\t"|speed=" + std::to_string(diagnosticSpeed) +
+\t\t\t\t"|acceleration=" + std::to_string(diagnosticAcceleration) +
+\t\t\t\t"|braking=" + std::to_string(diagnosticBraking) +
+\t\t\t\t"|traction=" + std::to_string(diagnosticTraction) +
+\t\t\t\t"|engine=" + std::to_string(diagnosticEngine) +
+\t\t\t\t"|brakes=" + std::to_string(diagnosticBrakes) +
+\t\t\t\t"|transmission=" + std::to_string(diagnosticTransmission) +
+\t\t\t\t"|suspension=" + std::to_string(diagnosticSuspension) +
+\t\t\t\t"|turbo=" + std::to_string(diagnosticTurbo ? 1 : 0) + "\\n");
+\t\t\tpreviousDiagnosticVeh = diagnosticVeh;
+\t\t\tpreviousDiagnosticModel = diagnosticModel;
+\t\t\tpreviousDiagnosticSpeed = diagnosticSpeed;
+\t\t\tpreviousDiagnosticAcceleration = diagnosticAcceleration;
+\t\t\tpreviousDiagnosticBraking = diagnosticBraking;
+\t\t\tpreviousDiagnosticTraction = diagnosticTraction;
+\t\t\tpreviousDiagnosticEngine = diagnosticEngine;
+\t\t\tpreviousDiagnosticBrakes = diagnosticBrakes;
+\t\t\tpreviousDiagnosticTransmission = diagnosticTransmission;
+\t\t\tpreviousDiagnosticSuspension = diagnosticSuspension;
+\t\t\tpreviousDiagnosticTurbo = diagnosticTurbo;
+\t\t\thasPreviousDiagnostic = true;
+\t\t}
+\t}
+\tif(!is_vehicle_preview_enabled()) return;""",
+    1,
+))
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
