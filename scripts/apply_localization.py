@@ -1442,6 +1442,13 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Tatoo", "SkinsMenu.ModelTatoo"},
 		{"Tatoocust", "SkinsMenu.ModelTatoocust"},
 		{"VIP Charter Pilot", "SkinsMenu.ModelVIPCharterPilot"},
+		{"Unchanged", "AreaEffectMenu.Unchanged"},
+		{"Strippers", "AreaEffectMenu.Strippers"},
+		{"Zombies", "AreaEffectMenu.Zombies"},
+		{"Small Arms", "WeaponMenu.SmallArms"},
+		{"Rifles", "WeaponMenu.Rifles"},
+		{"Heavy", "WeaponMenu.Heavy"},
+		{"Explosives", "WeaponMenu.Explosives"},
 	};
 	auto it = menuTextKeys.find(englishText);
 	if(it != menuTextKeys.end()){
