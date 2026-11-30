@@ -2414,13 +2414,13 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.h", []).ap
 # generic caption map. This prevents the Object Spawner prop named "Earrings"
 # from being translated by the shared menu renderer.
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/skins.cpp", []).append((
-    ```return "Earrings";```,
-    ```return tr("SkinsMenu.Earrings", "Earrings");```,
+    '''return "Earrings";''',
+    '''return tr("SkinsMenu.Earrings", "Earrings");''',
     1,
 ))
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/bodyguards.cpp", []).append((
-    ```return "Earrings";```,
-    ```return tr("SkinsMenu.Earrings", "Earrings");```,
+    '''return "Earrings";''',
+    '''return tr("SkinsMenu.Earrings", "Earrings");''',
     1,
 ))
 
