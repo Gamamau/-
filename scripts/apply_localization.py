@@ -75,8 +75,6 @@ PATCHES = {
          'const std::string caption = tr("MiscMenu.RadioSettingsOptions", "Radio Settings Options");', 1),
         ('const std::string caption = "HUD Settings Options";',
          'const std::string caption = tr("MiscMenu.HUDSettingsOptions", "HUD Settings Options");', 1),
-        ('const std::string caption = "Miscellaneous Options";',
-         'const std::string caption = tr("MiscMenu.MiscellaneousOptions", "Miscellaneous Options");', 1),
     ],
     "EnhancedNativeTrainer/src/features/airbrake.cpp": [
         ("travelSpeedStr = \"Slow\";",
@@ -121,6 +119,8 @@ PATCHES = {
          'const std::string caption = tr("MiscMenu.AirbrakeMode", "Airbrake Mode");', 1),
     ],
     "EnhancedNativeTrainer/src/features/script.cpp": [
+        ('{"Player Data",', ' {tr("MainMenu.PlayerData", "Player Data"),', 1),
+        ('{"Prison Break",', ' {tr("MainMenu.PrisonBreak", "Prison Break"),', 1),
         ("{\"Heal Player\",",
          " {tr(\"MainMenu.HealPlayer\", \"Heal Player\"),", 1),
         ("{\"Invincible\",",
