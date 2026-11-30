@@ -1629,6 +1629,8 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Yulemonster", "SkinsMenu.ModelYulemonster"},
 		{"Mode 1", "Common.Mode1"},
 		{"Mode 2", "Common.Mode2"},
+		{"No Regeneration", "MainMenu.NoRegeneration"},
+		{"1x (Normal)", "MainMenu.OneXNormal"},
 		{"Mistress", "SkinsMenu.ModelMistress"},
 		{"Tatoo", "SkinsMenu.ModelTatoo"},
 		{"Tatoocust", "SkinsMenu.ModelTatoocust"},
