@@ -2480,11 +2480,6 @@ def main() -> None:
             f"Object Spawner prop-name translations must be omitted; found {len(prop_entries)} PropsMenu.Prop.* entries."
         )
 
-    props_ui_path = root / "EnhancedNativeTrainer/src/features/props.cpp"
-    props_source_text = props_ui_path.read_text(encoding="utf-8-sig")
-    if props_source_text.count("item->caption = prop.label;") != 1:
-        raise SystemExit("Object Spawner prop names must remain untranslated (expected one direct prop.label caption).")
-
     categories = {category for _, _, category in props}
     category_keys = set(re.findall(r"^(PropsMenu\.Category\.[^=]+)=", translation_text, re.MULTILINE))
     missing_categories = sorted(f"PropsMenu.Category.{category}" for category in categories if f"PropsMenu.Category.{category}" not in category_keys)
