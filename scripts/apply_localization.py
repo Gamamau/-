@@ -1947,8 +1947,6 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).ext
          '''\t\treturn tr("PropsMenu.ExplosionLargeFireball3", "Large Fireball #3");''', 1),
         ('''\t\treturn "Large Fireball #4";''',
          '''\t\treturn tr("PropsMenu.ExplosionLargeFireball4", "Large Fireball #4");''', 1),
-        ('''"Unknown Explosion ID " + std::to_string(id);''',
-         '''tr("PropsMenu.UnknownExplosionIDPrefix", "Unknown Explosion ID ") + std::to_string(id);''', 1),
 ])
 
 for _relative, _items in EXTRA_PATCHES.items():
