@@ -2323,6 +2323,17 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/weapons.cpp", []).a
     1,
 ))
 
+
+# Armor feedback and the empty-menu notice are visible status messages.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).extend([
+    ('''set_status_text("Current armor modified");''',
+     '''set_status_text(tr("MainMenu.CurrentArmorModified", "Current armor modified"));''', 1),
+    ('''set_status_text("Maximum armor modified");''',
+     '''set_status_text(tr("MainMenu.MaximumArmorModified", "Maximum armor modified"));''', 1),
+    ('''set_status_text("Whoops, nothing to see here");''',
+     '''set_status_text(tr("Common.WhoopsNothingToSeeHere", "Whoops, nothing to see here"));''', 1),
+])
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
