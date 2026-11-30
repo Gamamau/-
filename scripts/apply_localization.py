@@ -2450,12 +2450,13 @@ float get_vehicle_steering_lock(Vehicle vehicle)
 	return steeringLock;
 }''', 1),
 ])
-EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/fuel.h", []).append((
-    '''void fuel();''',
-    '''void fuel();
-float get_vehicle_steering_lock(Vehicle vehicle);''',
-    1,
-))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/fuel.h", []).extend([
+    ('''#pragma once''', '''#pragma once
+#include "..\\..\\inc\\types.h"''', 1),
+    ('''void fuel();''',
+     '''void fuel();
+float get_vehicle_steering_lock(Vehicle vehicle);''', 1),
+])
 
 # Compare the highlighted vehicle against the player's actual current vehicle.
 # This is implemented inside ENT's existing vehicle spawner; no external ASI is used.
