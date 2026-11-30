@@ -62,7 +62,7 @@ PATCHES = {
         ('const std::string caption = "Trainer Options";',
          'const std::string caption = tr("MiscMenu.TrainerOptions", "Trainer Options");', 1),
         ('const std::string caption = "Airbrake Menu Options";',
-         'const std::string caption = tr("AirbrakeHelp.MToggleMouseControlenuOptions", "Airbrake Menu Options");', 1),
+         'const std::string caption = tr("MiscMenu.AirbrakeMenuOptions", "Airbrake Menu Options");', 1),
         ('const std::string caption = "Pause Menu Settings Options";',
          'const std::string caption = tr("MiscMenu.PauseMenuSettingsOptions", "Pause Menu Settings Options");', 1),
         ('const std::string caption = "Phone Bill Options";',
@@ -114,7 +114,7 @@ PATCHES = {
         ("airbrakeStatusLines[index++] = \"M - Toggle Mouse Control ON/OFF\";",
          "airbrakeStatusLines[index++] = tr(\"AirbrakeHelp.MToggleMouseControl\", \"M - Toggle Mouse Control ON/OFF\");", 1),
         ('const std::string caption = "Airbrake Mode";',
-         'const std::string caption = tr("AirbrakeHelp.MToggleMouseControlode", "Airbrake Mode");', 1),
+         'const std::string caption = tr("MiscMenu.AirbrakeMode", "Airbrake Mode");', 1),
     ],
     "EnhancedNativeTrainer/src/features/script.cpp": [
         ('std::string result_p = show_keyboard("Enter Name Manually", (char *)lastPowerWeapon.c_str());',
