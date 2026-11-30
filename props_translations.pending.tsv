@@ -958,3 +958,123 @@ prop_phone_ing	Телефон ING
 prop_phone_ing_02	Телефон ING №2
 prop_phone_ing_03	Телефон ING №3
 prop_phone_overlay_01	Макет телефона №1
+prop_prologue_phone	Телефон из пролога
+prop_v_m_phone_01	Телефон V M №1
+prop_fleeca_atm	Банкомат Fleeca
+prop_atm_01	Отдельно стоящий банкомат
+prop_atm_02	Настенный банкомат №1
+prop_cash_case_01	Кейс с наличными №1
+prop_cash_crate_01	Ящик с наличными
+prop_cash_dep_bag_01	Инкассаторская сумка
+prop_cs_cashenvelope	Конверт с деньгами №2
+prop_cash_note_01	Денежная купюра №1
+prop_cs_cash_note_01	Денежная купюра №2
+prop_anim_cash_note_b	Денежная купюра №3
+prop_cash_pile_01	Куча наличных №1
+prop_cash_trolly	Тележка для перевозки денег
+prop_ld_gold_chest	Сундук с золотом
+prop_gold_bar	Золотой слиток
+prop_gold_cont_01	Контейнер с золотом №1
+prop_gold_trolly	Тележка с золотом
+prop_gold_trolly_full	Загруженная тележка с золотом
+prop_gold_trolly_strap_01	Ремень тележки с золотом
+prop_gold_vault_gate_01	Ворота золотого хранилища
+prop_large_gold	Большая тележка с золотом
+prop_large_gold_empty	Пустая большая тележка для золота
+prop_money_bag_01	Мешок с деньгами
+prop_night_safe_01	Ночной сейф
+prop_poly_bag_money	Пластиковый пакет с деньгами
+prop_alien_egg_01	Яйцо пришельца
+prop_asteroid_01	Астероид
+prop_test_boulder_01	Валун №1
+prop_bush_lrg_01c_cr	Куст №1
+prop_bush_lrg_01e_cr	Куст №2
+prop_bush_med_03_cr	Куст №4
+prop_cactus_01e	Кактус №1
+prop_cactus_01a	Кактус №2
+prop_cactus_02	Кактус №3
+prop_cactus_01d	Кактус №7
+prop_tree_fallen_02	Упавшее дерево №1
+prop_log_break_01	Упавшее дерево №2
+prop_plant_group_04_cr	Группа кустов
+prop_plant_int_01a	Комнатное растение №1
+prop_plant_int_01b	Комнатное растение №2
+prop_plant_int_03b	Комнатное растение №4
+prop_plant_int_03c	Комнатное растение №5
+prop_plant_int_04a	Комнатное растение №6
+prop_plant_int_04b	Комнатное растение №7
+prop_plant_int_04c	Комнатное растение №8
+prop_joshua_tree_01a	Дерево Джошуа №1
+prop_joshua_tree_01b	Дерево Джошуа №2
+prop_joshua_tree_01d	Дерево Джошуа №4
+prop_joshua_tree_01e	Дерево Джошуа №5
+prop_joshua_tree_02b	Дерево Джошуа №7
+prop_joshua_tree_02e	Дерево Джошуа №10
+prop_cs_leaf	Лист
+prop_tree_eng_oak_cr2	Дуб №1
+prop_tree_eng_oak_creator	Дуб №2
+prop_tree_olive_cr2	Оливковое дерево №1
+prop_tree_olive_creator	Оливковое дерево №2
+prop_plant_palm_01a	Пальма №1
+prop_plant_palm_01c	Пальма №3
+prop_peyote_gold_01	Золотой пейот
+prop_peyote_lowland_01	Низинный пейот №1
+prop_peyote_lowland_02	Низинный пейот №2
+prop_peyote_water_01	Водный пейот
+prop_pot_plant_01a	Растение в горшке №1
+prop_pot_plant_01b	Растение в горшке №2
+prop_pot_plant_01c	Растение в горшке №3
+prop_pot_plant_01d	Растение в горшке №4
+prop_pot_plant_01e	Растение в горшке №5
+prop_pot_plant_03b	Растение в горшке №6
+prop_pot_plant_03c	Растение в горшке №7
+prop_pot_plant_05a	Растение в горшке №8
+prop_pot_plant_05b	Растение в горшке №9
+prop_pot_plant_6a	Растение в горшке №10
+prop_pot_plant_6b	Растение в горшке №11
+prop_rock_4_c	Камень №1
+prop_rock_4_big2	Камень №4
+prop_rock_4_cl_1	Камень №9
+prop_rock_5_smash1	Обломок скалы №1
+prop_rock_5_smash2	Обломок скалы №2
+prop_rock_5_smash3	Обломок скалы №3
+prop_rock_5_d	Маленький камень №5
+prop_test_rocks01	Набор камней №1
+prop_test_rocks02	Набор камней №2
+prop_test_rocks03	Набор камней №3
+p_shoalfish_s	Косяк рыб
+prop_single_rose	Одна роза
+prop_snow_flower_01	Снежный цветок №1
+prop_snow_flower_02	Снежный цветок №2
+prop_cs_binder_01	Папка-регистратор №1
+v_ret_gc_folder1	Папка-регистратор №2
+prop_muster_wboard_01	Школьная доска №1
+prop_muster_wboard_02	Школьная доска №2
+prop_b_board_blank	Пустая школьная доска
+prop_broken_cboard_p1	Сломанный планшет с бумагами P1
+prop_cabinet_01	Шкаф №1
+prop_cabinet_01b	Шкаф №2
+prop_cabinet_02b	Шкаф №3
+prop_cash_depot_billbrd	Рекламный щит Cash Depot
+v_res_cd	Коробка для CD
+v_res_cdstorage	Хранилище CD
+prop_chall_lamp_02	Настольная лампа Chall №2
+p_amb_clipboard_01	Планшет с бумагами
+prop_cork_board	Пробковая доска
+prop_cub_door_lifeblurb	Дверца шкафа Lifeblurb
+prop_cd_lamp	Настольная лампа
+prop_cs_phone_01	Настольный телефон №1
+prop_office_phone_tnt	Настольный телефон №2
+v_res_desktidy	Настольный органайзер
+prop_fib_ashtray_01	Пепельница FIB
+prop_fib_counter	Стойка ресепшена FIB
+v_res_filebox01	Коробка для документов №1
+v_res_officeboxfile01	Коробка для документов №2
+v_ret_gc_box2	Коробка для документов №4
+prop_inout_tray_01	Лоток для документов №1
+prop_inout_tray_02	Лоток для документов №2
+p_cs_locker_01	Шкафчик №1 без дверцы
+p_cs_locker_01_s	Шкафчик №1 с дверцей
+p_cs_locker_door_01	Дверца шкафчика №1
+p_cs_locker_door_02	Дверца шкафчика №2
+prop_cs_marker_01	Маркер
