@@ -642,6 +642,61 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Vehicle Control Options", "VehicleMenu.VehicleControlOptions"},
 		{"Object Placement", "PropsMenu.ObjectPlacement"},
 		{"Enter Name Manually", "PaintMenu.EnterNameManually"},
+		{"Slow", "Common.Slow"},
+		{"Fast", "Common.Fast"},
+		{"Very Slow", "Common.VerySlow"},
+		{"Very Fast", "Common.VeryFast"},
+		{"Default Controller Input:", "Common.DefaultControllerInput"},
+		{"Default Airbrake Keys (change in XML):", "AirbrakeHelp.DefaultAirbrakeKeys"},
+		{"Q/Z - Move Up/Down", "AirbrakeHelp.MoveUpDown"},
+		{"A/D - Rotate Left/Right", "AirbrakeHelp.RotateLeftRight"},
+		{"W/S - Move Forward/Back", "AirbrakeHelp.MoveForwardBack"},
+		{"Space + A/D - Move Left/Right", "AirbrakeHelp.SpaceADMoveLeftRight"},
+		{"Shift - Toggle Move Speed", "AirbrakeHelp.ShiftToggleMoveSpeed"},
+		{"T - Toggle Frozen Time", "AirbrakeHelp.TToggleFrozenTime"},
+		{"H - Toggle This Help", "AirbrakeHelp.HToggleThisHelp"},
+		{"Triggers - Move Up/Down", "AirbrakeHelp.TriggersMoveUpDown"},
+		{"Left/Right Bumper - Rotate", "AirbrakeHelp.LeftRightBumperRotate"},
+		{"A - Toggle Move Speed", "AirbrakeHelp.AToggleMoveSpeed"},
+		{"B - Toggle Frozen Time", "AirbrakeHelp.BToggleFrozenTime"},
+		{"Mouse / Camera Controls (change in XML):", "AirbrakeHelp.MouseCameraControls"},
+		{"M - Toggle Mouse Control ON/OFF", "AirbrakeHelp.MToggleMouseControl"},
+		{"Default Object Placement Keys (change in XML):", "PropPlacementHelp.DefaultObjectPlacementKeys"},
+		{"A/D - Rotate Left/Right (Alt: Roll)", "PropPlacementHelp.RotateLeftRightAltRoll"},
+		{"W/S - Move Forward/Back (Alt: Pitch)", "PropPlacementHelp.MoveForwardBackAltPitch"},
+		{"Alt - Alternate Movement", "PropPlacementHelp.AltAlternateMovement"},
+		{"[ and ] - Decrease/Increase Move Speed", "PropPlacementHelp.BracketsChangeMoveSpeed"},
+		{"G - Toggle Object Frozen On Exit", "PropPlacementHelp.GToggleObjectFrozenOnExit"},
+		{"A - Cycle Move Speeds", "PropPlacementHelp.ACycleMoveSpeeds"},
+		{"Y - Toggle Object Frozen On Exit", "PropPlacementHelp.YToggleObjectFrozenOnExit"},
+		{"Press 'Menu Back' to save and exit this mode", "PropPlacementHelp.PressMenuBackToSaveAndExit"},
+		{"January", "TimeMenu.MonthJanuary"},
+		{"February", "TimeMenu.MonthFebruary"},
+		{"March", "TimeMenu.MonthMarch"},
+		{"April", "TimeMenu.MonthApril"},
+		{"May", "TimeMenu.MonthMay"},
+		{"June", "TimeMenu.MonthJune"},
+		{"July", "TimeMenu.MonthJuly"},
+		{"August", "TimeMenu.MonthAugust"},
+		{"September", "TimeMenu.MonthSeptember"},
+		{"October", "TimeMenu.MonthOctober"},
+		{"November", "TimeMenu.MonthNovember"},
+		{"December", "TimeMenu.MonthDecember"},
+		{"Sunday", "TimeMenu.WeekSunday"},
+		{"Monday", "TimeMenu.WeekMonday"},
+		{"Tuesday", "TimeMenu.WeekTuesday"},
+		{"Wednesday", "TimeMenu.WeekWednesday"},
+		{"Thursday", "TimeMenu.WeekThursday"},
+		{"Friday", "TimeMenu.WeekFriday"},
+		{"Saturday", "TimeMenu.WeekSaturday"},
+		{"NORTH", "TeleportMenu.CompassNorth"},
+		{"NORTH WEST", "TeleportMenu.CompassNorthWest"},
+		{"WEST", "TeleportMenu.CompassWest"},
+		{"SOUTH WEST", "TeleportMenu.CompassSouthWest"},
+		{"SOUTH", "TeleportMenu.CompassSouth"},
+		{"SOUTH EAST", "TeleportMenu.CompassSouthEast"},
+		{"EAST", "TeleportMenu.CompassEast"},
+		{"NORTH EAST", "TeleportMenu.CompassNorthEast"},
 		{"\"WEAPON_UNARMED\"", "WeaponMenu.WeaponUnarmed"},
 		{"\"WEAPON_NIGHTSTICK\"", "WeaponMenu.WeaponNightstick"},
 		{"\"WEAPON_FLASHLIGHT\"", "WeaponMenu.WeaponFlashlight"},
@@ -954,6 +1009,119 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.cp
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.cpp", []).append((
     """(title_id == NULL ? "HUD_TITLE" : title_id),""",
     """keyboardTitle.c_str(),""",
+    1,
+))
+
+
+# Translate HUD overlays and in-game prompts outside the normal menu renderer.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/fuel.cpp", []).append((
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY("PRESS 'E' TO REFUEL");''',
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY((char*)tr("FuelMenu.PressEToRefuel", "PRESS 'E' TO REFUEL").c_str());''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/fuel.cpp", []).append((
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY("PRESS 'S' TO STOP REFUELING");''',
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY((char*)tr("FuelMenu.PressSToStopRefueling", "PRESS 'S' TO STOP REFUELING").c_str());''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/fuel.cpp", []).append((
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY("HOLD LEFT MOUSE BUTTON TO REFUEL");''',
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY((char*)tr("FuelMenu.HoldLeftMouseButtonToRefuel", "HOLD LEFT MOUSE BUTTON TO REFUEL").c_str());''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/airbrake.cpp", []).append((
+    '''#include "script.h"''',
+    '''#include "script.h"
+#include "../io/translation.h"''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/airbrake.cpp", []).append((
+    '''			numActualLines++;
+
+			HUD::SET_TEXT_FONT(0);''',
+    '''			numActualLines++;
+
+			std::string displayLine = tr_menu_text(airbrakeStatusLines[i]);
+
+			HUD::SET_TEXT_FONT(0);''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/airbrake.cpp", []).append((
+    '''airbrakeStatusLines[i].c_str()''',
+    '''displayLine.c_str()''',
+    2,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/airbrake.cpp", []).append((
+    '''std::string travelSpeedLine = "Current Travel Speed: ~HUD_COLOUR_WHITE~" + travelSpeedStr;''',
+    '''std::string travelSpeedLine = tr("AirbrakeHelp.CurrentTravelSpeedPrefix", "Current Travel Speed: ") + "~HUD_COLOUR_WHITE~" + tr_menu_text(travelSpeedStr);''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/propplacement.cpp", []).append((
+    '''#include "script.h"''',
+    '''#include "script.h"
+#include "../io/translation.h"''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/propplacement.cpp", []).append((
+    '''			numActualLines++;
+
+			HUD::SET_TEXT_FONT(0);''',
+    '''			numActualLines++;
+
+			std::string displayLine = tr_menu_text(propPlacerStatusLines.at(i));
+
+			HUD::SET_TEXT_FONT(0);''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/propplacement.cpp", []).append((
+    '''propPlacerStatusLines.at(i).c_str()''',
+    '''displayLine.c_str()''',
+    2,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/propplacement.cpp", []).append((
+    '''propPlacerStatusLines.push_back("Current Travel Speed: ~HUD_COLOUR_WHITE~" + pp_travel_speedStr);''',
+    '''propPlacerStatusLines.push_back(tr("PropPlacementHelp.CurrentTravelSpeedPrefix", "Current Travel Speed: ") + "~HUD_COLOUR_WHITE~" + tr_menu_text(pp_travel_speedStr));''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/propplacement.cpp", []).append((
+    '''propPlacerStatusLines.push_back(std::string("Object Frozen On Exit: ~HUD_COLOUR_WHITE~") + (currentProp.isImmovable ? "Yes" : "No"));''',
+    '''propPlacerStatusLines.push_back(tr("PropPlacementHelp.ObjectFrozenOnExitPrefix", "Object Frozen On Exit: ") + "~HUD_COLOUR_WHITE~" + tr(currentProp.isImmovable ? "Common.Yes" : "Common.No", currentProp.isImmovable ? "Yes" : "No"));''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/road_laws.cpp", []).append((
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY("WANTED");''',
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY((char*)tr("RoadLawsMenu.Wanted", "WANTED").c_str());''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/teleportation.cpp", []).append((
+    '''		std::string CurrCoordsLines[1];''',
+    '''		direction = tr_menu_text(direction);
+		std::string CurrCoordsLines[1];''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY(week_to_show_char);''',
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY((char*)tr_menu_text(week_to_show_char).c_str());''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/time.cpp", []).append((
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY(month_to_show_char);''',
+    '''HUD::ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY((char*)tr_menu_text(month_to_show_char).c_str());''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/speed_altitude.cpp", []).append((
+    '''ss << "KPH:   " << round((speed * 1.609344) * 2.3);''',
+    '''ss << tr("SpeedAltitude.KPHLabel", "KPH") << ":   " << round((speed * 1.609344) * 2.3);''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/speed_altitude.cpp", []).append((
+    '''ss << "\nALT:     " << floor(player_coords.z * 1) / 1;''',
+    '''ss << "\n" << tr("SpeedAltitude.AltitudeLabel", "ALT") << ":     " << floor(player_coords.z * 1) / 1;''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/speed_altitude.cpp", []).append((
+    '''ss << "MPH:   " << round(speed * 2.3);''',
+    '''ss << tr("SpeedAltitude.MPHLabel", "MPH") << ":   " << round(speed * 2.3);''',
     1,
 ))
 
