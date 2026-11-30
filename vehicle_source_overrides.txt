@@ -1,0 +1,4 @@
+; Addon Spawner Plus - manual game / add-on sorting (edited from the menu, or by hand)
+;   game <model>          addon <model>          one vehicle
+;   file game <path>      file addon <path>      every vehicle found in that archive (File line of the info panel)
+; a vehicle rule wins over a file rule, a file rule wins over the automatic detection

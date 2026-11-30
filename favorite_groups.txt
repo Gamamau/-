@@ -1,0 +1,1 @@
+; Addon Car Spawner Plus - how each favorites folder is grouped: <mode number> <folder name>  (0 none, 1 make, 2 vehicle type, 3 source, 4 DLC / pack, 5 first letter, 6 seats)

@@ -1,0 +1,745 @@
+[23:28:38.758] Addon Car Spawner Plus v3.1 (built Nov 29 2026 01:34:54)
+[23:28:38.761] DLC lists: 0 GameDLC (0 ignored, already built in), 0 UserDLC
+[23:28:38.761] Settings read; menu key F12, favorites key F11, source filter: All vehicles, 0 favorites, 0 recent
+[23:28:46.755] Indexing 935 model names
+[23:28:46.758] Pack scan: 97 .rpf files under G:\Games\Epic Games\GTAVEnhanced\
+[23:28:46.758] Script started
+[23:28:47.211] Preview images: 0 files in G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\
+[23:28:47.211] Indexed 935 vehicles: 935 game, 0 add-on (0 model names not present in this install)
+[23:28:47.365]   pack update\x64\dlcpacks\mp2023_01\dlc.rpf                        ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2023_01_G9EC\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2023_02\dlc.rpf                        ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2023_02_G9EC\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2024_01\dlc.rpf                        ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2024_01_G9EC\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2024_02\dlc.rpf                        ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2024_02_G9EC\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2025_01\dlc.rpf                        ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2025_01_G9EC\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2025_02\dlc.rpf                        ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2025_02_G9EC\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2026_01\dlc.rpf                        ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mp2026_01_G9EC\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mpAirraces\dlc.rpf                       ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mpApartment\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mpAssault\dlc.rpf                        ENCRYPTED, 0 models
+[23:28:47.366]   pack update\x64\dlcpacks\mpBattle\dlc.rpf                         ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpBattle\dlc1.rpf                        ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpChristmas2017\dlc.rpf                  ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpChristmas2018\dlc.rpf                  ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpChristmas2\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpChristmas3\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpChristmas3_G9EC\dlc.rpf                ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpG9EC\dlc.rpf                           ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpGunrunning\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpHalloween\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpHeist4\dlc.rpf                         ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpHeist4\dlc1.rpf                        ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpHeist4\dlc2.rpf                        ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpHeist\dlc.rpf                          ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpImportExport\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpJanuary2016\dlc.rpf                    ENCRYPTED, 0 models
+[23:28:47.367]   pack update\x64\dlcpacks\mpLowrider2\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpLowrider\dlc.rpf                       ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpLuxe2\dlc.rpf                          ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpLuxe\dlc.rpf                           ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpPatchesNG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpReplay\dlc.rpf                         ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpSecurity\dlc.rpf                       ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpSecurity\dlc1.rpf                      ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpSmuggler\dlc.rpf                       ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpSpecialRaces\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpStunt\dlc.rpf                          ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpSum2\dlc.rpf                           ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpSum2_G9EC\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpSum\dlc.rpf                            ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpTuner\dlc.rpf                          ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpTuner\dlc1.rpf                         ENCRYPTED, 0 models
+[23:28:47.368]   pack update\x64\dlcpacks\mpValentines2\dlc.rpf                    ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\mpVinewood\dlc.rpf                       ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\mpbiker\dlc.rpf                          ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\mpexecutive\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\mpheist3\dlc.rpf                         ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\mpxmas_604490\dlc.rpf                    ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2023_01\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2023_01_G9EC\dlc.rpf                ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2023_02\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2024_01\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2024_01_G9EC\dlc.rpf                ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2024_02\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2025_01\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2025_02\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2025_02_G9EC\dlc.rpf                ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patch2026_01\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patchDay10NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patchDay11NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.369]   pack update\x64\dlcpacks\patchDay12NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay13NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay14NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay15NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay16NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay17NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay18NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay19NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay1NG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay20NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay21NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay22NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay23NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay24NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay25NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay26NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay27G9ECNG\dlc.rpf                 ENCRYPTED, 0 models
+[23:28:47.370]   pack update\x64\dlcpacks\patchDay27NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay28G9ECNG\dlc.rpf                 ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay28NG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay2NG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay2bNG\dlc.rpf                     ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay4NG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay5NG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay6NG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay7NG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay8NG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDay9NG\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchDayG9ECNG\dlc.rpf                   ENCRYPTED, 0 models
+[23:28:47.371]   pack update\x64\dlcpacks\patchday3ng\dlc.rpf                      ENCRYPTED, 0 models
+[23:28:47.372] Pack scan done: 97 archives, 0 readable, 97 encrypted (not listed), 0 vehicle models found
+[23:42:46.367] Preview images: 0 files in G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\
+[23:58:31.741] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\caracara3.png
+[23:58:38.159] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\caracara3.png
+[00:20:31.831] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\autarch.png
+[00:20:48.742] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\autarch.png
+[00:20:49.520] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\autarch_front.png
+[00:20:50.288] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\autarch_side.png
+[00:20:51.387] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\autarch_fp.png
+[00:22:02.856] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf.png
+[00:22:03.637] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf_front.png
+[00:22:04.418] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf_side.png
+[00:22:05.504] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf_fp.png
+[00:22:47.223] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf2.png
+[00:22:48.002] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf2_front.png
+[00:22:48.801] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf2_side.png
+[00:22:49.868] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf2_fp.png
+[00:22:54.085] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190.png
+[00:22:54.868] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190_front.png
+[00:22:55.652] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190_side.png
+[00:22:56.736] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190_fp.png
+[00:23:48.371] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf.png
+[00:23:52.316] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf.png
+[00:24:00.931] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf.png
+[00:24:01.697] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf_front.png
+[00:24:02.464] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf_side.png
+[00:24:03.530] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf_fp.png
+[00:24:28.634] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf2.png
+[00:24:29.397] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf2_front.png
+[00:24:30.163] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf2_side.png
+[00:24:31.231] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf2_fp.png
+[00:24:34.948] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190.png
+[00:24:35.714] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190_front.png
+[00:24:36.480] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190_side.png
+[00:24:37.547] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190_fp.png
+[00:24:42.114] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\r300.png
+[00:24:42.879] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\r300_front.png
+[00:24:43.664] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\r300_side.png
+[00:24:44.730] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\r300_fp.png
+[00:24:51.064] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pfister811.png
+[00:24:51.831] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pfister811_front.png
+[00:24:52.597] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pfister811_side.png
+[00:24:53.664] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pfister811_fp.png
+[00:25:54.030] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\drafter.png
+[00:25:54.796] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\drafter_front.png
+[00:25:55.562] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\drafter_side.png
+[00:25:56.629] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\drafter_fp.png
+[00:26:01.429] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ninef.png
+[00:26:02.195] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ninef_front.png
+[00:26:02.964] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ninef_side.png
+[00:26:04.029] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ninef_fp.png
+[00:26:08.613] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ninef2.png
+[00:26:09.378] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ninef2_front.png
+[00:26:10.148] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ninef2_side.png
+[00:26:11.211] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ninef2_fp.png
+[00:26:16.429] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\adder.png
+[00:26:17.194] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\adder_front.png
+[00:26:17.962] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\adder_side.png
+[00:26:19.028] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\adder_fp.png
+[00:26:23.178] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\airtug.png
+[00:26:23.945] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\airtug_front.png
+[00:26:24.711] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\airtug_side.png
+[00:26:25.778] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\airtug_fp.png
+[00:26:30.046] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\akula.png
+[00:26:30.811] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\akula_front.png
+[00:26:31.563] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\akula_side.png
+[00:26:32.628] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\akula_fp.png
+[00:26:38.012] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\akuma.png
+[00:26:38.777] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\akuma_front.png
+[00:26:39.546] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\akuma_side.png
+[00:26:40.610] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\akuma_fp.png
+[00:26:44.845] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\aleutian.png
+[00:26:45.627] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\aleutian_front.png
+[00:26:46.411] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\aleutian_side.png
+[00:26:47.477] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\aleutian_fp.png
+[00:26:51.827] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\alpha.png
+[00:26:52.594] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\alpha_front.png
+[00:26:53.377] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\alpha_side.png
+[00:26:54.444] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\alpha_fp.png
+[00:26:58.378] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\alphaz1.png
+[00:26:59.160] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\alphaz1_front.png
+[00:26:59.927] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\alphaz1_side.png
+[00:27:00.994] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\alphaz1_fp.png
+[00:27:04.895] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\annihilator.png
+[00:27:05.660] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\annihilator_front.png
+[00:27:06.428] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\annihilator_side.png
+[00:27:07.495] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\annihilator_fp.png
+[00:27:11.161] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\annihilator2.png
+[00:27:11.927] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\annihilator2_front.png
+[00:27:12.695] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\annihilator2_side.png
+[00:27:13.762] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\annihilator2_fp.png
+[00:27:17.376] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\arbitergt.png
+[00:27:18.143] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\arbitergt_front.png
+[00:27:18.927] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\arbitergt_side.png
+[00:27:19.993] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\arbitergt_fp.png
+[00:27:23.843] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ardent.png
+[00:27:24.593] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ardent_front.png
+[00:27:25.360] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ardent_side.png
+[00:27:26.442] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ardent_fp.png
+[00:27:33.927] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asbo.png
+[00:27:34.710] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asbo_front.png
+[00:27:35.477] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asbo_side.png
+[00:27:36.544] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asbo_fp.png
+[00:27:41.293] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea.png
+[00:27:42.044] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea_front.png
+[00:27:42.810] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea_side.png
+[00:27:43.876] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea_fp.png
+[00:27:54.278] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea.png
+[00:27:55.043] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea_front.png
+[00:27:55.809] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea_side.png
+[00:27:56.876] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea_fp.png
+[00:29:06.326] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea2.png
+[00:29:11.041] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asterope.png
+[00:29:14.358] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asterope2.png
+[00:29:17.708] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\astrale.png
+[00:29:21.007] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\astron.png
+[00:29:28.326] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\astron2.png
+[00:29:31.860] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\blimp.png
+[00:29:41.627] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\autarch.png
+[00:29:45.524] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\avarus.png
+[00:29:49.174] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\avenger.png
+[00:29:56.708] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\avarus.png
+[00:30:01.374] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\avenger2.png
+[00:30:27.225] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\avenger3.png
+[00:30:33.025] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\avenger4.png
+[00:30:36.825] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\avisa.png
+[00:30:46.674] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\strikeforce.png
+[00:30:50.173] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bagger.png
+[00:30:54.056] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\baller.png
+[00:30:57.940] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\baller2.png
+[00:31:01.056] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\baller3.png
+[00:31:04.106] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\baller5.png
+[00:31:07.156] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\baller4.png
+[00:31:11.010] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\baller6.png
+[00:31:18.872] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\baller7.png
+[00:31:25.006] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\baller8.png
+[00:31:28.039] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\banshee.png
+[00:31:31.890] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\banshee2.png
+[00:31:35.405] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\banshee3.png
+[00:31:38.406] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\barracks.png
+[00:31:41.557] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\barracks3.png
+[00:31:44.838] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\barracks2.png
+[00:31:48.422] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\barrage.png
+[00:31:51.522] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bati.png
+[00:31:54.738] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bati2.png
+[00:31:57.756] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dukes3.png
+[00:32:00.922] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bjxl.png
+[00:32:04.122] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\benson.png
+[00:32:07.172] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\benson2.png
+[00:32:12.154] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\besra.png
+[00:32:16.055] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bestiagts.png
+[00:32:19.188] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bf400.png
+[00:32:22.773] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\biff.png
+[00:32:28.572] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bifta.png
+[00:32:31.687] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bison.png
+[00:32:36.286] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bison2.png
+[00:32:39.271] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bison3.png
+[00:32:44.538] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\blade.png
+[00:32:49.053] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\blazer.png
+[00:32:54.786] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\blazer5.png
+[00:32:57.787] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\blazer2.png
+[00:33:02.154] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\blista.png
+[00:33:05.504] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\blista2.png
+[00:33:08.953] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\kanjo.png
+[00:33:12.770] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bmx.png
+[00:33:44.757] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\z190.png
+[00:33:48.306] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\r300.png
+[00:33:52.470] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pfister811.png
+[00:34:03.422] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\asea.png
+[00:34:56.505] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bobcatxl.png
+[00:34:59.950] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bodhi2.png
+[00:35:03.134] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\boor.png
+[00:35:06.268] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\boxville.png
+[00:35:09.368] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\boxville2.png
+[00:35:12.867] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\boxville3.png
+[00:38:38.635] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\boxville4.png
+[00:38:41.898] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\boxville6.png
+[00:38:45.232] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\boxville5.png
+[00:38:51.615] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\boxville5.png
+[00:38:57.080] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\openwheel1.png
+[00:39:02.349] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\openwheel1.png
+[00:39:07.413] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brawler.png
+[00:39:10.630] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brickade.png
+[00:39:13.883] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brickade2.png
+[00:39:17.080] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brigham.png
+[00:39:20.164] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brioso2.png
+[00:39:23.231] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brioso3.png
+[00:39:30.947] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brioso.png
+[00:39:35.146] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\broadway.png
+[00:39:38.346] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bruiser.png
+[00:39:41.564] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bruiser3.png
+[00:39:44.797] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bruiser2.png
+[00:39:47.930] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brutus.png
+[00:39:51.080] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brutus3.png
+[00:39:54.129] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\brutus2.png
+[00:39:57.195] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\buccaneer.png
+[00:40:00.245] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\buccaneer2.png
+[00:40:03.296] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\buffalo.png
+[00:40:07.329] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\polbuffalo.png
+[00:40:10.379] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\buffalo5.png
+[00:40:17.463] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\buffalo2.png
+[00:40:22.397] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\buffalo4.png
+[00:40:30.745] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\polbuffalo6.png
+[00:40:35.928] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\burrito2.png
+[00:40:39.112] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bullet.png
+[00:40:42.645] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\stalion2.png
+[00:40:52.312] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\burrito.png
+[00:40:55.495] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\burrito3.png
+[00:40:58.546] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\burrito4.png
+[00:41:01.529] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\burrito5.png
+[00:41:05.211] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\policet3.png
+[00:41:08.631] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\buzzard2.png
+[00:41:11.912] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\caddy.png
+[00:41:14.928] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\caddy2.png
+[00:41:18.077] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\caddy3.png
+[00:41:21.178] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\calico.png
+[00:41:25.294] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\camper.png
+[00:41:28.578] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\caracara.png
+[00:41:31.677] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\caracara3.png
+[00:41:38.461] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\caracara2.png
+[00:41:41.629] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\polcaracara.png
+[00:41:45.494] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\carbonrs.png
+[00:41:48.577] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\carbonizzare.png
+[00:41:53.595] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cargobob.png
+[00:41:57.044] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cargobob2.png
+[00:42:00.663] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cargobob3.png
+[00:42:10.594] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cargobob4.png
+[00:42:13.777] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cartuccia.png
+[00:42:16.860] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\casco.png
+[00:42:20.427] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\castigator.png
+[00:42:23.477] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cavalcade.png
+[00:42:26.477] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cavalcade2.png
+[00:42:29.576] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cavalcade3.png
+[00:42:32.743] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cerberus.png
+[00:42:35.976] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cerberus3.png
+[00:42:39.093] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cerberus2.png
+[00:42:44.126] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\champion.png
+[00:42:47.210] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\chavosv6.png
+[00:48:19.148] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftchavosv6.png
+[00:48:22.305] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cheburek.png
+[00:48:30.222] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftcheburek.png
+[00:48:40.388] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cheetah.png
+[00:48:43.722] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cheetah2.png
+[00:48:46.772] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cheetah3.png
+[00:48:53.654] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\chernobog.png
+[00:48:56.855] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\chimera.png
+[00:48:59.871] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\chino.png
+[00:49:02.920] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\chino2.png
+[00:49:07.304] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cinquemila.png
+[00:49:10.404] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cliffhanger.png
+[00:49:13.504] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\clique.png
+[00:49:16.822] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\clique2.png
+[00:49:20.737] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\club.png
+[00:49:24.287] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cognoscenti.png
+[00:49:27.437] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cognoscenti2.png
+[00:49:30.554] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cog55.png
+[00:49:33.640] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cog552.png
+[00:49:36.720] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cogcabrio.png
+[00:49:49.570] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\comet2.png
+[00:49:57.020] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\comet3.png
+[00:50:00.737] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\comet6.png
+[00:51:36.788] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\comet7.png
+[00:51:49.202] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\comet4.png
+[00:51:52.501] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\comet5.png
+[00:51:58.085] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\conada.png
+[00:52:01.235] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\conada2.png
+[00:52:06.385] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\contender.png
+[00:53:26.317] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coquette.png
+[00:55:49.690] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coquette3.png
+[00:56:29.132] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftcoquette.png
+[00:56:34.446] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coquette3.png
+[00:56:39.762] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coquette2.png
+[00:57:03.714] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coquette5.png
+[00:57:07.729] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coquette4.png
+[00:57:11.028] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\polcoquette4.png
+[00:57:14.329] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coquette6.png
+[00:57:17.663] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\corsita.png
+[00:57:20.928] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cruiser.png
+[00:57:24.295] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\police4.png
+[00:57:27.612] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\crusader.png
+[00:57:30.880] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cuban800.png
+[00:57:34.228] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cyclone.png
+[00:57:37.512] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cyclone2.png
+[00:57:40.828] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cypher.png
+[00:57:44.095] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftcypher.png
+[00:57:47.428] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\daemon.png
+[00:57:50.778] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\daemon2.png
+[00:57:53.996] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coach.png
+[00:57:57.478] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\deathbike.png
+[00:58:00.828] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\deathbike3.png
+[00:58:03.979] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\deathbike2.png
+[00:58:07.311] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\defiler.png
+[00:58:10.678] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\deity.png
+[00:59:02.527] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\deveste.png
+[00:59:05.845] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\emerus.png
+[00:59:09.160] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\entity3.png
+[00:59:12.460] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\entityxf.png
+[00:59:21.227] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\entity2.png
+[00:59:24.526] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sheava.png
+[00:59:27.860] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\fmj.png
+[00:59:31.160] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\fmj2.png
+[00:59:34.493] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\furia.png
+[00:59:37.776] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gp1.png
+[00:59:41.142] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\horus.png
+[00:59:44.426] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ignus.png
+[00:59:47.709] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ignus2.png
+[00:59:51.010] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\infernus.png
+[00:59:54.326] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\italigtb.png
+[00:59:57.642] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\italigtb2.png
+[01:00:00.959] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\krieger.png
+[01:00:04.276] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\lm87.png
+[01:00:07.575] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\lrcgt.png
+[01:00:10.892] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\luiva.png
+[01:00:14.209] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\nero.png
+[01:00:17.476] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\nero2.png
+[01:00:20.808] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\osiris.png
+[01:00:24.109] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\penetrator.png
+[01:00:27.458] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pipistrello.png
+[01:00:30.725] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\le7b.png
+[01:00:34.043] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\reaper.png
+[01:00:37.391] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\voltic2.png
+[01:00:40.675] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\s80.png
+[01:00:43.975] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sc1.png
+[01:00:47.290] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\scramjet.png
+[01:00:50.609] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sultanrs.png
+[01:00:53.924] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\suzume.png
+[01:00:57.208] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\t20.png
+[01:01:00.541] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\taipan.png
+[01:01:03.874] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tempesta.png
+[01:01:07.158] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tezeract.png
+[01:01:10.475] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\thrax.png
+[01:01:13.793] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tigon.png
+[01:01:17.090] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\torero2.png
+[01:01:20.390] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\turismo3.png
+[01:01:23.725] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\turismor.png
+[01:01:27.024] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tyrant.png
+[01:01:30.307] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tyrus.png
+[01:01:33.625] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vacca.png
+[01:01:36.958] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vagner.png
+[01:01:40.274] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\velenogt.png
+[01:01:43.541] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vigilante.png
+[01:01:46.924] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\virtue.png
+[01:01:50.190] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\visione.png
+[01:01:53.423] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\voltic.png
+[01:01:56.790] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\xtreme.png
+[01:02:00.110] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\prototipo.png
+[01:02:03.423] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\xa21.png
+[01:02:06.723] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zeno.png
+[01:02:10.040] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zentorno.png
+[01:02:13.440] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zorrusso.png
+[01:02:16.674] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pfister811.png
+[01:02:19.940] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\adder.png
+[01:02:23.257] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\autarch.png
+[01:02:26.608] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\banshee2.png
+[01:02:29.890] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bullet.png
+[01:02:33.274] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\champion.png
+[01:02:36.540] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cheetah.png
+[01:02:39.857] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cyclone.png
+[01:02:43.156] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\cyclone2.png
+[01:02:46.456] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\deveste.png
+[01:02:49.774] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\emerus.png
+[01:02:53.056] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\entity3.png
+[01:02:56.372] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\entityxf.png
+[01:02:59.722] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\entity2.png
+[01:03:02.972] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sheava.png
+[01:03:06.322] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\fmj.png
+[01:03:09.622] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\fmj2.png
+[01:03:12.955] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\furia.png
+[01:03:16.256] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gp1.png
+[01:03:19.606] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\horus.png
+[01:03:22.872] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ignus.png
+[01:03:26.139] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ignus2.png
+[01:03:50.439] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\drifttampa.png
+[01:03:53.770] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tampa2.png
+[01:03:57.105] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftelegy.png
+[01:04:00.405] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\elegy.png
+[01:04:03.720] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\elegy2.png
+[01:04:07.021] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\envisage.png
+[01:04:10.338] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\drifteuros.png
+[01:04:17.005] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\euros.png
+[01:04:20.304] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\feltzer2.png
+[01:04:23.671] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\flashgt.png
+[01:04:26.955] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\furoregt.png
+[01:04:30.204] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\fusilade.png
+[01:04:39.204] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftfuto2.png
+[01:04:42.470] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\futo.png
+[01:04:45.871] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftfuto.png
+[01:04:49.137] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\futo2.png
+[01:04:52.453] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gb200.png
+[01:04:55.770] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\blista3.png
+[01:04:59.087] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\growler.png
+[01:05:02.353] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\everon2.png
+[01:05:05.670] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gauntlet6.png
+[01:05:09.005] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\hotring.png
+[01:05:14.553] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\imorgon.png
+[01:05:17.871] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\issi7.png
+[01:05:21.219] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\italigto.png
+[01:05:24.486] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\italirsx.png
+[01:05:27.803] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\jester.png
+[01:05:31.119] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\jester2.png
+[01:05:34.436] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\jester3.png
+[01:05:37.769] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftjester.png
+[01:05:41.020] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\jester4.png
+[01:05:44.352] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\jester5.png
+[01:05:47.686] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\jugular.png
+[01:05:51.453] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\khamelion.png
+[01:05:54.819] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\komoda.png
+[01:05:58.085] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\kuruma.png
+[01:06:01.418] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\kuruma2.png
+[01:06:04.753] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\coureur.png
+[01:06:08.019] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\locust.png
+[01:06:11.319] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\lynx.png
+[01:06:14.635] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\massacro.png
+[01:06:17.952] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\massacro2.png
+[01:06:21.268] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\neo.png
+[01:06:24.618] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\neon.png
+[01:06:27.901] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\niobe.png
+[01:06:31.185] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\omnis.png
+[01:06:34.517] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\omnisegt.png
+[01:06:37.836] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\panthere.png
+[01:06:41.135] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\paragon.png
+[01:06:44.418] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\paragon2.png
+[01:06:47.768] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\paragon3.png
+[01:06:51.051] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pariah.png
+[01:06:54.301] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\penumbra.png
+[01:06:57.701] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\penumbra2.png
+[01:07:03.153] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\raiden.png
+[01:07:06.434] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\rapidgt.png
+[01:07:09.701] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\rapidgt2.png
+[01:07:13.134] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\rapidgt4.png
+[01:07:16.403] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\raptor.png
+[01:07:19.701] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftremus.png
+[01:07:22.985] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\remus.png
+[01:07:26.302] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\revolter.png
+[01:07:29.634] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftrt3000.png
+[01:07:32.919] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\rt3000.png
+[01:07:36.202] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ruston.png
+[01:07:39.534] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\s95.png
+[01:07:42.867] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\schafter4.png
+[01:07:46.151] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\schafter3.png
+[01:07:49.516] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\schlagen.png
+[01:07:52.784] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\schwarzer.png
+[01:07:56.084] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sentinel3.png
+[01:07:59.416] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftsentinel.png
+[01:08:02.701] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sentinel4.png
+[01:08:06.034] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sentinel5.png
+[01:08:09.317] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\seven70.png
+[01:08:15.867] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sm722.png
+[01:08:19.167] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\specter.png
+[01:08:22.482] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\specter2.png
+[01:08:25.750] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\buffalo3.png
+[01:08:29.100] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\stingertt.png
+[01:08:32.366] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\streiter.png
+[01:08:35.684] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sugoi.png
+[01:08:38.932] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sultan.png
+[01:08:42.316] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sultan2.png
+[01:08:45.616] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sultan3.png
+[01:08:48.917] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\surano.png
+[01:08:55.216] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tropos.png
+[01:08:58.532] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vstr.png
+[01:09:01.883] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vectre.png
+[01:09:05.116] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\verlierer2.png
+[01:09:08.465] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\veto.png
+[01:09:11.749] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\veto2.png
+[01:09:15.115] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftzr350.png
+[01:09:18.382] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zr350.png
+[01:09:21.798] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zr380.png
+[01:09:25.084] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zr3803.png
+[01:09:28.299] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zr3802.png
+[01:09:31.635] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tenf.png
+[01:09:49.848] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\deluxo.png
+[01:09:53.149] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dynasty.png
+[01:09:56.498] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\fagaloa.png
+[01:09:59.765] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\btype2.png
+[01:10:03.064] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gt500.png
+[01:10:06.365] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gt750.png
+[01:10:09.716] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\infernus2.png
+[01:10:12.998] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\itali2.png
+[01:10:16.282] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\jb700.png
+[01:10:19.664] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\jb7002.png
+[01:10:32.647] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftjester3.png
+[01:10:35.931] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\mamba.png
+[01:10:39.164] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\manana.png
+[01:10:42.547] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\michelli.png
+[01:10:45.847] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\monroe.png
+[01:10:49.181] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftnebula.png
+[01:10:52.480] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\nebula.png
+[01:10:55.730] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\peyote.png
+[01:10:59.115] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\peyote3.png
+[01:11:02.347] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pigalle.png
+[01:11:05.714] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\rapidgt3.png
+[01:11:09.030] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\retinue.png
+[01:11:12.330] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\retinue2.png
+[01:11:15.683] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\btype.png
+[01:11:18.946] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\btype3.png
+[01:11:22.263] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\savestra.png
+[01:11:25.614] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\stinger.png
+[01:11:31.181] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\stingergt.png
+[01:11:34.480] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\feltzer3.png
+[01:11:37.813] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\stromberg.png
+[01:11:41.114] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\swinger.png
+[01:11:44.480] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\toreador.png
+[01:11:47.763] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\torero.png
+[01:11:50.997] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tornado.png
+[01:11:54.297] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tornado2.png
+[01:11:57.630] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tornado3.png
+[01:12:00.996] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tornado4.png
+[01:12:04.296] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tornado6.png
+[01:12:07.646] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tornado5.png
+[01:12:10.912] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\turismo2.png
+[01:12:14.228] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\uranus.png
+[01:12:17.562] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\viseris.png
+[01:12:21.229] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ztype.png
+[01:12:24.545] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zion3.png
+[01:12:57.529] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\bulldozer.png
+[01:13:18.346] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\diablous.png
+[01:13:21.645] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\diablous2.png
+[01:13:24.977] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\double.png
+[01:13:28.327] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\enduro.png
+[01:13:31.611] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\esskey.png
+[01:13:34.928] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\faggio2.png
+[01:13:38.244] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\faggio.png
+[01:13:41.528] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\faggio3.png
+[01:13:44.828] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\fcr.png
+[01:13:48.161] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\fcr2.png
+[01:13:51.477] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gargoyle.png
+[01:13:54.778] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\hakuchou.png
+[01:13:58.110] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\hakuchou2.png
+[01:14:01.377] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\hexer.png
+[01:14:04.694] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\innovation.png
+[01:14:08.010] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\lectro.png
+[01:14:11.360] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\manchez.png
+[01:14:14.610] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\manchez2.png
+[01:14:17.927] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\manchez3.png
+[01:14:21.260] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\nemesis.png
+[01:14:24.593] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\nightblade.png
+[01:14:27.843] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\oppressor.png
+[01:14:31.178] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\oppressor2.png
+[01:14:34.476] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pcj.png
+[01:14:37.827] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\pizzaboy.png
+[01:14:41.094] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\powersurge.png
+[01:14:44.426] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\rrocket.png
+[01:14:47.760] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ratbike.png
+[01:14:51.026] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\reever.png
+[01:14:54.342] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ruffian.png
+[01:14:57.660] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sanchez2.png
+[01:15:00.959] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sanchez.png
+[01:15:04.309] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sanctus.png
+[01:15:07.593] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\shinobi.png
+[01:15:10.909] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\shotaro.png
+[01:15:14.209] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sovereign.png
+[01:15:17.526] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\stryder.png
+[01:15:20.843] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\thrust.png
+[01:15:24.110] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vader.png
+[01:15:27.425] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vindicator.png
+[01:15:30.792] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vortex.png
+[01:15:34.042] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\wolfsbane.png
+[01:15:37.359] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zombiea.png
+[01:15:40.692] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\zombieb.png
+[01:16:40.274] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator.png
+[01:16:43.741] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator4.png
+[01:16:47.062] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator6.png
+[01:16:50.274] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator5.png
+[01:16:53.591] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator7.png
+[01:16:56.924] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator10.png
+[01:17:00.174] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftdominator10.png
+[01:17:03.558] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator9.png
+[01:17:06.807] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftdominator9.png
+[01:17:10.174] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator8.png
+[01:17:13.423] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftdominator8.png
+[01:17:16.790] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator3.png
+[01:17:20.074] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftyosemite.png
+[01:17:23.373] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\yosemite2.png
+[01:17:26.706] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dukes2.png
+[01:17:29.924] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dukes.png
+[01:17:33.258] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ellie.png
+[01:17:36.624] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\eudora.png
+[01:17:39.956] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\faction.png
+[01:17:43.257] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\faction3.png
+[01:17:46.524] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\faction2.png
+[01:17:49.773] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gauntlet.png
+[01:17:53.207] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gauntlet3.png
+[01:17:56.458] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gauntlet5.png
+[01:17:59.789] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\driftgauntlet4.png
+[01:18:03.089] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gauntlet4.png
+[01:18:06.406] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\greenwood.png
+[01:18:09.690] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\hermes.png
+[01:18:12.989] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\hotknife.png
+[01:18:16.306] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\hustler.png
+[01:18:19.639] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\impaler.png
+[01:18:23.022] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\impaler2.png
+[01:18:26.357] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\impaler4.png
+[01:18:29.588] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\impaler3.png
+[01:18:32.872] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\impaler6.png
+[01:18:36.188] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\impaler5.png
+[01:18:39.572] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\imperator.png
+[01:18:42.876] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\imperator3.png
+[01:18:46.138] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\imperator2.png
+[01:18:49.405] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\lurcher.png
+[01:18:52.738] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\manana2.png
+[01:18:56.038] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\moonbeam.png
+[01:18:59.388] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\moonbeam2.png
+[01:19:02.656] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\nightshade.png
+[01:19:05.988] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\peyote2.png
+[01:19:09.204] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\phoenix.png
+[01:19:12.539] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\picador.png
+[01:19:15.904] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\dominator2.png
+[01:19:19.222] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ratloader.png
+[01:19:22.538] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ratloader2.png
+[01:19:25.822] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\gauntlet2.png
+[01:19:29.087] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ruiner.png
+[01:19:32.471] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ruiner3.png
+[01:19:35.754] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ruiner2.png
+[01:19:39.070] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\ruiner4.png
+[01:19:42.338] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sabregt.png
+[01:19:45.787] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\sabregt2.png
+[01:19:49.005] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\slamvan.png
+[01:19:52.287] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\slamvan2.png
+[01:19:55.720] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\slamvan4.png
+[01:19:59.020] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\slamvan6.png
+[01:20:02.254] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\slamvan5.png
+[01:20:05.570] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\slamvan3.png
+[01:20:08.803] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\stalion.png
+[01:20:12.188] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tahoma.png
+[01:20:15.486] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tampa.png
+[01:20:18.787] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tampa4.png
+[01:20:22.086] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tampa3.png
+[01:20:25.387] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tulip.png
+[01:20:28.770] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\tulip2.png
+[01:20:32.003] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vamos.png
+[01:20:35.303] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vigero.png
+[01:20:38.686] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vigero2.png
+[01:20:41.986] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\vigero3.png
+[01:20:45.253] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\virgo.png
+[01:20:48.603] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\virgo3.png
+[01:20:51.954] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\virgo2.png
+[01:20:55.222] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\voodoo2.png
+[01:20:58.553] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\voodoo.png
+[01:21:01.870] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\weevil2.png
+[01:21:05.153] Saved G:\Games\Epic Games\GTAVEnhanced\AddonCarSpawnerPlus\img\yosemite.png

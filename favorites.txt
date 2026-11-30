@@ -1,0 +1,2 @@
+; Addon Car Spawner Plus favorites - one model name per line, top = slot 1 (Ctrl+Numpad1)
+deveste
