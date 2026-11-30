@@ -358,3 +358,123 @@ prop_valet_03	Шкаф парковщика
 prop_bbq_3	Кирпичный мангал
 prop_bbq_1	Газовый гриль №1
 prop_bbq_5	Газовый гриль №2
+prop_bbq_2	Мангал
+prop_bbq_4	Круглый угольный гриль
+prop_birdbath1	Поилка для птиц №1
+prop_birdbath2	Поилка для птиц №2
+prop_birdbathtap	Кран поилки для птиц
+prop_stickhbird	Садовая фигурка птицы на палочке
+prop_stickbfly	Садовая фигурка бабочки на палочке
+prop_doghouse_01	Собачья будка
+prop_flamingo	Садовая фигурка фламинго
+prop_garden_chimes_01	Садовые колокольчики №1
+prop_garden_dreamcatch_01	Садовый ловец снов
+prop_gnome1	Садовый гном №1
+prop_gnome2	Садовый гном №2
+prop_gnome3	Садовый гном №3
+prop_windmill2	Садовая ветряная мельница
+prop_gazebo_01	Беседка
+prop_gazebo_02	Беседка №2
+prop_hose_1	Шланг №1
+prop_hose_2	Шланг №2
+prop_hose_3	Шланг №3
+prop_hose_nozzle	Насадка для шланга
+prop_hot_tub_coverd	Крытая гидромассажная ванна
+prop_lawnmower_01	Газонокосилка №1
+prop_parasol_01	Зонт от солнца №1
+prop_parasol_01_down	Опущенный зонт от солнца №1
+prop_parasol_04	Зонт от солнца №1
+prop_parasol_01_b	Зонт от солнца №2
+prop_parasol_05	Зонт от солнца №2
+prop_parasol_02	Зонт от солнца №4
+prop_parasol_02_b	Зонт от солнца №5
+prop_parasol_04d	Зонт от солнца №5
+prop_parasol_02_c	Зонт от солнца №6
+prop_parasol_03	Зонт от солнца №7
+prop_parasol_04e	Зонт от солнца №10
+prop_parasol_bh_48	Зонт от солнца №11
+prop_patio_heater_01	Уличный обогреватель
+prop_pot_plant_03b_cr2	Растение в горшке №1
+prop_pot_plant_04b	Растение в горшке №2
+prop_pot_plant_04c	Растение в горшке №3
+prop_pot_plant_05c	Растение в горшке №4
+prop_pot_plant_05d	Растение в горшке №5
+prop_plant_int_02a	Стриженный куст №1
+prop_prlg_snowpile	Снеговик
+prop_stoneshroom1	Каменный гриб №1
+prop_stoneshroom2	Каменный гриб №2
+prop_cs_trowel	Садовая лопатка
+prop_wateringcan	Лейка
+prop_wheelbarrow01a	Тачка №1
+prop_wheelbarrow02a	Тачка №2
+prop_windowbox_a	Цветочный ящик A
+prop_windowbox_broken	Сломанный цветочный ящик
+prop_fnclink_02gate6	Калитка сетчатого забора №3
+prop_fnclink_03gate3	Калитка сетчатого забора №4
+prop_fncres_06gatel	Калитка жилого забора №4
+prop_fncres_07gate	Калитка жилого забора №5
+prop_fncres_08gatel	Калитка жилого забора №6
+02gate3_l	Калитка 02gate3 (левая)
+prop_gate_airport_01	Ворота аэропорта
+prop_armenian_gate	Армянские ворота
+prop_gate_bridge_ld	Ворота моста
+prop_broken_cell_gate_01	Сломанная решётка камеры
+prop_burto_gate_01	Ворота Burto №1
+prop_fnclink_01gate1	Калитка сетчатого забора №1
+prop_fnclink_02gate2	Калитка сетчатого забора №3
+prop_fnclink_02gate3	Калитка сетчатого забора №4
+prop_fnclink_02gate4	Калитка сетчатого забора №5
+prop_fnclink_02gate7	Калитка сетчатого забора №9
+prop_fnclink_04gate1	Калитка сетчатого забора №14
+prop_fnclink_06gate2	Калитка сетчатого забора №15
+prop_fnclink_06gate3	Калитка сетчатого забора №16
+prop_fnclink_07gate1	Калитка сетчатого забора №17
+prop_fnclink_09gate1	Калитка сетчатого забора №20
+prop_chem_grill	Решётка химического завода
+prop_chem_grill_bit	Секция решётки химического завода
+prop_gate_cult_01_l	Ворота культа (левая секция)
+prop_gate_tep_01_l	Ворота «Эпсилон» (левая секция)
+prop_gate_tep_01_r	Ворота «Эпсилон» (правая секция)
+prop_facgate_03b_l	Заводские ворота 03B (левая секция)
+prop_facgate_03b_r	Заводские ворота 03B (правая секция)
+prop_facgate_08_ld	Заводские ворота 08 LD
+prop_facgate_01	Заводские ворота №1
+prop_facgate_02_l	Заводские ворота №2 (левая секция)
+prop_facgate_02pole	Столб заводских ворот №2
+prop_facgate_03_l	Заводские ворота №3 (левая секция)
+prop_facgate_04_r	Заводские ворота №4 (правая секция)
+prop_facgate_05_r	Заводские ворота №5 (правая секция)
+prop_facgate_06_l	Заводские ворота №6 (левая секция)
+prop_facgate_06_r	Заводские ворота №6 (правая секция)
+prop_facgate_07b	Заводские ворота №7B
+prop_facgate_07	Заводские ворота №7
+prop_facgate_id1_27	Заводские ворота №9
+prop_snow_facgate_01	Заснеженные заводские ворота
+prop_gate_farm_01a	Фермерские ворота №1
+prop_bh1_48_gate_1	Садовые ворота №1
+prop_lrggate_05a	Садовые ворота №2
+prop_cs_gravyard_gate_l	Ворота кладбища (левая секция)
+prop_cs_gravyard_gate_r	Ворота кладбища (правая секция)
+prop_int_gate01	Внутренние ворота
+prop_lrggate_01_l	Большие ворота №1 (левая секция)
+prop_lrggate_01_r	Большие ворота №1 (правая секция)
+prop_lrggate_01b	Большие ворота №1
+prop_lrggate_02_ld	Большие ворота №2 (центральная секция)
+prop_lrggate_03a	Большие ворота №3A
+prop_lrggate_04a	Большие ворота №4A
+prop_lrggate_06a	Большие ворота №6A
+prop_lrggate_01c_l	Большие ворота 01C (левая секция)
+prop_lrggate_01c_r	Большие ворота 01C (правая секция)
+prop_bh1_03_gate_l	Большие декоративные ворота (левая секция)
+prop_bh1_03_gate_r	Большие декоративные ворота (правая секция)
+p_sec_gate_01_s	Охранные ворота №1
+prop_gate_prison_01	Тюремные ворота
+prop_fncres_02_gate1	Калитка жилого забора №1
+prop_fncres_03gate1	Калитка жилого забора №2
+prop_cs_sc1_11_gate	Ворота SC1 11
+prop_sc1_06_gate_l	Ворота свалки (левая секция)
+prop_sc1_06_gate_r	Ворота свалки (правая секция)
+prop_sluicegatel	Шлюзовые ворота (левая секция)
+prop_sm_27_gate	Малые ворота №27 (вариант 1)
+prop_sm_27_gate_02	Малые ворота №27 (вариант 2)
+prop_sm_27_gate_04	Малые ворота №27 (вариант 4)
