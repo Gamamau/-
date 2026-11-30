@@ -1828,8 +1828,17 @@ def main() -> None:
             updated = updated.replace(old, new)
             file_count += found
 
-        include = '#include "../io/translation.h"'
-        if include not in updated and relative != "EnhancedNativeTrainer/src/io/translation.cpp":
+        # Source files live in different directories, so the include path must
+        # be relative to the file being patched. The translation header itself
+        # already declares tr_menu_text and must not include itself.
+        if relative == "EnhancedNativeTrainer/vehicle_weapons.cpp":
+            include = '#include "src/io/translation.h"'
+        elif relative.startswith(("EnhancedNativeTrainer/src/features/", "EnhancedNativeTrainer/src/ui_support/")):
+            include = '#include "../io/translation.h"'
+        else:
+            include = None
+
+        if include and include not in updated:
             first_include_end = updated.find("\n", updated.find("#include"))
             if first_include_end < 0:
                 raise SystemExit(f"{relative}: could not find include block")
