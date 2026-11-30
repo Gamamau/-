@@ -1798,3 +1798,123 @@ prop_ear_defenders_01	Противошумные наушники
 prop_ld_fireaxe	Пожарный топор
 prop_f_duster_01_s	Швабра для пола №1
 prop_floor_duster_01	Швабра для пола №3
+prop_shrub_rake	Садовые грабли
+prop_cs_sheers	Садовые ножницы
+prop_cs_gascutter_2	Газорез (часть 2)
+prop_glasscutter_01	Стеклорез
+prop_glass_suck_holder	Присоска для стекла
+prop_tool_hammer	Молоток
+prop_cs_hand_radio	Портативная рация
+prop_hard_hat_01	Защитная каска №1
+prop_tool_hardhat	Защитная каска №2
+prop_hedge_trimmer_01	Кусторез
+prop_tool_jackham	Отбойный молоток
+prop_jerrycan_01a	Канистра
+prop_leaf_blower_01	Воздуходувка для листьев
+prop_litter_picker	Захват для мусора
+prop_tool_mallet	Киянка
+prop_megaphone_01	Мегафон
+prop_tool_mopbucket	Ведро для швабры
+prop_tool_nailgun	Монтажный пистолет
+prop_cs_padlock	Навесной замок
+prop_paint_brush01	Кисть для краски №1
+prop_paint_brush03	Кисть для краски №3
+prop_paint_brush05	Кисть для краски №5
+prop_paint_roller	Малярный валик
+prop_pallettruck_02	Гидравлическая тележка №1
+prop_tool_pickaxe	Кирка
+prop_piercing_gun	Пистолет для пирсинга
+prop_pliers_01	Плоскогубцы
+prop_tool_pliers	Плоскогубцы
+prop_tool_rake	Грабли №1
+p_rc_handset	Пульт дистанционного управления
+prop_safety_glasses	Защитные очки
+prop_tool_sawhorse	Козлы для распиловки
+prop_scalpel	Скальпель
+prop_cs_scissors	Ножницы
+prop_tool_screwdvr01	Отвёртка №1
+prop_tool_shovel	Лопата №1
+prop_tool_shovel2	Лопата №2
+prop_tool_shovel3	Лопата №3
+prop_tool_shovel4	Лопата №4
+prop_tool_shovel5	Лопата №5
+prop_sign_mallet	Киянка для дорожных знаков
+prop_tool_sledgeham	Кувалда
+prop_tool_spanner01	Гаечный ключ №1
+prop_spray_backpack_01	Ранцевый опрыскиватель
+prop_spraygun_01	Краскопульт
+prop_squeegee	Скребок для стекла
+prop_poolskimmer	Сачок для бассейна
+prop_tool_bench01	Верстак
+prop_tool_box_01	Ящик для инструментов №1
+prop_tool_box_02	Ящик для инструментов №2
+prop_tool_box_03	Ящик для инструментов №3
+prop_tool_box_04	Ящик для инструментов №4
+prop_tool_box_05	Ящик для инструментов №5
+prop_tool_box_06	Ящик для инструментов №6
+prop_tool_box_07	Ящик для инструментов №7
+prop_toolchest_01	Инструментальный шкаф №1
+prop_toolchest_02	Инструментальный шкаф №2
+prop_toolchest_03	Инструментальный шкаф №3
+prop_toolchest_05	Инструментальный шкаф №5
+prop_tool_torch	Фонарь
+prop_torture_01	Батарея для пыток
+prop_cs_trolley_01	Тележка
+prop_voltmeter_01	Вольтметр
+prop_cs_walkie_talkie	Рация
+prop_welding_mask_01	Сварочная маска №1
+prop_weld_torch	Сварочная горелка
+prop_cs_wrench	Гаечный ключ
+prop_cleaning_trolly	Уборочная тележка
+prop_flattruck_01b	Платформенная тележка №1
+prop_flattruck_01c	Платформенная тележка №2
+prop_flattruck_01d	Платформенная тележка №3
+prop_flattruck_01a	Платформенная тележка №4
+prop_rub_trolley03a	Ручная тележка
+prop_hotel_trolley	Гостиничная тележка
+prop_sacktruck_01	Тележка для мешков №1
+prop_sacktruck_02a	Тележка для мешков №2
+prop_sacktruck_02b	Тележка для мешков №3
+prop_skid_trolley_1	Тележка Скид-Роу №1
+prop_amp_01	Усилитель
+prop_beta_tape	Кассета Betamax
+prop_boombox_01	Бумбокс
+prop_cs_dvd	DVD-диск
+prop_cs_dvd_case	Коробка для DVD
+prop_cs_dvd_player	DVD-плеер
+prop_tv_stand_01	Телевизор «Эпсилон» на подставке
+prop_flatscreen_overlay	Макет плоского экрана
+prop_tv_flat_01	Плоский телевизор №1
+prop_tv_flat_michael	Большой плоский телевизор №3
+prop_tv_flat_02b	Средний плоский телевизор №3
+prop_tv_flat_03	Маленький плоский телевизор №3 с подставкой
+prop_console_01	Игровая приставка
+prop_controller_01	Геймпад
+prop_ghettoblast_02	Геттобластер №2
+prop_big_cin_screen	Огромный киноэкран
+prop_headphones_01	Наушники
+prop_headset_01	Гарнитура
+prop_hifi_01	Аудиосистема Hi-Fi
+prop_jukebox_02	Музыкальный автомат №2
+v_club_roc_micstd	Микрофон со стойкой
+prop_michaels_credit_tv	Титр на ТВ: Майкл — исполнительный продюсер
+prop_microphone_02	Микрофон
+prop_cs_mini_tv	Мини-телевизор
+prop_mp3_dock	Док-станция для MP3-плеера
+prop_tv_test	Старый телевизор
+prop_podium_mic	Микрофон на трибуне
+prop_portable_hifi_01	Портативная аудиосистема
+prop_radio_01	Портативная радиостанция
+v_res_fa_radioalrm	Радиобудильник
+prop_speaker_01	Колонка №1
+prop_speaker_02	Колонка №2
+prop_speaker_03	Колонка №3
+prop_speaker_05	Колонка №5
+prop_speaker_06	Колонка №6
+prop_speaker_07	Колонка №7
+prop_speaker_08	Колонка №8
+prop_tapeplayer_01	Кассетный плеер
+prop_trev_tv_01	Телевизор Тревора
+prop_tv_06	Телевизор №1
+prop_tv_02	Телевизор №2
+prop_tv_03	Телевизор №3
