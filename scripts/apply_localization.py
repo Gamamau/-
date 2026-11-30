@@ -5,6 +5,7 @@ The script intentionally patches only exact, reviewed source fragments. It exits
 with an error if upstream code no longer matches the expected version.
 """
 from pathlib import Path
+import re
 import sys
 
 PATCHES = {
@@ -2337,6 +2338,46 @@ def main() -> None:
             path.write_text(updated, encoding="utf-8")
         total += file_count
         print(f"Patched {relative}: {file_count} localization change(s)")
+
+    # Verify that every object in the upstream prop catalog has a Russian key.
+    props_path = root / "EnhancedNativeTrainer/src/datasets/data_props.h"
+    if not props_path.is_file():
+        raise SystemExit(f"Required prop catalog not found: {props_path}")
+    props_text = props_path.read_text(encoding="utf-8-sig")
+    props = re.findall(
+        r'\{\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\}',
+        props_text,
+    )
+    if not props:
+        raise SystemExit("Prop catalog is empty or its format has changed.")
+
+    translation_path = Path(__file__).resolve().parents[1] / "translation.ini"
+    if not translation_path.is_file():
+        raise SystemExit(f"translation.ini not found: {translation_path}")
+    translation_text = translation_path.read_text(encoding="utf-8-sig")
+    prop_entries = re.findall(r"^(PropsMenu\\.Prop\\.[^=]+)=(.*)$", translation_text, re.MULTILINE)
+    prop_keys = [key for key, _ in prop_entries]
+    expected_prop_keys = {f"PropsMenu.Prop.{model}" for model, _, _ in props}
+    missing_prop_keys = sorted(expected_prop_keys - set(prop_keys))
+    extra_prop_keys = sorted(set(prop_keys) - expected_prop_keys)
+    empty_prop_keys = sorted(key for key, value in prop_entries if not value.strip())
+    if len(prop_keys) != len(set(prop_keys)) or missing_prop_keys or extra_prop_keys or empty_prop_keys:
+        raise SystemExit(
+            "Prop translation validation failed: "
+            f"{len(missing_prop_keys)} missing, {len(extra_prop_keys)} extra, "
+            f"{len(empty_prop_keys)} empty, {len(prop_keys) - len(set(prop_keys))} duplicate key(s)."
+        )
+
+    categories = {category for _, _, category in props}
+    category_keys = set(re.findall(r"^(PropsMenu\\.Category\\.[^=]+)=", translation_text, re.MULTILINE))
+    missing_categories = sorted(f"PropsMenu.Category.{category}" for category in categories if f"PropsMenu.Category.{category}" not in category_keys)
+    if missing_categories:
+        raise SystemExit("Missing prop category translations: " + ", ".join(missing_categories))
+
+    print(
+        f"Prop catalog translation check passed: {len(props)} models, "
+        f"{len(categories)} categories, no missing or duplicate keys."
+    )
 
     print(f"Localization patch completed: {total} source replacements.")
     print("Teleport destination names now go through tr() and are auto-added to translation.ini when shown.")
