@@ -446,6 +446,8 @@ std::string tr_menu_text(const std::string& englishText){
 		{"No", "Common.No"},
 		{"Simple", "WorldMenu.Simple"},
 		{"Advanced", "WorldMenu.Advanced"},
+		{"Restore Character", "SkinsMenu.RestoreCharacter"},
+		{"Saved Character Only", "SkinsMenu.SavedCharacterOnly"},
 		{"Reset Weather", "WorldMenu.ResetWeather"},
 		{"Extra Sunny", "WorldMenu.ExtraSunny"},
 		{"Clear", "WorldMenu.ClearWeather"},
