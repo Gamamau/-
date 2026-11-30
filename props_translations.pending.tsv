@@ -1918,3 +1918,53 @@ prop_trev_tv_01	Телевизор Тревора
 prop_tv_06	Телевизор №1
 prop_tv_02	Телевизор №2
 prop_tv_03	Телевизор №3
+prop_tv_04	Телевизор №4
+prop_tv_05	Телевизор №5
+prop_tv_cabinet_03	Тумба под телевизор
+prop_v_cam_01	Телевизионная камера
+prop_cs_remote_01	Пульт от телевизора
+prop_tt_screenstatic	Заставка телевизора (статичная)
+prop_cs_tv_stand	Подставка для телевизора
+prop_vcr_01	Видеомагнитофон №1
+v_res_vhsplayer	Видеомагнитофон №2
+prop_box_ammo02a	Ящик с боеприпасами №2
+prop_box_ammo07b	Ящик с боеприпасами №3
+prop_box_ammo04a	Ящик с боеприпасами №4
+prop_box_ammo05b	Ящик с боеприпасами №5
+prop_box_ammo07a	Ящик с боеприпасами №6
+prop_box_ammo03a	Ящик с боеприпасами №7
+prop_box_ammo03a_set2	Набор ящиков с боеприпасами №2
+prop_ld_ammo_pack_02	Пакет боеприпасов №2
+prop_armour_pickup	Подбираемая броня
+prop_drop_armscrate_01b	Ящик с оружием
+prop_drop_armscrate_01	Ящик с оружием на парашюте
+prop_blackjack_01	Дубинка
+prop_bodyarmour_06	Бронежилет №1
+prop_bodyarmour_02	Бронежилет №2
+prop_ld_bomb	Бомба №1
+prop_bomb_01	Бомба №2
+prop_cs_bowie_knife	Нож Боуи
+prop_w_me_bottle	Разбитая бутылка
+prop_c4_final	Заряд C4 №1
+prop_c4_final_green	Заряд C4 №2
+prop_w_me_dagger	Кинжал
+prop_flare_01b	Сигнальная ракета №2
+prop_gas_grenade	Газовая граната
+prop_gun_case_01	Кейс для оружия №1
+prop_box_guncase_01a	Кейс для оружия №2
+prop_gun_case_02	Кейс для оружия №3
+prop_box_guncase_02a	Кейс для оружия №4
+prop_box_guncase_03a	Кейс для оружия №5
+prop_gun_frame	Каркас оружия
+prop_cs_gunrack	Стойка для оружия
+prop_w_me_hatchet	Топорик
+prop_holster_01	Кобура
+prop_cs_katana_01	Катана
+prop_w_me_knife_01	Нож
+prop_knife_stand	Подставка для ножей
+prop_ld_w_me_machette	Мачете
+prop_minigun_01	Миниган
+prop_pistol_holster	Кобура для пистолета
+p_rcss_s	Разложенный пульт управления оружием
+prop_space_pistol	Космический пистолет
+prop_space_rifle	Космическая винтовка
