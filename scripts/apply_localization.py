@@ -574,6 +574,11 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Add To Inventory", "WeaponMenu.AddToInventory"},
 		{"Saved Weapons Only", "WeaponMenu.SavedWeaponsOnly"},
 		{"One Star", "WeaponMenu.OneStar"},
+		{"1 Star", "RoadLawsMenu.OneStar"},
+		{"2 Stars", "RoadLawsMenu.TwoStars"},
+		{"3 Stars", "RoadLawsMenu.ThreeStars"},
+		{"4 Stars", "RoadLawsMenu.FourStars"},
+		{"5 Stars", "RoadLawsMenu.FiveStars"},
 		{"Two Stars Or Less", "WeaponMenu.TwoStarsOrLess"},
 		{"Three Stars Or Less", "WeaponMenu.ThreeStarsOrLess"},
 		{"Four Stars Or Less", "WeaponMenu.FourStarsOrLess"},
@@ -1574,6 +1579,11 @@ std::string tr_menu_text(const std::string& englishText){
 	if(englishText.size() >= mphSuffix.size() &&
 		englishText.compare(englishText.size() - mphSuffix.size(), mphSuffix.size(), mphSuffix) == 0){
 		return englishText.substr(0, englishText.size() - mphSuffix.size()) + " (" + tr("Common.MPH", "MPH") + ")";
+	}
+	const std::string mphSuffixPlain = " MPH";
+	if(englishText.size() >= mphSuffixPlain.size() &&
+		englishText.compare(englishText.size() - mphSuffixPlain.size(), mphSuffixPlain.size(), mphSuffixPlain) == 0){
+		return englishText.substr(0, englishText.size() - mphSuffixPlain.size()) + " " + tr("Common.MPH", "MPH");
 	}
 	return englishText;
 }""",
