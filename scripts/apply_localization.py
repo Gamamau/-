@@ -641,6 +641,7 @@ std::string tr_menu_text(const std::string& englishText){
 		{"Choose Neon Lights Color", "NeonMenu.ChooseNeonLightsColor"},
 		{"Vehicle Control Options", "VehicleMenu.VehicleControlOptions"},
 		{"Object Placement", "PropsMenu.ObjectPlacement"},
+		{"Enter Name Manually", "PaintMenu.EnterNameManually"},
 		{"\"WEAPON_UNARMED\"", "WeaponMenu.WeaponUnarmed"},
 		{"\"WEAPON_NIGHTSTICK\"", "WeaponMenu.WeaponNightstick"},
 		{"\"WEAPON_FLASHLIGHT\"", "WeaponMenu.WeaponFlashlight"},
@@ -941,6 +942,18 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/file_dialog.cpp",
     fileFilter.push_back('\0');
     fileFilter.push_back('\0');
     sfn.lpstrFilter = fileFilter.c_str();""",
+    1,
+))
+
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.cpp", []).append((
+    """std::string show_keyboard(char* title_id, char* prepopulated_text){""",
+    """std::string show_keyboard(char* title_id, char* prepopulated_text){
+	std::string keyboardTitle = tr_menu_text(title_id == NULL ? "HUD_TITLE" : title_id);""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.cpp", []).append((
+    """(title_id == NULL ? "HUD_TITLE" : title_id),""",
+    """keyboardTitle.c_str(),""",
     1,
 ))
 
