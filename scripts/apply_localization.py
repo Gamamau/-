@@ -107,8 +107,6 @@ PATCHES = {
          'item->caption = tr("Common.PropItemNumberPrefix", "Prop Item #") + std::to_string(i + 1);', 1),
         ('label_caption = "Pistol 50";',
          'label_caption = tr("WeaponMenu.Pistol50", "Pistol 50");', 1),
-        ('''item->caption = category;''',
-         '''item->caption = tr("PropsMenu.Category." + category, category);''', 1),
         ('''return "Default";''',
          '''return tr("PropsMenu.ExplosionDefault", "Default");''', 1),
         ('''return "Molotov";''',
@@ -1919,6 +1917,14 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/translation.cpp", []).app
     '''#include "translation.h"''',
     '''#include "translation.h"
 #include <map>''',
+    1,
+))
+
+
+# Object Spawner category captions are visible UI; prop.label object names remain English.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).append((
+    """item->caption = category;""",
+    """item->caption = tr("PropsMenu.Category." + category, category);""",
     1,
 ))
 
