@@ -2315,14 +2315,6 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/neonlightsmenu.cpp"
 ])
 
 
-# The weapon livery caption includes a changing number, so translate its prefix
-# before concatenation rather than relying on an exact full-caption lookup.
-EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/weapons.cpp", []).append((
-    '''item->caption = label.empty() ? ("Livery " + std::to_string(i)) : label;''',
-    '''item->caption = label.empty() ? (tr("WeaponMenu.LiveryNumberPrefix", "Livery ") + std::to_string(i)) : tr_menu_text(label);''',
-    1,
-))
-
 
 # Armor feedback and the empty-menu notice are visible status messages.
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).extend([
