@@ -2425,6 +2425,212 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/bodyguards.cpp", []
 ))
 
 
+
+# Compare the highlighted vehicle against the player's actual current vehicle.
+# This is implemented inside ENT's existing vehicle spawner; no external ASI is used.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).extend([
+    ('''#include "..\\io\\config_io.h"''',
+     '''#include "..\\io\\config_io.h"
+#include "..\\io\\keyboard.h"
+#include <iomanip>''', 1),
+    ('''int curr_c_pos = -1;''',
+     '''int curr_c_pos = -1;
+
+static bool vehicleCompareEnabled = true;
+static bool vehicleCompareStateLoaded = false;
+
+static void update_vehicle_compare_toggle(){
+	const char* configPath = "Enhanced Native Trainer/ent_customization.ini";
+	if(!vehicleCompareStateLoaded){
+		vehicleCompareEnabled = GetPrivateProfileInt("VehicleCompare", "Enabled", 1, configPath) != 0;
+		vehicleCompareStateLoaded = true;
+	}
+	if(IsKeyJustUp(VK_TAB)){
+		vehicleCompareEnabled = !vehicleCompareEnabled;
+		WritePrivateProfileString("VehicleCompare", "Enabled", vehicleCompareEnabled ? "1" : "0", configPath);
+	}
+}
+
+static void draw_vehicle_compare_text(const std::string& value, float x, float y, float scale, int r, int g, int b, int a){
+	HUD::SET_TEXT_FONT(0);
+	HUD::SET_TEXT_SCALE(0.0f, scale);
+	HUD::SET_TEXT_COLOUR(r, g, b, a);
+	HUD::SET_TEXT_OUTLINE();
+	HUD::BEGIN_TEXT_COMMAND_DISPLAY_TEXT("STRING");
+	HUD::ADD_TEXT_COMPONENT_SUBSTRING_PLAYER_NAME(value.c_str());
+	HUD::END_TEXT_COMMAND_DISPLAY_TEXT(x, y, 0);
+}
+
+static void draw_vehicle_compare_bar(float x, float y, float width, float height, float percentage, int r, int g, int b){
+	float clamped = max(0.0f, min(100.0f, percentage));
+	GRAPHICS::DRAW_RECT(x + width * 0.5f, y + height * 0.5f, width, height, 42, 45, 52, 230, 0);
+	float fillWidth = width * clamped / 100.0f;
+	if(fillWidth > 0.0001f){
+		GRAPHICS::DRAW_RECT(x + fillWidth * 0.5f, y + height * 0.5f, fillWidth, height, r, g, b, 245, 0);
+	}
+}
+
+static std::string vehicle_compare_value(float value, bool isSpeed){
+	if(isSpeed){
+		return std::to_string((int)round(value * 3.6f)) + " км/ч";
+	}
+	std::ostringstream stream;
+	stream << std::fixed << std::setprecision(2) << value;
+	return stream.str();
+}
+
+static void draw_vehicle_comparison_widget(Hash modelHash, float x, float yBelowImage,
+	float selectedSpeed, float selectedAcceleration, float selectedBraking, float selectedTraction,
+	float currentSpeed, float currentAcceleration, float currentBraking, float currentTraction){
+	int screen_w, screen_h;
+	GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
+	if(screen_w <= 0 || screen_h <= 0) return;
+
+	VehicleStatBars selectedBars = normalize_vehicle_stats(selectedSpeed, selectedAcceleration, selectedBraking, selectedTraction);
+	VehicleStatBars currentBars = normalize_vehicle_stats(currentSpeed, currentAcceleration, currentBraking, currentTraction);
+
+	const float panelWidth = 420.0f / (float)screen_w;
+	const float panelHeight = 0.205f;
+	const float panelX = x;
+	// MP_CAR_STATS' visible panel ends about 146px below its requested top at 1080p.
+	const float panelY = yBelowImage + (150.0f / (float)screen_h);
+	GRAPHICS::DRAW_RECT(panelX + panelWidth * 0.5f, panelY + panelHeight * 0.5f, panelWidth, panelHeight, 10, 12, 16, 225, 0);
+
+	draw_vehicle_compare_text(tr("VehicleMenu.CompareTitle", "Сравнение [выбранный / текущий]") + "  TAB",
+		panelX + 0.006f, panelY + 0.003f, 0.17f, 245, 245, 245, 255);
+
+	const float rowTop = panelY + 0.029f;
+	const float rowHeight = 0.043f;
+	const float barX = panelX + 0.008f;
+	const float barWidth = panelWidth - 0.016f;
+	const float barHeight = 0.0035f;
+	const std::string labels[4] = {
+		tr("VehicleMenu.StatTopSpeed", "Макс. скорость"),
+		tr("VehicleMenu.StatAcceleration", "Разгон"),
+		tr("VehicleMenu.StatBraking", "Торможение"),
+		tr("VehicleMenu.StatTraction", "Сцепление")
+	};
+	const float selectedValues[4] = { selectedSpeed, selectedAcceleration, selectedBraking, selectedTraction };
+	const float currentValues[4] = { currentSpeed, currentAcceleration, currentBraking, currentTraction };
+	const float selectedPercents[4] = { selectedBars.topSpeedPct, selectedBars.accelerationPct, selectedBars.brakingPct, selectedBars.tractionPct };
+	const float currentPercents[4] = { currentBars.topSpeedPct, currentBars.accelerationPct, currentBars.brakingPct, currentBars.tractionPct };
+
+	for(int i = 0; i < 4; ++i){
+		float rowY = rowTop + (i * rowHeight);
+		std::string values = labels[i] + ": " + vehicle_compare_value(selectedValues[i], i == 0) + " / " + vehicle_compare_value(currentValues[i], i == 0);
+		draw_vehicle_compare_text(values, panelX + 0.007f, rowY, 0.145f, 238, 238, 238, 255);
+
+		bool selectedIsBetter = selectedValues[i] > currentValues[i];
+		bool valuesEqual = fabs(selectedValues[i] - currentValues[i]) < 0.0001f;
+		int selectedR = valuesEqual ? 190 : (selectedIsBetter ? 80 : 240);
+		int selectedG = valuesEqual ? 190 : (selectedIsBetter ? 210 : 80);
+		int selectedB = valuesEqual ? 190 : (selectedIsBetter ? 110 : 80);
+		draw_vehicle_compare_bar(barX, rowY + 0.019f, barWidth, barHeight, selectedPercents[i], selectedR, selectedG, selectedB);
+		draw_vehicle_compare_bar(barX, rowY + 0.027f, barWidth, barHeight, currentPercents[i], 100, 160, 225);
+	}
+}''', 1),
+    ('''// Drawn just below the preview image in the vehicle spawner - choice.value is the model hash, the same one vehicle_image_preview_finder above matches on.
+ // No live vehicle instance exists yet at this point, so this uses the model-hash-based GET_VEHICLE_MODEL_* natives rather than the instance-based ones used in the mod menu (see update_vehicle_stats_mod_menu_widget in vehmodmenu.cpp).
+void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
+	if(!is_vehicle_preview_enabled()){
+		return;
+	}
+
+	Hash modelHash = (Hash) choice.value;
+	float estMaxSpeed = VEHICLE::GET_VEHICLE_MODEL_ESTIMATED_MAX_SPEED(modelHash);
+	float acceleration = VEHICLE::GET_VEHICLE_MODEL_ACCELERATION(modelHash);
+	float braking = VEHICLE::GET_VEHICLE_MODEL_MAX_BRAKING(modelHash);
+	float traction = VEHICLE::GET_VEHICLE_MODEL_MAX_TRACTION(modelHash);
+
+	VehicleStatBars stats = normalize_vehicle_stats(estMaxSpeed, acceleration, braking, traction);
+
+	int screen_w, screen_h;
+	GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
+	float desiredWidth = 256.0f / (float) screen_w; // Matches draw_ingame_sprite's fixed 256px preview image width, so the two read as one widget.
+
+	float boxX, boxY, boxWidth, boxHeight;
+	compute_stats_widget_box(x, yBelowImage, desiredWidth, &boxX, &boxY, &boxWidth, &boxHeight);
+	draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
+}''',
+     '''// The selected entry is a model hash (not yet spawned); the player's comparison side is read from the live vehicle instance.
+void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
+	update_vehicle_compare_toggle();
+
+	Hash modelHash = (Hash) choice.value;
+	float estMaxSpeed = VEHICLE::GET_VEHICLE_MODEL_ESTIMATED_MAX_SPEED(modelHash);
+	float acceleration = VEHICLE::GET_VEHICLE_MODEL_ACCELERATION(modelHash);
+	float braking = VEHICLE::GET_VEHICLE_MODEL_MAX_BRAKING(modelHash);
+	float traction = VEHICLE::GET_VEHICLE_MODEL_MAX_TRACTION(modelHash);
+
+	if(is_vehicle_preview_enabled()){
+		VehicleStatBars stats = normalize_vehicle_stats(estMaxSpeed, acceleration, braking, traction);
+		int screen_w, screen_h;
+		GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
+		float desiredWidth = 256.0f / (float) screen_w;
+		float boxX, boxY, boxWidth, boxHeight;
+		compute_stats_widget_box(x, yBelowImage, desiredWidth, &boxX, &boxY, &boxWidth, &boxHeight);
+		draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
+	}
+
+	if(!vehicleCompareEnabled) return;
+	Ped playerPed = PLAYER::PLAYER_PED_ID();
+	if(!PED::IS_PED_IN_ANY_VEHICLE(playerPed, 0)) return;
+
+	Vehicle currentVehicle = PED::GET_VEHICLE_PED_IS_USING(playerPed);
+	if(currentVehicle == 0 || !ENTITY::DOES_ENTITY_EXIST(currentVehicle)) return;
+
+	float currentSpeed = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(currentVehicle);
+	float currentAcceleration = VEHICLE::GET_VEHICLE_ACCELERATION(currentVehicle);
+	float currentBraking = VEHICLE::GET_VEHICLE_MAX_BRAKING(currentVehicle);
+	float currentTraction = VEHICLE::GET_VEHICLE_MAX_TRACTION(currentVehicle);
+
+	draw_vehicle_comparison_widget(modelHash, x, yBelowImage,
+		estMaxSpeed, acceleration, braking, traction,
+		currentSpeed, currentAcceleration, currentBraking, currentTraction);
+}''', 1),
+])
+
+# The comparison panel must remain available for models without a preview image.
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h", []).append((
+    '''\t\t\tif(image != NULL){
+\t\t\t\tint screen_w, screen_h;
+\t\t\t\tGRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
+
+\t\t\t\tfloat lineXPx = (35.0f + 350.0f + 8.0f) * uiScale;
+\t\t\t\tfloat lineXGame = lineXPx / (float) screen_w;
+\t\t\t\tfloat lineYGame = activeLineY / (float) screen_h;
+
+\t\t\t\t// Only the anchor position tracks the resized menu box edge via lineXGame above. The preview image itself stays a fixed size regardless of Menu Scale.
+\t\t\t\tdraw_ingame_sprite(image, lineXGame, lineYGame, 256, 128);
+
+\t\t\t\tif(params.imageStatsProvider != NULL){
+\t\t\t\t\tfloat imageHeightGame = 128.0f / (float) screen_h;
+\t\t\t\t\tfloat widgetGapGame = (90.0f * uiScale) / (float) screen_h; // Generous margin - the stats widget's exact top position vs. the scaleform's own internal canvas is an empirical fit (see compute_stats_widget_box), so this gap absorbs any residual slack rather than risking overlap with the preview image above it.
+\t\t\t\t\t// Use the item at currentSelectionIndex (matches what lineImageProvider was just given), not the "choice" variable below - that's only assigned after this redraw block, on confirm/navigation, and would be stale or NULL here.
+\t\t\t\t\tparams.imageStatsProvider(*params.items[currentSelectionIndex], lineXGame, lineYGame + imageHeightGame + widgetGapGame);
+\t\t\t\t}
+\t\t\t}''',
+    '''\t\t\tint screen_w, screen_h;
+\t\t\tGRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
+\t\t\tfloat lineXPx = (35.0f + 350.0f + 8.0f) * uiScale;
+\t\t\tfloat lineXGame = lineXPx / (float) screen_w;
+\t\t\tfloat lineYGame = activeLineY / (float) screen_h;
+
+\t\t\tif(image != NULL){
+\t\t\t\t// Only the anchor position tracks the resized menu box edge via lineXGame above. The preview image itself stays a fixed size regardless of Menu Scale.
+\t\t\t\tdraw_ingame_sprite(image, lineXGame, lineYGame, 256, 128);
+\t\t\t}
+
+\t\t\tif(params.imageStatsProvider != NULL){
+\t\t\t\tfloat imageHeightGame = 128.0f / (float) screen_h;
+\t\t\t\tfloat widgetGapGame = (90.0f * uiScale) / (float) screen_h;
+\t\t\t\t// The vehicle stats/comparison panel is useful even when no preview texture exists for the selected model.
+\t\t\t\tparams.imageStatsProvider(*params.items[currentSelectionIndex], lineXGame, lineYGame + imageHeightGame + widgetGapGame);
+\t\t\t}''',
+    1,
+))
+
+
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
