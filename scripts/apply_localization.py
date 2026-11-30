@@ -50,7 +50,7 @@ PATCHES = {
         ("draw_generic_menu<int>(menuItems, nullptr, \"Trainer Menu Colors\", onconfirm_trainermenucolors_menu, nullptr, nullptr, nullptr);",
          "draw_generic_menu<int>(menuItems, nullptr, tr(\"MiscMenu.MenuColors\", \"Trainer Menu Colors\"), onconfirm_trainermenucolors_menu, nullptr, nullptr, nullptr);", 1),
         ("std::string result = show_keyboard(\"Enter Name Manually\", NULL);",
-         "std::string keyboardTitle = tr(\"MiscMenu.EnterNameManually\", \"Enter Name Manually\");\\n\\t\\tstd::string result = show_keyboard((char*)keyboardTitle.c_str(), NULL);", 1),
+         "std::string keyboardTitle = tr(\"MiscMenu.EnterNameManually\", \"Enter Name Manually\");\n\t\tstd::string result = show_keyboard((char*)keyboardTitle.c_str(), NULL);", 1),
         ("draw_generic_menu<int>(menuItems, nullptr, \"View Cutscene\", onconfirm_misc_cutscene_menu, nullptr, nullptr, nullptr);",
          "draw_generic_menu<int>(menuItems, nullptr, tr(\"MiscMenu.ViewCutscene\", \"View Cutscene\"), onconfirm_misc_cutscene_menu, nullptr, nullptr, nullptr);", 1),
         ("draw_generic_menu<int>(menuItems, nullptr, \"Screen Filters\", onconfirm_misc_filters_menu, nullptr, nullptr, nullptr);",
