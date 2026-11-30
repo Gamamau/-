@@ -1893,8 +1893,8 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/props.cpp", []).app
 
 # This submenu heading is a visible label and was missing from the original patch list.
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/weapons.cpp", []).append((
-    """const std::string caption = \"Peds Don't Like Weapons Options\";""",
-    """const std::string caption = tr(\"WeaponMenu.PedsDontLikeWeaponsOptions\", \"Peds Don't Like Weapons Options\");""",
+    """\tconst std::string caption = \"Peds Don't Like Weapons Options\";""",
+    """\tconst std::string caption = tr(\"WeaponMenu.PedsDontLikeWeaponsOptions\", \"Peds Don't Like Weapons Options\");""",
     1,
 ))
 
