@@ -1,0 +1,278 @@
+2026-11-30 19:57:09 Running under GTA V Enhanced
+2026-11-30 19:57:09 Trying to init storage
+2026-11-30 19:57:09 Trying to create storage folder
+2026-11-30 19:57:09 C:\Users\fdjhhdfhd\AppData\Roaming\GTAV Enhanced Native Trainer
+2026-11-30 19:57:09 Storage dir created or exists
+2026-11-30 19:57:09 Trying to create temp folder
+2026-11-30 19:57:09 C:\Users\FDJHHD~1\AppData\Local\Temp\GTAV Enhanced Native Trainer
+2026-11-30 19:57:09 Temp dir created or exists
+2026-11-30 19:57:09 Init storage complete
+2026-11-30 19:57:09 Initialising DB engine
+2026-11-30 19:57:09 Opening DB file
+2026-11-30 19:57:09 C:\Users\fdjhhdfhd\AppData\Roaming\GTAV Enhanced Native Trainer\ent.db
+2026-11-30 19:57:09 DB opened
+2026-11-30 19:57:09 Version found: -1
+2026-11-30 19:57:09 Feature enablement table not found, so creating it
+2026-11-30 19:57:09 Enablement table creation problem
+2026-11-30 19:57:09 Generic setting pairs table not found, so creating it
+2026-11-30 19:57:09 Generic setting pairs table creation problem
+2026-11-30 19:57:09 Main vehicle table not found, so creating it
+2026-11-30 19:57:09 Main vehicle table creation problem
+2026-11-30 19:57:09 Vehicle extras table not found, so creating it
+2026-11-30 19:57:09 Vehicle extras table creation problem
+2026-11-30 19:57:09 Vehicle mods table not found, so creating it
+2026-11-30 19:57:09 Vehicle mods table creation problem
+2026-11-30 19:57:09 Main skin table not found, so creating it
+2026-11-30 19:57:09 Main skin table creation problem
+2026-11-30 19:57:09 Skin components table not found, so creating it
+2026-11-30 19:57:09 Skin components table creation problem
+2026-11-30 19:57:09 Skin props table not found, so creating it
+2026-11-30 19:57:09 Skin props table creation problem
+2026-11-30 19:57:09 Props sets table not found, so creating it
+2026-11-30 19:57:09 Prop set table creation problem
+2026-11-30 19:57:09 Props instances table not found, so creating it
+2026-11-30 19:57:09 Prop instance table creation problem
+2026-11-30 19:57:09 Couldn't add engine sound column
+2026-11-30 19:57:09 Couldn't add xenon colour column
+2026-11-30 19:57:09 Main skin table not found, so creating it
+2026-11-30 19:57:09 Main skin table creation problem
+2026-11-30 19:57:09 Skin components table not found, so creating it
+2026-11-30 19:57:09 Skin components table creation problem
+2026-11-30 19:57:09 Skin props table not found, so creating it
+2026-11-30 19:57:09 Skin props table creation problem
+2026-11-30 19:57:09 Main veh colour table not found, so creating it
+2026-11-30 19:57:09 Main colour table creation problem
+2026-11-30 19:57:09 Main weapon table not found, so creating it
+2026-11-30 19:57:09 Main weapon table creation problem
+2026-11-30 19:57:09 Main vehicle table not found, so creating it
+2026-11-30 19:57:09 Main vehicle table creation problem
+2026-11-30 19:57:09 Vehicle extras table not found, so creating it
+2026-11-30 19:57:09 Vehicle extras table creation problem
+2026-11-30 19:57:09 Vehicle mods table not found, so creating it
+2026-11-30 19:57:09 Vehicle mods table creation problem
+2026-11-30 19:57:09 Couldn't add bodyguard skins columns
+2026-11-30 19:57:09 Couldn't add bodyguard skins columns
+2026-11-30 19:57:09 Couldn't add bodyguard skins columns
+2026-11-30 19:57:09 Couldn't add bodyguard skins columns
+2026-11-30 19:57:09 Couldn't add bodyguard skins columns
+2026-11-30 19:57:09 Couldn't add bodyguard skins columns
+2026-11-30 19:57:09 Couldn't add bodyguard skins columns
+2026-11-30 19:57:09 Couldn't add bodyguard skins columns
+2026-11-30 19:57:09 Couldn't add engine power multiplier column
+2026-11-30 19:57:09 Couldn't add engine power multiplier column
+2026-11-30 19:57:09 Couldn't add v18 savedAt column
+2026-11-30 19:57:09 Couldn't add v18 savedAt column
+2026-11-30 19:57:09 Couldn't add v18 savedAt column
+2026-11-30 19:57:09 Couldn't add v18 savedAt column
+2026-11-30 19:57:09 Couldn't add v18 savedAt column
+2026-11-30 19:57:09 Couldn't add v18 savedAt column
+2026-11-30 19:57:09 Not updating stored DB version - a migration step failed, will retry next launch
+2026-11-30 19:57:09 ScriptMain called - handler set
+2026-11-30 19:57:09 Reading XML config...
+2026-11-30 19:57:09 Key function toggle_main_menu being given VK_F4
+2026-11-30 19:57:09 Key function menu_up being given VK_NUMPAD8
+2026-11-30 19:57:09 Key function menu_down being given VK_NUMPAD2
+2026-11-30 19:57:09 Key function menu_left being given VK_NUMPAD4
+2026-11-30 19:57:09 Key function menu_right being given VK_NUMPAD6
+2026-11-30 19:57:09 Key function menu_select being given VK_NUMPAD5
+2026-11-30 19:57:09 Key function menu_back being given VK_NUMPAD0
+2026-11-30 19:57:09 Key function veh_boost being given VK_NUMPAD9
+2026-11-30 19:57:09 Key function veh_stop being given VK_NUMPAD3
+2026-11-30 19:57:09 Key function veh_rockets being given VK_ADD
+2026-11-30 19:57:09 Key function veh_leftblink being given VK_LEFT
+2026-11-30 19:57:09 Key function veh_rightblink being given VK_RIGHT
+2026-11-30 19:57:09 Key function veh_emergencyblink being given VK_DECIMAL
+2026-11-30 19:57:09 Key function veh_startrefueling being given VK_KEY_E
+2026-11-30 19:57:09 Key function veh_stoprefueling being given VK_KEY_S
+2026-11-30 19:57:09 Key function veh_canrefueling being given VK_LBUTTON
+2026-11-30 19:57:09 Key function VK_LBUTTON didn't correspond to a value
+2026-11-30 19:57:09 Key function toggle_airbrake being given VK_F6
+2026-11-30 19:57:09 Key function airbrake_up being given VK_KEY_Q
+2026-11-30 19:57:09 Key function airbrake_down being given VK_KEY_Z
+2026-11-30 19:57:09 Key function airbrake_forward being given VK_KEY_W
+2026-11-30 19:57:09 Key function airbrake_back being given VK_KEY_S
+2026-11-30 19:57:09 Key function airbrake_rotate_left being given VK_KEY_A
+2026-11-30 19:57:09 Key function airbrake_rotate_right being given VK_KEY_D
+2026-11-30 19:57:09 Key function airbrake_move_aside being given VK_SPACE
+2026-11-30 19:57:09 Key function airbrake_mouse_control being given VK_KEY_M
+2026-11-30 19:57:09 Key function airbrake_speed being given VK_SHIFT
+2026-11-30 19:57:09 Key function airbrake_freeze_time being given VK_KEY_T
+2026-11-30 19:57:09 Key function airbrake_help being given VK_KEY_H
+2026-11-30 19:57:09 Key function objectplacer_up being given VK_KEY_Q
+2026-11-30 19:57:09 Key function objectplacer_down being given VK_KEY_Z
+2026-11-30 19:57:09 Key function objectplacer_forward being given VK_KEY_W
+2026-11-30 19:57:09 Key function objectplacer_back being given VK_KEY_S
+2026-11-30 19:57:09 Key function objectplacer_rotate_left being given VK_KEY_A
+2026-11-30 19:57:09 Key function objectplacer_rotate_right being given VK_KEY_D
+2026-11-30 19:57:09 Key function objectplacer_speed_up being given VK_OEM_6
+2026-11-30 19:57:09 Key function objectplacer_speed_down being given VK_OEM_4
+2026-11-30 19:57:09 Key function objectplacer_freeze_time being given VK_KEY_T
+2026-11-30 19:57:09 Key function objectplacer_freeze_position being given VK_KEY_G
+2026-11-30 19:57:09 Key function objectplacer_help being given VK_KEY_H
+2026-11-30 19:57:09 Key function hotkey_1 being given VK_NOTHING
+2026-11-30 19:57:09 Key function hotkey_2 being given VK_NOTHING
+2026-11-30 19:57:09 Key function hotkey_3 being given VK_NOTHING
+2026-11-30 19:57:09 Key function hotkey_4 being given VK_NOTHING
+2026-11-30 19:57:09 Key function hotkey_5 being given VK_NOTHING
+2026-11-30 19:57:09 Key function hotkey_6 being given VK_NOTHING
+2026-11-30 19:57:09 Key function hotkey_7 being given VK_NOTHING
+2026-11-30 19:57:09 Key function hotkey_8 being given VK_NOTHING
+2026-11-30 19:57:09 Key function hotkey_9 being given VK_NOTHING
+2026-11-30 19:57:09 Controller function KEY_TOGGLE_MAIN_MENU given value: 206 and 192
+2026-11-30 19:57:09 Controller function KEY_MENU_UP given value: 188 and -1
+2026-11-30 19:57:09 Controller function KEY_MENU_DOWN given value: 187 and -1
+2026-11-30 19:57:09 Controller function KEY_MENU_LEFT given value: 189 and -1
+2026-11-30 19:57:09 Controller function KEY_MENU_RIGHT given value: 190 and -1
+2026-11-30 19:57:09 Controller function KEY_MENU_SELECT given value: 201 and -1
+2026-11-30 19:57:09 Controller function KEY_MENU_BACK given value: 202 and -1
+2026-11-30 19:57:09 Controller function KEY_VEH_BOOST given value: 206 and 24
+2026-11-30 19:57:09 Controller function KEY_VEH_STOP given value: 205 and 25
+2026-11-30 19:57:09 Controller function KEY_VEH_ROCKETS given value: 205 and 206
+2026-11-30 19:57:09 Controller function KEY_VEH_LEFTBLINK given value: 25 and -1
+2026-11-30 19:57:09 Controller function KEY_VEH_RIGHTBLINK given value: 24 and -1
+2026-11-30 19:57:09 Controller function KEY_VEH_EMERGENCYBLINK given value: 202 and -1
+2026-11-30 19:57:09 Controller function KEY_VEH_STARTREFUELING given value: 201 and -1
+2026-11-30 19:57:09 Controller function KEY_VEH_STOPREFUELING given value: 202 and -1
+2026-11-30 19:57:09 Controller function KEY_VEH_CANREFUELING given value: 203 and -1
+2026-11-30 19:57:09 Controller function KEY_TOGGLE_AIRBRAKE given value: 201 and 206
+2026-11-30 19:57:09 Controller function KEY_AIRBRAKE_UP given value: 25 and -1
+2026-11-30 19:57:09 Controller function KEY_AIRBRAKE_DOWN given value: 24 and -1
+2026-11-30 19:57:09 Controller function KEY_AIRBRAKE_FORWARD given value: 32 and -1
+2026-11-30 19:57:09 Controller function KEY_AIRBRAKE_BACK given value: 33 and -1
+2026-11-30 19:57:09 Controller function KEY_AIRBRAKE_ROTATE_LEFT given value: 205 and -1
+2026-11-30 19:57:09 Controller function KEY_AIRBRAKE_ROTATE_RIGHT given value: 206 and -1
+2026-11-30 19:57:09 Controller function KEY_AIRBRAKE_SPEED given value: 201 and -1
+2026-11-30 19:57:09 Controller function KEY_AIRBRAKE_FREEZE_TIME given value: 202 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_UP given value: 25 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_DOWN given value: 24 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_FORWARD given value: 32 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_BACK given value: 33 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_ROTATE_LEFT given value: 205 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_ROTATE_RIGHT given value: 206 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_SPEED_CYCLE given value: 201 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_FREEZE_TIME given value: 202 and -1
+2026-11-30 19:57:09 Controller function KEY_OBJECTPLACER_FREEZE_POSITION given value: 192 and -1
+2026-11-30 19:57:09 XML config read complete
+2026-11-30 19:57:09 Reading INI config....
+2026-11-30 19:57:09 INI file does not exist.
+Using default settings.
+INI file will be created upon saving in-game.
+2026-11-30 19:57:09 INI config read complete
+2026-11-30 19:57:09 Loading translations....
+2026-11-30 19:57:09 translation.ini loaded: 3409 entries
+2026-11-30 19:57:09 Translations loaded
+2026-11-30 19:57:09 [SInit] radio station list/count pattern not found; radio-skip feature disabled
+2026-11-30 19:57:09 Finding shop_controller script
+2026-11-30 19:57:09 shop_controller script found; attempting to enable MP cars
+2026-11-30 19:57:09 Despawn global: 4521040 found at address: 000002A7C90C3EE8
+2026-11-30 19:57:09 MP cars enabled
+2026-11-30 19:57:09 Setting up calls
+2026-11-30 19:57:09 Loading settings
+2026-11-30 19:57:09 Asked to load generic pairs
+2026-11-30 19:57:09 Done loading generic pairs
+2026-11-30 19:57:09 Got generic pairs
+2026-11-30 19:57:09 Asked to load 262 feature pairs
+2026-11-30 19:57:09 Done loading feature pairs
+2026-11-30 19:57:09 Got feature pairs
+2026-11-30 19:57:09 Emptying model arrays
+2026-11-30 19:57:09 Creating vehicle model arrays
+2026-11-30 19:57:19 Loaded settings OK
+2026-11-30 19:59:40 Saving settings, start
+2026-11-30 19:59:40 Actually saving
+2026-11-30 19:59:40 Save flag released
+2026-11-30 20:00:37 Attempting to spawn Karin Sultan RS (SULTANRS) with hash: -295689028
+2026-11-30 20:00:43 Saving settings, start
+2026-11-30 20:00:43 Actually saving
+2026-11-30 20:00:43 Save flag released
+2026-11-30 20:01:03 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.500000|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=-1|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=-1|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:01:11 reset_vehicle(): number plate complete
+2026-11-30 20:01:28 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=8|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=-1|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:01:29 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=7|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=-1|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:01:31 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=-1|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:01:49 Saving settings, start
+2026-11-30 20:01:49 Actually saving
+2026-11-30 20:01:49 Save flag released
+2026-11-30 20:01:57 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=-1|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=9|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:01:57 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=-1|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=8|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:02:00 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=-1|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=7|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:02:03 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=-1|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:02:07 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=0|toggle22=0
+
+2026-11-30 20:02:26 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=1|toggle22=0
+
+2026-11-30 20:02:39 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=0
+
+2026-11-30 20:02:40 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.330000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=0|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=0|toggle20=1|toggle22=0
+
+2026-11-30 20:02:40 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=0
+
+2026-11-30 20:02:44 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:02:49 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:02:49 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:02:50 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:02:52 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=0|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:02:52 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:02:53 Saving settings, start
+2026-11-30 20:02:53 Actually saving
+2026-11-30 20:02:53 Save flag released
+2026-11-30 20:02:54 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=0.950000|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:02:54 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.430000|braking=1.000000|traction=2.587500|engine=-1|brakes=-1|transmission=-1|suspension=-1|turbo=1|mods=|0=6|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=-1|12=-1|13=-1|14=-1|15=-1|16=-1|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:03:05 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=-1|2=-1|3=-1|4=-1|5=-1|6=-1|7=-1|8=-1|9=-1|10=-1|11=4|12=2|13=3|14=-1|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=-1|28=-1|29=-1|30=-1|31=-1|32=-1|33=-1|34=-1|35=-1|36=-1|37=-1|38=-1|39=-1|40=-1|41=-1|42=-1|43=-1|44=-1|45=-1|46=-1|47=-1|48=-1|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:03:10 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:03:47 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=14|1=14|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:03:48 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:03:49 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=13|1=14|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:03:51 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:03:57 Saving settings, start
+2026-11-30 20:03:57 Actually saving
+2026-11-30 20:03:57 Save flag released
+2026-11-30 20:03:57 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=9|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:03:58 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:04:15 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=2|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:04:16 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:04:17 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=1|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:04:18 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=0|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:04:19 VehicleStatsDiag|vehicle=29186|model=3999278268|speed=54.444447|acceleration=0.592480|braking=1.100000|traction=2.587500|engine=4|brakes=2|transmission=3|suspension=3|turbo=1|mods=|0=15|1=14|2=7|3=3|4=4|5=4|6=3|7=9|8=5|9=-1|10=4|11=4|12=2|13=3|14=34|15=3|16=4|17=-1|18=-1|19=-1|20=-1|21=-1|22=-1|23=3|24=-1|25=-1|26=-1|27=0|28=20|29=4|30=5|31=6|32=13|33=15|34=-1|35=-1|36=-1|37=-1|38=-1|39=3|40=7|41=11|42=5|43=1|44=1|45=-1|46=2|47=-1|48=7|49=-1|wheelType=0|frontWheelVariation=1|rearWheelVariation=0|toggle17=0|toggle18=1|toggle20=1|toggle22=1
+
+2026-11-30 20:05:04 Saving settings, start
+2026-11-30 20:05:04 Actually saving
+2026-11-30 20:05:04 Save flag released
+2026-11-30 20:06:05 Saving settings, start
+2026-11-30 20:06:05 Actually saving
+2026-11-30 20:06:05 Save flag released
+2026-11-30 20:07:08 Saving settings, start
+2026-11-30 20:07:08 Actually saving
+2026-11-30 20:07:08 Save flag released
+2026-11-30 20:08:13 Saving settings, start
+2026-11-30 20:08:13 Actually saving
+2026-11-30 20:08:13 Asked to store feature pairs
+2026-11-30 20:08:13 Done storing feature pairs
+2026-11-30 20:08:13 Save flag released
