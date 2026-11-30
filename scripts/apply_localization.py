@@ -107,8 +107,6 @@ PATCHES = {
          'item->caption = tr("Common.PropItemNumberPrefix", "Prop Item #") + std::to_string(i + 1);', 1),
         ('label_caption = "Pistol 50";',
          'label_caption = tr("WeaponMenu.Pistol50", "Pistol 50");', 1),
-        ('''item->caption = prop.label;''',
-         '''item->caption = tr("PropsMenu.Prop." + prop.label, prop.label);''', 1),
         ('''item->caption = category;''',
          '''item->caption = tr("PropsMenu.Category." + category, category);''', 1),
         ('''return "Default";''',
