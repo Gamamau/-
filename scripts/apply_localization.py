@@ -2432,7 +2432,9 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).
     ('''#include "..\\io\\config_io.h"''',
      '''#include "..\\io\\config_io.h"
 #include "..\\io\\keyboard.h"
-#include <iomanip>''', 1),
+#include <iomanip>
+#include <sstream>
+#include <cmath>''', 1),
     ('''int curr_c_pos = -1;''',
      '''int curr_c_pos = -1;
 
@@ -2472,14 +2474,14 @@ static void draw_vehicle_compare_bar(float x, float y, float width, float height
 
 static std::string vehicle_compare_value(float value, bool isSpeed){
 	if(isSpeed){
-		return std::to_string((int)round(value * 3.6f)) + " км/ч";
+		return std::to_string((int)std::round(value * 3.6f)) + " км/ч";
 	}
 	std::ostringstream stream;
 	stream << std::fixed << std::setprecision(2) << value;
 	return stream.str();
 }
 
-static void draw_vehicle_comparison_widget(Hash modelHash, float x, float yBelowImage,
+static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	float selectedSpeed, float selectedAcceleration, float selectedBraking, float selectedTraction,
 	float currentSpeed, float currentAcceleration, float currentBraking, float currentTraction){
 	int screen_w, screen_h;
@@ -2521,7 +2523,7 @@ static void draw_vehicle_comparison_widget(Hash modelHash, float x, float yBelow
 		draw_vehicle_compare_text(values, panelX + 0.007f, rowY, 0.145f, 238, 238, 238, 255);
 
 		bool selectedIsBetter = selectedValues[i] > currentValues[i];
-		bool valuesEqual = fabs(selectedValues[i] - currentValues[i]) < 0.0001f;
+		bool valuesEqual = std::fabs(selectedValues[i] - currentValues[i]) < 0.0001f;
 		int selectedR = valuesEqual ? 190 : (selectedIsBetter ? 80 : 240);
 		int selectedG = valuesEqual ? 190 : (selectedIsBetter ? 210 : 80);
 		int selectedB = valuesEqual ? 190 : (selectedIsBetter ? 110 : 80);
@@ -2584,7 +2586,7 @@ void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelow
 	float currentBraking = VEHICLE::GET_VEHICLE_MAX_BRAKING(currentVehicle);
 	float currentTraction = VEHICLE::GET_VEHICLE_MAX_TRACTION(currentVehicle);
 
-	draw_vehicle_comparison_widget(modelHash, x, yBelowImage,
+	draw_vehicle_comparison_widget(x, yBelowImage,
 		estMaxSpeed, acceleration, braking, traction,
 		currentSpeed, currentAcceleration, currentBraking, currentTraction);
 }''', 1),
