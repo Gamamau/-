@@ -1585,6 +1585,21 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/vehicle_weapons.cpp", []).append
     """set_status_text(tr("VehicleMenu.PlayerIsnTInAVehicle", "Player isn't in a vehicle"));""",
     1,
 ))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/vehicle_weapons.cpp", []).append((
+    """toggleItem->caption = "Enable Bomb-Door Camera";""",
+    """toggleItem->caption = tr("VehicleWeaponsMenu.EnableBombDoorCamera", "Enable Bomb-Door Camera");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/vehicle_weapons.cpp", []).append((
+    """toggleItem->caption = "Enable Auto-Pilot";""",
+    """toggleItem->caption = tr("VehicleWeaponsMenu.EnableAutoPilot", "Enable Auto-Pilot");""",
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/vehicle_weapons.cpp", []).append((
+    """chooseTrimColor->caption = "Trim Color ~HUD_COLOUR_GREYLIGHT~(161)";""",
+    """chooseTrimColor->caption = tr("InteriorColsMenu.TrimColorHUDCOLOURGREYLIGHT161", "Trim Color ~HUD_COLOUR_GREYLIGHT~(161)");""",
+    1,
+))
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/weapons.cpp", []).append((
     """item->caption = label.empty() ? ("Livery " + std::to_string(i)) : label;""",
     """item->caption = label.empty() ? (tr("WeaponMenu.LiveryNumberPrefix", "Livery ") + std::to_string(i)) : label;""",
