@@ -11,6 +11,10 @@ on:
       - "scripts/apply_localization.py"
       - ".github/workflows/build-russian-ent.yml"
 
+concurrency:
+  group: russian-ent-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
