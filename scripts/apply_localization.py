@@ -2524,7 +2524,7 @@ static std::unordered_map<Hash, float> vehicleSteeringLockCache;
 static float get_model_steering_lock(Hash modelHash){
 	auto cached = vehicleSteeringLockCache.find(modelHash);
 	if(cached != vehicleSteeringLockCache.end()) return cached->second;
-	if(!STREAMING::IS_MODEL_IN_CDIMAGE(modelHash) || !STREAMING::IS_MODEL_VALID(modelHash) || !VEHICLE::IS_MODEL_A_VEHICLE(modelHash)) return 0.0f;
+	if(!STREAMING::IS_MODEL_IN_CDIMAGE(modelHash) || !STREAMING::IS_MODEL_VALID(modelHash)) return 0.0f;
 	if(!STREAMING::HAS_MODEL_LOADED(modelHash)){
 		STREAMING::REQUEST_MODEL(modelHash);
 		return 0.0f;
