@@ -2573,7 +2573,7 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h"
 \t\t\t\t// Only the anchor position tracks the resized menu box edge via lineXGame above. The preview image itself stays a fixed size regardless of Menu Scale.
 \t\t\t\tdraw_ingame_sprite(image, lineXGame, lineYGame, 256, 128);
 
-\t\t\t\tif(params.imageStatsProvider != NULL && currentSelectionIndex >= 0 && currentSelectionIndex < (int)params.items.size()){
+\t\t\t\tif(params.imageStatsProvider != NULL){
 \t\t\t\t\tfloat imageHeightGame = 128.0f / (float) screen_h;
 \t\t\t\t\tfloat widgetGapGame = (90.0f * uiScale) / (float) screen_h; // Generous margin - the stats widget's exact top position vs. the scaleform's own internal canvas is an empirical fit (see compute_stats_widget_box), so this gap absorbs any residual slack rather than risking overlap with the preview image above it.
 \t\t\t\t\t// Use the item at currentSelectionIndex (matches what lineImageProvider was just given), not the "choice" variable below - that's only assigned after this redraw block, on confirm/navigation, and would be stale or NULL here.
@@ -2591,7 +2591,7 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/ui_support/menu_functions.h"
 \t\t\t\tdraw_ingame_sprite(image, lineXGame, lineYGame, 256, 128);
 \t\t\t}
 
-\t\t\tif(params.imageStatsProvider != NULL){
+\t\t\tif(params.imageStatsProvider != NULL && currentSelectionIndex >= 0 && currentSelectionIndex < (int)params.items.size()){
 \t\t\t\tfloat imageHeightGame = 128.0f / (float) screen_h;
 \t\t\t\tfloat widgetGapGame = (90.0f * uiScale) / (float) screen_h;
 \t\t\t\t// The vehicle stats/comparison panel is useful even when no preview texture exists for the selected model.
