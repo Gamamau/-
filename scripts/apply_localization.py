@@ -2094,7 +2094,7 @@ extern int vehicleStatsWidgetScaleIndex;''',
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/vehicles.cpp", []).extend([
     ('''#include "vehicles.h"''',
      '''#include "vehicles.h"
-#include "..\\\\io\\\\keyboard.h"''', 1),
+#include "..\\io\\keyboard.h"''', 1),
     ('''int curr_c_pos = -1;''',
      '''int curr_c_pos = -1;
 
@@ -2128,7 +2128,7 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/misc.cpp", []).exte
 }
 
 void onchange_misc_vehicle_stats_widget_scale_index(int value, SelectFromListMenuItem* source) {
-\tvehicleStatsWidgetScaleIndex = max(0, min(15, value));
+\tvehicleStatsWidgetScaleIndex = value < 0 ? 0 : (value > 15 ? 15 : value);
 \twrite_config_ini_file();
 }''', 1),
     ('''listItem->value = MenuScaleIndex;
@@ -2143,9 +2143,9 @@ void onchange_misc_vehicle_stats_widget_scale_index(int value, SelectFromListMen
 \tmenuItems.push_back(listItem);''', 1),
 ])
 EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/config_io.cpp", []).extend([
-    ('''#include "..\\\\features\\\\fuel.h"''',
-     '''#include "..\\\\features\\\\fuel.h"
-#include "..\\\\features\\\\vehicles.h"''', 1),
+    ('''#include "..\\features\\fuel.h"''',
+     '''#include "..\\features\\fuel.h"
+#include "..\\features\\vehicles.h"''', 1),
     ('''if(notexist){
 \t\twrite_text_to_log_file("INI file does not exist.\\\\nUsing default settings.\\\\nINI file will be created upon saving in-game.");
 \t\treturn;
@@ -2158,7 +2158,7 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/config_io.cpp", []).exten
 \t}
 
 \tvehicleStatsWidgetScaleIndex = GetPrivateProfileInt("VehicleStats", "WidgetScaleIndex", 5, file);
-\tvehicleStatsWidgetScaleIndex = max(0, min(15, vehicleStatsWidgetScaleIndex));
+\tvehicleStatsWidgetScaleIndex = vehicleStatsWidgetScaleIndex < 0 ? 0 : (vehicleStatsWidgetScaleIndex > 15 ? 15 : vehicleStatsWidgetScaleIndex);
 
 \tfor(int a = 0; a < ENTColor::colsVarsNum; a++){''', 1),
     ('''for(int a = 0; a < ENTColor::colsVarsNum; a++){
@@ -2173,7 +2173,7 @@ EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/io/config_io.cpp", []).exten
 \t\t\tWritePrivateProfileString(sectionMenuColor, (ENTColor::colsVarsReverse.at(a) + tmpk[b]).c_str(), std::to_string(ENTColor::colsMenu[a].rgba[b]).c_str(), file);
 \t\t}
 \t}
-\tWritePrivateProfileString("VehicleStats", "WidgetScaleIndex", std::to_string(max(0, min(15, vehicleStatsWidgetScaleIndex))).c_str(), file);
+\tWritePrivateProfileString("VehicleStats", "WidgetScaleIndex", std::to_string(vehicleStatsWidgetScaleIndex < 0 ? 0 : (vehicleStatsWidgetScaleIndex > 15 ? 15 : vehicleStatsWidgetScaleIndex)).c_str(), file);
 
 \tif(notexist){''', 1),
 ])
