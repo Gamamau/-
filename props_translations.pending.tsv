@@ -118,3 +118,123 @@ prop_fnclog_02b	Забор из брёвен №3
 prop_fnclog_03a	Забор из брёвен №4
 prop_premier_fence_01	Ограждение кинопремьеры №1
 prop_premier_fence_02	Ограждение кинопремьеры №2
+prop_fnc_omesh_01a	Оранжевая сетчатая ограда №1
+prop_fnc_omesh_03a	Оранжевая сетчатая ограда №3
+prop_fncwood_11a_l1	Забор из штакетника
+prop_fncply_01a	Фанерный забор №1
+prop_ld_farm_rail01	Перила
+prop_fncres_01c	Жилой забор №3
+prop_fncres_04a	Жилой забор №7
+prop_fncres_05b	Жилой забор №10
+prop_fncres_05c	Жилой забор №11
+prop_fncres_06b	Жилой забор №13
+prop_fncres_07b	Жилой забор №15
+prop_fncres_09gate	Калитка жилого забора №7
+prop_fncsec_04a	Охранное ограждение №1
+prop_fncsec_03c	Охранное ограждение №2
+prop_fncsec_03d	Охранное ограждение №5
+prop_sec_gate_01b	Ограждение хранилища Union Depository
+prop_fncwood_16b	Деревянный забор №2
+prop_fncwood_14c	Деревянный забор №4
+prop_fncwood_14e	Деревянный забор №5
+prop_fncwood_10b	Деревянный забор №8
+prop_fncwood_10d	Деревянный забор №9
+prop_fncwood_12a	Деревянный забор №11
+prop_fncwood_15c	Деревянный забор №18
+prop_fncwood_16d	Деревянный забор №19
+prop_fncwood_16e	Деревянный забор №20
+prop_fncwood_16f	Деревянный забор №21
+prop_fncwood_17b	Деревянный забор №23
+prop_fncwood_19a	Деревянный забор №25
+prop_fncwood_02b	Деревянный забор №27
+prop_fncwood_03a	Деревянный забор №28
+prop_fncwood_06b	Деревянный забор №31
+prop_fncwood_08b	Деревянный забор №35
+prop_fncwood_09b	Деревянный забор №39
+prop_fncwood_19_end	Конец деревянного забора
+prop_v_bmike_01	Микрофон на журавле
+prop_clapper_brd_01	Кинохлопушка
+prop_cs_film_reel_01	Катушка киноплёнки
+prop_set_generator_01_cr	Генератор съёмочной площадки
+prop_ld_greenscreen_01	Зелёный экран
+prop_huge_display_01	Огромный экран №1
+prop_kino_light_03	Киноосветитель
+prop_kino_light_02	Киноосветитель №2
+prop_makeup_trail_01_cr	Гримёрный трейлер №1
+prop_movie_rack	Стойка для реквизита на съёмочной площадке
+prop_scrim_02	Рассеивающий экран
+prop_spot_01	Прожектор
+prop_spot_clamp	Крепление прожектора
+prop_studio_light_02	Студийный светильник №3
+prop_studio_light_01	Студийный светильник №1
+prop_studio_light_03	Студийный светильник №2
+prop_tv_cam_02	Камера телестудии
+prop_range_target_01	Мишень стрельбища №1
+prop_range_target_02	Мишень стрельбища №2
+prop_range_target_03	Мишень стрельбища №3
+prop_target_frag_board	Мишень из разрушаемых секций
+prop_target_arm	Мишень «Рука»
+prop_target_arm_long	Длинная мишень «Рука»
+prop_target_arm_sm	Маленькая мишень «Рука»
+prop_target_backboard_b	Мишень-щит B
+prop_target_blue	Синяя мишень
+prop_target_blue_arrow	Синяя мишень со стрелкой
+prop_target_red_blue_01	Синяя мишень с кольцами
+prop_target_bull	Мишень с яблочком
+prop_target_comp_wood	Мишень из композитной древесины
+prop_target_frame_01	Рама мишени
+prop_target_inner1	Внутреннее кольцо мишени №1
+prop_target_inner2	Внутреннее кольцо мишени №2
+prop_target_inner3	Внутреннее кольцо мишени №3
+prop_target_orange_arrow	Оранжевая мишень со стрелкой
+prop_target_oran_cross	Оранжевая мишень с крестом
+prop_cs_beer_bot_02	Бутылка пива №4
+prop_cs_beer_bot_40oz	Бутылка пива №6
+prop_cs_beer_bot_40oz_02	Бутылка пива №7
+prop_beer_am	Бутылка пива AM
+prop_beer_bottle	Бутылка пива Barracho
+prop_beer_bison	Бутылка пива Bison
+prop_beer_blr	Бутылка пива Blarneys
+prop_beerdusche	Бутылка пива Dusche
+prop_beer_jakey	Бутылка пива Jakeys
+prop_beer_logger	Бутылка пива Logger
+prop_beer_patriot	Бутылка пива Patriot
+prop_sh_beer_pissh_01	Бутылка пива Pisswasser
+prop_beer_pride	Бутылка пива Pride
+prop_beer_stz	Бутылка пива Stronzo
+prop_beer_box_01	Коробка пива №1
+v_ret_ml_beerben1	Ящик пива Benedict №1
+v_ret_ml_beerbla1	Ящик пива Blarneys №1
+prop_cs_beer_box	Полупустой ящик пива
+v_ret_ml_beerjak1	Ящик пива Jakeys №1
+v_ret_ml_beerlog1	Ящик пива Logger №1
+v_ret_ml_beerpat1	Ящик пива Patriot №1
+v_ret_ml_beerpis1	Ящик пива Pisswasser №1
+prop_still	Пивоваренный аппарат
+prop_amb_40oz_02	Бутылка №2
+prop_bowl_crisps	Миска чипсов
+prop_cs_burger_01	Бургер
+prop_food_bs_burg3	Бургер Burger Shot в коробке
+prop_cs_bs_cup	Стакан Burger Shot
+prop_food_bs_juice02	Открытый стакан колы Burger Shot №1
+prop_food_bs_cups01	Стопка стаканов Burger Shot
+prop_food_bs_tray_02	Поднос с едой Burger Shot №1
+prop_food_bs_chips	Пакет картофеля фри Burger Shot
+prop_food_bs_tray_01	Поднос Burger Shot
+prop_food_bs_burg1	Завёрнутый бургер Burger Shot
+prop_food_bs_burger2	Завёрнутый ролл Burger Shot
+prop_candy_pqs	Пакет конфет №1
+prop_choc_pq	Пакет конфет №2
+v_ret_247_cereal1	Коробка хлопьев
+prop_champ_01b	Бутылка шампанского
+prop_champ_box_01	Коробка шампанского
+prop_champ_flute	Бокал для шампанского
+prop_champ_cool	Шампанское в охладителе
+prop_champset	Набор для шампанского
+prop_choc_ego	Шоколадный батончик Ego
+prop_food_bs_tray_06	Поднос Cluckin' Bell №1
+prop_food_cb_burg02	Бургер Cluckin' Bell в коробке
+prop_food_cb_juice01	Стакан колы Cluckin' Bell №1
+prop_food_cb_juice02	Открытый стакан колы Cluckin' Bell №1
+prop_food_cb_tray_03	Поднос с едой Cluckin' Bell №2
+prop_cocktail	Коктейль
