@@ -60,10 +60,13 @@ jobs:
 
       - name: Build ENT
         shell: pwsh
+        timeout-minutes: 15
         run: |
           $ErrorActionPreference = "Continue"
-          msbuild ent-source/EnhancedNativeTrainer.sln /restore /m /p:Configuration=Release /p:Platform=x64 /v:minimal 2>&1 | Tee-Object -FilePath msbuild.log
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          msbuild ent-source/EnhancedNativeTrainer.sln /restore /m /p:Configuration=Release /p:Platform=x64 /v:minimal /fl "/flp:logfile=msbuild.log;verbosity=minimal"
+          $buildExit = $LASTEXITCODE
+          if (Test-Path msbuild.log) { Get-Content msbuild.log -Tail 120 }
+          if ($buildExit -ne 0) { exit $buildExit }
 
       - name: Upload MSBuild diagnostics
         if: always()
