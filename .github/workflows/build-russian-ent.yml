@@ -9,6 +9,8 @@ on:
       - "translation.ini"
       - "scripts/apply_localization.py"
       - ".github/workflows/build-russian-ent.yml"
+      - "CustomSpeedometer.dll"
+      - "CustomSpeedometer.defaults.ini"
 
 concurrency:
   group: russian-ent-${{ github.ref }}
@@ -92,6 +94,16 @@ jobs:
           }
 
           Copy-Item $builtAsi "$staging/EnhancedNativeTrainer.asi"
+
+          # Custom Speedometer is a ScriptHookVDotNet plugin.
+          $scriptsDir = "$staging/scripts"
+          New-Item -ItemType Directory -Path $scriptsDir -Force | Out-Null
+          if (Test-Path "translation-project/CustomSpeedometer.dll") {
+            Copy-Item "translation-project/CustomSpeedometer.dll" "$scriptsDir/CustomSpeedometer.dll"
+          }
+          if (Test-Path "translation-project/CustomSpeedometer.defaults.ini") {
+            Copy-Item "translation-project/CustomSpeedometer.defaults.ini" "$scriptsDir/CustomSpeedometer.ini"
+          }
           Copy-Item "translation-project/translation.ini" "$staging/Enhanced Native Trainer/translation.ini"
           if (Test-Path "ent-source/EnhancedNativeTrainer/Documents/previews") {
             Copy-Item "ent-source/EnhancedNativeTrainer/Documents/previews" -Destination "$staging/Enhanced Native Trainer/previews" -Recurse
@@ -106,6 +118,8 @@ jobs:
           1. Скопируйте EnhancedNativeTrainer.asi в корневую папку GTA V.
           2. Скопируйте папку Enhanced Native Trainer рядом с ним.
           3. Внутри папки Enhanced Native Trainer находится translation.ini — файл русской локализации.
+          4. Custom Speedometer установлен в папку scripts вместе с настройками по умолчанию.
+          5. Для работы Custom Speedometer требуется ScriptHookVDotNet.
 
           Сборка создана из официального исходного кода ENT с подключёнными переводами меню.
           Если в меню останутся непереведённые динамические названия мест телепортации,
