@@ -2532,7 +2532,7 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	}
 }''', 1),
     ('''// Drawn just below the preview image in the vehicle spawner - choice.value is the model hash, the same one vehicle_image_preview_finder above matches on.
- // No live vehicle instance exists yet at this point, so this uses the model-hash-based GET_VEHICLE_MODEL_* natives rather than the instance-based ones used in the mod menu (see update_vehicle_stats_mod_menu_widget in vehmodmenu.cpp).
+// No live vehicle instance exists yet at this point, so this uses the model-hash-based GET_VEHICLE_MODEL_* natives rather than the instance-based ones used in the mod menu (see update_vehicle_stats_mod_menu_widget in vehmodmenu.cpp).
 void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
 	if(!is_vehicle_preview_enabled()){
 		return;
