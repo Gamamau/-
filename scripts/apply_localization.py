@@ -326,6 +326,17 @@ EXTRA_PATCHES = {
 \t\tstd::string value = line.substr(eq + 1);''', 1),
     ],
 }
+# Translate two static option labels that were still bypassing tr().
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/script.cpp", []).append((
+    '''\t\t{"Prison Break", NULL, NULL, false, STANDARD, onconfirm_player_prison},''',
+    '''\t\t{tr("MainMenu.PrisonBreak", "Prison Break"), NULL, NULL, false, STANDARD, onconfirm_player_prison},''',
+    1,
+))
+EXTRA_PATCHES.setdefault("EnhancedNativeTrainer/src/features/misc.cpp", []).append((
+    '''\t\t{"No Police Scanner", &featurePoliceScanner, NULL, true},''',
+    '''\t\t{tr("MiscMenu.NoPoliceScanner", "No Police Scanner"), &featurePoliceScanner, NULL, true},''',
+    1,
+))
 for _relative, _items in EXTRA_PATCHES.items():
     PATCHES.setdefault(_relative, []).extend(_items)
 
