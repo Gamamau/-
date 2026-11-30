@@ -39,7 +39,19 @@ jobs:
       - name: Apply Russian localization hooks
         shell: pwsh
         run: |
-          python translation-project/scripts/apply_localization.py ent-source
+          $ErrorActionPreference = "Continue"
+          python -m py_compile translation-project/scripts/apply_localization.py 2>&1 | Tee-Object -FilePath localization-apply.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python translation-project/scripts/apply_localization.py ent-source 2>&1 | Tee-Object -FilePath localization-apply.log -Append
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload localization diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: localization-diagnostics
+          path: localization-apply.log
+          if-no-files-found: ignore
 
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@v2
