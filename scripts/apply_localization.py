@@ -225,8 +225,8 @@ EXTRA_PATCHES = {
     "EnhancedNativeTrainer/src/features/time.cpp": [
         ('''\t\tdraw_generic_menu<int>(menuItems, nullptr, "Time Settings", onconfirm_time_flowrate_menu, nullptr, nullptr, flowtime_menu_interrupt);''',
          '''\t\tdraw_generic_menu<int>(menuItems, nullptr, tr("TimeMenu.TimeSettings", "Time Settings"), onconfirm_time_flowrate_menu, nullptr, nullptr, flowtime_menu_interrupt);''', 1),
-        ('''\t\tdraw_generic_menu<int>(menuItems, nullptr, "Set Time To ", onconfirm_time_set_menu, nullptr, nullptr, nullptr);''',
-         '''\t\tdraw_generic_menu<int>(menuItems, nullptr, tr("TimeMenu.SetTimeToPreset", "Set Time To "), onconfirm_time_set_menu, nullptr, nullptr, nullptr);''', 1),
+        ('''\tdraw_generic_menu<int>(menuItems, nullptr, "Set Time To ", onconfirm_time_set_menu, nullptr, nullptr, nullptr);''',
+         '''\tdraw_generic_menu<int>(menuItems, nullptr, tr("TimeMenu.SetTimeToPreset", "Set Time To "), onconfirm_time_set_menu, nullptr, nullptr, nullptr);''', 1),
     ],
     "EnhancedNativeTrainer/src/features/tyresmokemenu.cpp": [
         ('''\treturn draw_generic_menu<int>(menuItems, &colIndex, "Choose Tire Smoke Color", onconfirm_smoke_selection, onhighlight_smoke_selection, NULL, vehicle_menu_interrupt);''',
