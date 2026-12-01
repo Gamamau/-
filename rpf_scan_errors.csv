@@ -1,0 +1,8 @@
+﻿archive,error
+x64c.rpf,ValueError('RPF root entry is not a directory')
+x64e.rpf,ValueError('RPF root entry is not a directory')
+x64q.rpf,ValueError('RPF root entry is not a directory')
+update\x64\dlcpacks\mpChristmas2018\dlc.rpf,ValueError('RPF root entry is not a directory')
+update\x64\dlcpacks\mpHeist\dlc.rpf,ValueError('RPF root entry is not a directory')
+x64\audio\sfx\SS_AC.rpf,ValueError('RPF root entry is not a directory')
+x64\audio\sfx\S_FULL_AMB_F.rpf,ValueError('RPF root entry is not a directory')
