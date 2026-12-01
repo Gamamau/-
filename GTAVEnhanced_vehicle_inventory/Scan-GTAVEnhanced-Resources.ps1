@@ -9,12 +9,12 @@ $RawBase = "https://raw.githubusercontent.com/Gamamau/-/main/GTAVEnhanced_vehicl
 New-Item -ItemType Directory -Force -Path $Work | Out-Null
 Start-Transcript -Path $Log -Append | Out-Null
 try {
-    Write-Host "=== Сканер ресурсов GTA V Enhanced ===" -ForegroundColor Cyan
-    Write-Host "Игра: $GamePath"
-    if (!(Test-Path (Join-Path $GamePath "GTA5_Enhanced.exe"))) { throw "Не найден GTA5_Enhanced.exe в $GamePath" }
+    Write-Host "=== GTA V Enhanced resource scanner ===" -ForegroundColor Cyan
+    Write-Host "Game: $GamePath"
+    if (!(Test-Path (Join-Path $GamePath "GTA5_Enhanced.exe"))) { throw "GTA5_Enhanced.exe was not found in $GamePath" }
     if (!(Test-Path $InventoryCsv)) {
         $InventoryCsv = Join-Path $Work "rpf_archives.csv"
-        Write-Host "Загружаю список архивов из твоего отчёта GitHub..."
+        Write-Host "Downloading archive list from GitHub inventory..."
         Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/rpf_archives.csv" -OutFile $InventoryCsv
     }
 
@@ -55,16 +55,16 @@ try {
         $PythonHome = Join-Path $Work "Python312"
         $PythonExe = Join-Path $PythonHome "python.exe"
         if (!(Test-Path $PythonExe)) {
-            Write-Host "Python не найден. Скачиваю официальный установщик Python $PythonVersion..."
+            Write-Host "Python not found. Downloading official Python $PythonVersion installer..."
             Invoke-WebRequest -UseBasicParsing -Uri "https://www.python.org/ftp/python/$PythonVersion/python-$PythonVersion-amd64.exe" -OutFile $Installer
-            Write-Host "Устанавливаю Python локально в папку сканера (без прав администратора)..."
+            Write-Host "Installing Python locally for this scanner..."
             $InstallArgs = @("/quiet", "InstallAllUsers=0", "TargetDir=$PythonHome", "Include_pip=1", "Include_launcher=0", "Include_test=0", "PrependPath=0", "Shortcuts=0")
             $InstallProcess = Start-Process -FilePath $Installer -ArgumentList $InstallArgs -Wait -PassThru
             if ($InstallProcess.ExitCode -ne 0 -or !(Test-Path $PythonExe)) {
-                throw "Не удалось установить Python. Код установщика: $($InstallProcess.ExitCode)"
+                throw "Python installation failed. Installer exit code: $($InstallProcess.ExitCode)"
             }
         }
-        Write-Host "Python установлен для этого сканера."
+        Write-Host "Python is installed for this scanner."
     }
 
     # Verify the selected interpreter. Temporarily prevent PowerShell 5.1
@@ -79,13 +79,13 @@ try {
     }
     $VersionText = ($Probe -join "").Trim()
     if ($ProbeExit -ne 0 -or $VersionText -notmatch '^(\d+)\.(\d+)$' -or ([int]$Matches[1] -lt 3) -or ([int]$Matches[1] -eq 3 -and [int]$Matches[2] -lt 10)) {
-        throw "Python не запустился или его версия ниже 3.10. Вывод: $VersionText"
+        throw "Python did not start or version is below 3.10. Output: $VersionText"
     }
     Write-Host "Python: $VersionText"
 
     $Zip = Join-Path $Work "source.zip"
     $Source = Join-Path $Work "gtav-enhanced-rpf-main"
-    Write-Host "Загружаю совместимый RPF reader..."
+    Write-Host "Downloading compatible RPF reader..."
     Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/wjy000/gtav-enhanced-rpf/zip/refs/heads/main" -OutFile $Zip
     if (Test-Path $Source) { Remove-Item $Source -Recurse -Force }
     Expand-Archive -Path $Zip -DestinationPath $Work -Force
@@ -93,11 +93,11 @@ try {
     $Scanner = Join-Path $PSScriptRoot "scan_gtav_enhanced_resources.py"
     if (!(Test-Path $Scanner)) {
         $Scanner = Join-Path $Work "scan_gtav_enhanced_resources.py"
-        Write-Host "Загружаю скрипт индексирования..."
+        Write-Host "Downloading resource indexer..."
         Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/scan_gtav_enhanced_resources.py" -OutFile $Scanner
     }
 
-    Write-Host "Устанавливаю Python-зависимость..."
+    Write-Host "Installing Python dependency..."
     $PreviousEap = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
@@ -107,11 +107,11 @@ try {
         $ErrorActionPreference = $PreviousEap
     }
     $PipOutput | ForEach-Object { Write-Host "$_" }
-    if ($PipExit -ne 0) { throw "Не удалось установить зависимость Python (код $PipExit)." }
+    if ($PipExit -ne 0) { throw "Python dependency installation failed (exit code $PipExit)." }
 
     $OutCsv = Join-Path $PSScriptRoot "vehicle_resource_index.csv"
     $ErrCsv = Join-Path $PSScriptRoot "rpf_scan_errors.csv"
-    Write-Host "Сканирую RPF через memory mapping, без распаковки архивов целиком."
+    Write-Host "Scanning RPF archives using memory mapping; archives are not fully unpacked."
     $PreviousEap = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
@@ -121,19 +121,19 @@ try {
         $ErrorActionPreference = $PreviousEap
     }
     $ScanOutput | ForEach-Object { Write-Host "$_" }
-    if ($ScanExit -gt 2) { throw "Сканер завершился с кодом $ScanExit" }
+    if ($ScanExit -gt 2) { throw "Scanner exited with code $ScanExit" }
 
     Write-Host ""
-    Write-Host "Результаты:" -ForegroundColor Green
-    Write-Host $OutCsv; Write-Host $ErrCsv; Write-Host "Лог: $Log"
-    if ($ScanExit -eq 2) { Write-Warning "Часть архивов не прочиталась. Смотри rpf_scan_errors.csv." }
+    Write-Host "Results:" -ForegroundColor Green
+    Write-Host $OutCsv; Write-Host $ErrCsv; Write-Host "Log: $Log"
+    if ($ScanExit -eq 2) { Write-Warning "Some archives could not be read. See rpf_scan_errors.csv." }
 } catch {
     Write-Host ""
-    Write-Host "ОШИБКА: $_" -ForegroundColor Red
-    Write-Host "Подробности: $Log"
+    Write-Host "ERROR: $_" -ForegroundColor Red
+    Write-Host "Details: $Log"
 } finally {
     Stop-Transcript | Out-Null
     Write-Host ""
-    Write-Host "Нажми Enter, чтобы закрыть окно."
+    Write-Host "Press Enter to close this window."
     [void](Read-Host)
 }
