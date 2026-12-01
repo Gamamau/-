@@ -47,7 +47,41 @@ try {
             }
         }
     }
-    if (!$PythonExe) { throw "Не найден рабочий Python 3.10+. Проверь установку Python и команду py -3.10." }
+    if (!$PythonExe) {
+        # Python is not installed: download the official per-user installer.
+        # No administrator rights and no PATH changes are required.
+        $PythonVersion = "3.12.10"
+        $Installer = Join-Path $Work "python-$PythonVersion-amd64.exe"
+        $PythonHome = Join-Path $Work "Python312"
+        $PythonExe = Join-Path $PythonHome "python.exe"
+        if (!(Test-Path $PythonExe)) {
+            Write-Host "Python не найден. Скачиваю официальный установщик Python $PythonVersion..."
+            Invoke-WebRequest -UseBasicParsing -Uri "https://www.python.org/ftp/python/$PythonVersion/python-$PythonVersion-amd64.exe" -OutFile $Installer
+            Write-Host "Устанавливаю Python локально в папку сканера (без прав администратора)..."
+            $InstallArgs = @("/quiet", "InstallAllUsers=0", "TargetDir=$PythonHome", "Include_pip=1", "Include_launcher=0", "Include_test=0", "PrependPath=0", "Shortcuts=0")
+            $InstallProcess = Start-Process -FilePath $Installer -ArgumentList $InstallArgs -Wait -PassThru
+            if ($InstallProcess.ExitCode -ne 0 -or !(Test-Path $PythonExe)) {
+                throw "Не удалось установить Python. Код установщика: $($InstallProcess.ExitCode)"
+            }
+        }
+        Write-Host "Python установлен для этого сканера."
+    }
+
+    # Verify the selected interpreter. Temporarily prevent PowerShell 5.1
+    # from turning native stderr into a terminating PowerShell error.
+    $PreviousEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $Probe = & $PythonExe -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>&1
+        $ProbeExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $PreviousEap
+    }
+    $VersionText = ($Probe -join "").Trim()
+    if ($ProbeExit -ne 0 -or $VersionText -notmatch '^(\d+)\.(\d+)$' -or ([int]$Matches[1] -lt 3) -or ([int]$Matches[1] -eq 3 -and [int]$Matches[2] -lt 10)) {
+        throw "Python не запустился или его версия ниже 3.10. Вывод: $VersionText"
+    }
+    Write-Host "Python: $VersionText"
 
     $Zip = Join-Path $Work "source.zip"
     $Source = Join-Path $Work "gtav-enhanced-rpf-main"
@@ -64,16 +98,28 @@ try {
     }
 
     Write-Host "Устанавливаю Python-зависимость..."
-    $PipOutput = & $PythonExe @PythonPrefix -m pip install -r $Requirements 2>&1
-    $PipExit = $LASTEXITCODE
+    $PreviousEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $PipOutput = & $PythonExe -m pip install --disable-pip-version-check -r $Requirements 2>&1
+        $PipExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $PreviousEap
+    }
     $PipOutput | ForEach-Object { Write-Host "$_" }
     if ($PipExit -ne 0) { throw "Не удалось установить зависимость Python (код $PipExit)." }
 
     $OutCsv = Join-Path $PSScriptRoot "vehicle_resource_index.csv"
     $ErrCsv = Join-Path $PSScriptRoot "rpf_scan_errors.csv"
     Write-Host "Сканирую RPF через memory mapping, без распаковки архивов целиком."
-    $ScanOutput = & $PythonExe @PythonPrefix $Scanner --game $GamePath --archives-csv $InventoryCsv --output $OutCsv --errors $ErrCsv --reader $Source 2>&1
-    $ScanExit = $LASTEXITCODE
+    $PreviousEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $ScanOutput = & $PythonExe $Scanner --game $GamePath --archives-csv $InventoryCsv --output $OutCsv --errors $ErrCsv --reader $Source 2>&1
+        $ScanExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $PreviousEap
+    }
     $ScanOutput | ForEach-Object { Write-Host "$_" }
     if ($ScanExit -gt 2) { throw "Сканер завершился с кодом $ScanExit" }
 
