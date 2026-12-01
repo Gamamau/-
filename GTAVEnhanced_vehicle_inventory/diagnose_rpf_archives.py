@@ -87,7 +87,7 @@ def main() -> int:
                     row.update(header_magic=f"0x{magic:08X}", version_ok=(magic == 0x52504637),
                                entry_count=count, names_length=names_len,
                                encryption_raw=f"0x{enc_raw:08X}",
-                               encryption_mode={0x04E45504F:"OPEN",0x0FFFFFF9:"AES",0x0FFFFFFE:"NG",0x0FFFFFFF:"DEFAULT"}.get(enc_raw,"UNKNOWN"))
+                               encryption_mode={0x04E45504F:"OPEN",0x0FFFFFF9:"AES",0x0FEFFFFF:"NG",0x0FFFFFFF:"DEFAULT"}.get(enc_raw,"UNKNOWN"))
                 else:
                     row["raw_toc_first16"] = "header shorter than 16 bytes"
                     w.writerow(row); continue
