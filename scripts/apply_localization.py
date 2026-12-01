@@ -2523,11 +2523,6 @@ static std::string vehicle_compare_value(float value, bool isSpeed){
 	return stream.str();
 }
 
-struct VehicleHandlingScoreData {
-	float steeringLock;
-	float lateralGrip;
-};
-
 static std::unordered_map<Hash, float> vehicleHandlingScoreCache;
 
 static float get_model_handling_score(Hash modelHash){
