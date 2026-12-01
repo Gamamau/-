@@ -38,6 +38,7 @@ def main() -> int:
     sys.path.insert(0, str(reader))
     from rpf_enhanced.keys import GtaKeys
     import rpf_enhanced.rpf as rpf
+    import rpf_enhanced.crypto as crypto
 
     with open(args.archives_csv, encoding="utf-8-sig", newline="") as f:
         inventory = {row["relative_path"].replace("/", "\\"): row for row in csv.DictReader(f)}
@@ -64,7 +65,7 @@ def main() -> int:
         "directory_entries", "binary_entries", "resource_entries", "rpf_binary_entries",
         "rpf_resource_entries", "vehicle_resource_entries", "root_is_directory",
         "candidate_name_used", "candidate_root_class", "candidate_root_name",
-        "candidate_root_h1", "candidate_root_h2", "raw_toc_first16", "diagnostic_error"
+        "candidate_root_h1", "candidate_root_h2", "expected_key_index_basename", "expected_key_index_relative", "bruteforce_root_key_index", "bruteforce_root_name", "raw_toc_first16", "diagnostic_error"
     ]
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -130,7 +131,36 @@ def main() -> int:
                                     mapped.close()
                         except Exception:
                             pass
-                print(f"[{index}/{len(set(targets))}] {rel}: {row['encryption_mode']}, root={row['first_entry_class']}", flush=True)
+
+                    # Exhaustively test all 101 NG key slots against the root-entry
+                    # signature. This separates a bad name/length seed from bad tables
+                    # or a different TOC format without decrypting every TOC 101 times.
+                    row["expected_key_index_basename"] = crypto.get_ng_key_index(path.name, size)
+                    row["expected_key_index_relative"] = crypto.get_ng_key_index(rel, size)
+                    original_selector = crypto.get_ng_key_index
+                    try:
+                        data = arc._data
+                        entries_start = 16
+                        entries_end = entries_start + int(row["entry_count"]) * 16
+                        names_end = entries_end + int(row["names_length"])
+                        encrypted_entries = bytes(data[entries_start:entries_end])
+                        encrypted_names = bytes(data[entries_end:names_end])
+                        for key_index in range(101):
+                            crypto.get_ng_key_index = lambda _name, _length, i=key_index: i
+                            first = crypto.decrypt_ng(encrypted_entries[:16], keys, rel, size)
+                            name_offset, ident, child_index, child_count = struct.unpack("<IIII", first)
+                            if (ident == 0x7FFFFF00 and name_offset < int(row["names_length"])
+                                    and child_index <= int(row["entry_count"])
+                                    and child_count <= int(row["entry_count"])
+                                    and child_index + child_count <= int(row["entry_count"])):
+                                row["bruteforce_root_key_index"] = key_index
+                                decoded_names = crypto.decrypt_ng(encrypted_names, keys, rel, size)
+                                root_name = rpf._read_cstring(decoded_names, name_offset)
+                                row["bruteforce_root_name"] = root_name
+                                break
+                    finally:
+                        crypto.get_ng_key_index = original_selector
+                print(f"[{index}/{len(set(targets))}] {rel}: {row['encryption_mode']}, root={row['first_entry_class']}, brute_key={row['bruteforce_root_key_index']}", flush=True)
             except Exception as exc:
                 row["first_entry_class"] = "ERROR"
                 row["diagnostic_error"] = repr(exc)
