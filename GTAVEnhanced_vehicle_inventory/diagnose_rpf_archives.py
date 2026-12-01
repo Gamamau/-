@@ -158,6 +158,9 @@ def main() -> int:
                     row["raw_toc_first16"] = "header shorter than 16 bytes"
                     w.writerow(row); continue
 
+                # Record the correct CodeWalker key index before opening the archive.
+                row["expected_key_index_basename"] = crypto.get_ng_key_index(path.name, size)
+                row["expected_key_index_relative"] = crypto.get_ng_key_index(rel, size)
                 # First attempt: exact path/basename behavior used by the current scanner.
                 arc = rpf.Archive(path, keys=keys)
                 entries = arc.all_entries
@@ -200,8 +203,6 @@ def main() -> int:
                     # Exhaustively test all 101 NG key slots against the root-entry
                     # signature. This separates a bad name/length seed from bad tables
                     # or a different TOC format without decrypting every TOC 101 times.
-                    row["expected_key_index_basename"] = crypto.get_ng_key_index(path.name, size)
-                    row["expected_key_index_relative"] = crypto.get_ng_key_index(rel, size)
                     original_selector = crypto.get_ng_key_index
                     try:
                         data = arc._data
