@@ -2445,7 +2445,6 @@ float get_vehicle_handling_score(Vehicle vehicle)
 	uint64_t handlingPtr = GetHandlingPtr(vehicle, get_fuel_tank_offset());
 	if (!handlingPtr) return 0.0f;
 	// CHandlingData fields: fSteeringLock (0x80) and fTractionCurveLateral (0x98).
-	VehicleHandlingScoreData data;
 	float steeringLock = *reinterpret_cast<float*>(handlingPtr + 0x80);
 	float lateralGrip = *reinterpret_cast<float*>(handlingPtr + 0x98);
 	if (!std::isfinite(steeringLock) || !std::isfinite(lateralGrip)) return 0.0f;
@@ -2530,18 +2529,6 @@ struct VehicleHandlingScoreData {
 };
 
 static std::unordered_map<Hash, float> vehicleHandlingScoreCache;
-
-static float calculate_vehicle_handling_score(const VehicleHandlingScoreData& data){
-	if(!std::isfinite(data.steeringLock) || !std::isfinite(data.lateralGrip)) return 0.0f;
-	if(data.steeringLock < 1.0f || data.steeringLock > 90.0f || data.lateralGrip <= 0.0f || data.lateralGrip > 60.0f) return 0.0f;
-
-	// Estimated steering/cornering score: combines available steering angle
-	// with lateral grip. This is a comparative index, not a physical test of
-	// steering response; both inputs come from this vehicle's CHandlingData.
-	float steeringPart = min(100.0f, max(0.0f, data.steeringLock * 2.0f));
-	float lateralPart = min(100.0f, max(0.0f, data.lateralGrip * 3.333333f));
-	return (steeringPart * 0.5f) + (lateralPart * 0.5f);
-}
 
 static float get_model_handling_score(Hash modelHash){
 	auto cached = vehicleHandlingScoreCache.find(modelHash);
