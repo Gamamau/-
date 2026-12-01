@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import argparse, csv, mmap, os, struct, sys, traceback
+from pathlib import Path
+
+PROBLEM_ARCHIVES = [
+    "x64c.rpf",
+    "x64e.rpf",
+    "x64q.rpf",
+    "update\\x64\\dlcpacks\\mpChristmas2018\\dlc.rpf",
+    "update\\x64\\dlcpacks\\mpHeist\\dlc.rpf",
+    "x64\\audio\\sfx\\SS_AC.rpf",
+    "x64\\audio\\sfx\\S_FULL_AMB_F.rpf",
+]
+
+def patch_reader(reader: Path) -> None:
+    source = reader / "rpf_enhanced" / "rpf.py"
+    text = source.read_text(encoding="utf-8")
+    if "mmap.mmap(f.fileno()" not in text:
+        text = text.replace("import enum\nimport struct", "import enum\nimport mmap\nimport struct", 1)
+        old = '            with open(self.path, "rb") as f:\n                self._data = f.read()'
+        new = '            with open(self.path, "rb") as f:\n                self._data = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)'
+        if old not in text:
+            raise RuntimeError("Cannot patch reader for memory-mapped access.")
+        source.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Diagnose GTA V Enhanced RPF headers and TOC decryption.")
+    ap.add_argument("--game", required=True)
+    ap.add_argument("--archives-csv", required=True)
+    ap.add_argument("--reader", required=True)
+    ap.add_argument("--output", required=True)
+    ap.add_argument("--errors-csv", default="")
+    args = ap.parse_args()
+
+    game, reader = Path(args.game), Path(args.reader)
+    patch_reader(reader)
+    sys.path.insert(0, str(reader))
+    from rpf_enhanced.keys import GtaKeys
+    import rpf_enhanced.rpf as rpf
+
+    with open(args.archives_csv, encoding="utf-8-sig", newline="") as f:
+        inventory = {row["relative_path"].replace("/", "\\"): row for row in csv.DictReader(f)}
+    targets = list(PROBLEM_ARCHIVES)
+    if args.errors_csv and Path(args.errors_csv).is_file():
+        with open(args.errors_csv, encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                name = row.get("archive", "").split("::", 1)[0].replace("/", "\\")
+                if name and name not in targets:
+                    targets.append(name)
+    # A known-good control archive helps distinguish a global key issue from per-archive issues.
+    if "x64a.rpf" in inventory:
+        targets.append("x64a.rpf")
+
+    print("Deriving GTA V Enhanced keys...", flush=True)
+    keys = GtaKeys.from_enhanced_exe(game / "GTA5_Enhanced.exe")
+    original_build_tree = rpf.Archive._build_tree
+    rpf.Archive._build_tree = lambda self: None
+
+    fields = [
+        "archive", "file_exists", "file_size", "header_magic", "version_ok",
+        "entry_count", "names_length", "encryption_raw", "encryption_mode",
+        "first_entry_class", "first_entry_name", "first_entry_h1", "first_entry_h2",
+        "directory_entries", "binary_entries", "resource_entries", "rpf_binary_entries",
+        "rpf_resource_entries", "vehicle_resource_entries", "root_is_directory",
+        "candidate_name_used", "candidate_root_class", "candidate_root_name",
+        "candidate_root_h1", "candidate_root_h2", "raw_toc_first16"
+    ]
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        for index, rel in enumerate(dict.fromkeys(targets), 1):
+            path = game / rel
+            row = {k: "" for k in fields}
+            row.update(archive=rel, file_exists=path.is_file())
+            if not path.is_file():
+                w.writerow(row); continue
+            size = path.stat().st_size
+            row["file_size"] = size
+            try:
+                with path.open("rb") as fh:
+                    head = fh.read(16)
+                if len(head) == 16:
+                    magic, count, names_len, enc_raw = struct.unpack("<IIII", head)
+                    row.update(header_magic=f"0x{magic:08X}", version_ok=(magic == 0x52504637),
+                               entry_count=count, names_length=names_len,
+                               encryption_raw=f"0x{enc_raw:08X}",
+                               encryption_mode={0x04E45504F:"OPEN",0x0FFFFFF9:"AES",0x0FFFFFFE:"NG",0x0FFFFFFF:"DEFAULT"}.get(enc_raw,"UNKNOWN"))
+                else:
+                    row["raw_toc_first16"] = "header shorter than 16 bytes"
+                    w.writerow(row); continue
+
+                # First attempt: exact path/basename behavior used by the current scanner.
+                arc = rpf.Archive(path, keys=keys)
+                entries = arc.all_entries
+                from rpf_enhanced.rpf import DirEntry, BinaryFileEntry, ResourceFileEntry
+                row["raw_toc_first16"] = bytes(arc._data[16:32]).hex()
+                row["first_entry_class"] = type(entries[0]).__name__ if entries else "NO_ENTRIES"
+                if entries:
+                    first = entries[0]
+                    row.update(first_entry_name=first.name, first_entry_h1=f"0x{first.field_h1:08X}",
+                               first_entry_h2=f"0x{first.field_h2:08X}", root_is_directory=isinstance(first, DirEntry))
+                row["directory_entries"] = sum(isinstance(e, DirEntry) for e in entries)
+                row["binary_entries"] = sum(isinstance(e, BinaryFileEntry) for e in entries)
+                row["resource_entries"] = sum(isinstance(e, ResourceFileEntry) for e in entries)
+                row["rpf_binary_entries"] = sum(isinstance(e, BinaryFileEntry) and e.name.lower().endswith(".rpf") for e in entries)
+                row["rpf_resource_entries"] = sum(isinstance(e, ResourceFileEntry) and e.name.lower().endswith(".rpf") for e in entries)
+                row["vehicle_resource_entries"] = sum(isinstance(e, ResourceFileEntry) and Path(e.name).suffix.lower() in {".yft",".ytd",".ydr",".ydd",".ybn"} for e in entries)
+
+                # If the first TOC entry is not a directory, retry the same encrypted TOC
+                # using plausible archive-name seeds. This tests the NG key-index input
+                # without changing the source archive.
+                if entries and not isinstance(entries[0], DirEntry):
+                    candidates = list(dict.fromkeys([path.name, rel, rel.replace("\\", "/"), str(path)]))
+                    for candidate in candidates:
+                        try:
+                            test = rpf.Archive(path, keys=keys, name=candidate)
+                            if test.all_entries and isinstance(test.all_entries[0], DirEntry):
+                                first = test.all_entries[0]
+                                row.update(candidate_name_used=candidate, candidate_root_class=type(first).__name__,
+                                           candidate_root_name=first.name, candidate_root_h1=f"0x{first.field_h1:08X}",
+                                           candidate_root_h2=f"0x{first.field_h2:08X}")
+                                break
+                        except Exception:
+                            pass
+                print(f"[{index}/{len(set(targets))}] {rel}: {row['encryption_mode']}, root={row['first_entry_class']}", flush=True)
+            except Exception as exc:
+                row["first_entry_class"] = "ERROR"
+                row["candidate_root_name"] = repr(exc)
+                print(f"[{index}/{len(set(targets))}] {rel}: ERROR {exc}", flush=True)
+            finally:
+                try:
+                    data = getattr(locals().get("arc", None), "_data", None)
+                    if isinstance(data, mmap.mmap): data.close()
+                except Exception:
+                    pass
+            w.writerow(row)
+    rpf.Archive._build_tree = original_build_tree
+    print("Diagnostic CSV:", out)
+    return 0
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception:
+        traceback.print_exc()
+        raise
