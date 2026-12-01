@@ -29,7 +29,7 @@ try {
 
     Write-Host "Downloading archive inventory and diagnostic script..."
     Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/rpf_archives.csv" -OutFile $Inventory
-    Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/diagnose_rpf_archives.py?v=a01d7951b3f66475b06430de1119baa4ce19b02e" -OutFile $Diagnostic
+    Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/diagnose_rpf_archives.py?v=db9564155cc650de05b8eb8564a44286160acfa1" -OutFile $Diagnostic
 
     Write-Host "Downloading RPF reader source..."
     Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/wjy000/gtav-enhanced-rpf/zip/refs/heads/main" -OutFile $Zip
