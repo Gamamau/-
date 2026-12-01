@@ -85,7 +85,7 @@ try {
     if (!(Test-Path $Scanner)) {
         $Scanner = Join-Path $Work "scan_gtav_enhanced_resources.py"
         Write-Host "Downloading resource indexer..."
-        Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/scan_gtav_enhanced_resources.py" -OutFile $Scanner
+        Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/scan_gtav_enhanced_resources.py?v=ff77b678eb426748f7f0b458d8c29edb7c7bc29d" -OutFile $Scanner
     }
 
     Write-Host "Installing Python dependency..."
