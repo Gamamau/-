@@ -108,12 +108,22 @@ jobs:
             Copy-Item "translation-project/CustomSpeedometer.defaults.ini" "$scriptsDir/CustomSpeedometer.ini"
           }
           Copy-Item "translation-project/translation.ini" "$staging/Enhanced Native Trainer/translation.ini"
-          if (Test-Path "translation-project/vehicle_previews") {
-            New-Item -ItemType Directory -Path "$staging/Enhanced Native Trainer/previews" -Force | Out-Null
-            Copy-Item "translation-project/vehicle_previews/*.png" "$staging/Enhanced Native Trainer/previews/" -ErrorAction SilentlyContinue
-          }
+          $previewDir = "$staging/Enhanced Native Trainer/previews"
           if (Test-Path "ent-source/EnhancedNativeTrainer/Documents/previews") {
-            Copy-Item "ent-source/EnhancedNativeTrainer/Documents/previews" -Destination "$staging/Enhanced Native Trainer/previews" -Recurse
+            New-Item -ItemType Directory -Path $previewDir -Force | Out-Null
+            Get-ChildItem "ent-source/EnhancedNativeTrainer/Documents/previews" -File -Recurse |
+              ForEach-Object {
+                $relative = $_.FullName.Substring((Resolve-Path "ent-source/EnhancedNativeTrainer/Documents/previews").Path.Length).TrimStart("\\")
+                $target = Join-Path $previewDir $relative
+                New-Item -ItemType Directory -Path (Split-Path $target -Parent) -Force | Out-Null
+                Copy-Item $_.FullName $target -Force
+              }
+          }
+          # Project previews are copied last so they override upstream defaults.
+          if (Test-Path "translation-project/vehicle_previews") {
+            New-Item -ItemType Directory -Path $previewDir -Force | Out-Null
+            Get-ChildItem "translation-project/vehicle_previews" -Filter *.png -File |
+              Copy-Item -Destination $previewDir -Force
           }
           if (Test-Path "ent-source/EnhancedNativeTrainer/Documents/ent-config.xml") {
             Copy-Item "ent-source/EnhancedNativeTrainer/Documents/ent-config.xml" "$staging/Enhanced Native Trainer/ent-config.xml"
