@@ -1,0 +1,16 @@
+﻿{
+    "created_at":  "2026-12-01T17:51:03.7041345+03:00",
+    "game_path":  "G:\\Games\\Epic Games\\GTAVEnhanced",
+    "computer":  "MYXAPAM",
+    "game_executable":  "G:\\Games\\Epic Games\\GTAVEnhanced\\GTA5_Enhanced.exe",
+    "game_executable_version":  "1.0.1158.16",
+    "game_executable_product_version":  "1.0.1158.16",
+    "archive_count":  179,
+    "dlc_pack_count":  92,
+    "loose_yft_count":  0,
+    "loose_ytd_count":  0,
+    "notes":  [
+                  "Сценарий только инвентаризирует файлы. Он не изменяет игровые архивы и не извлекает игровые модели или текстуры.",
+                  "Файлы .rpf перечисляются по именам; содержимое архивов этим сценарием не читается."
+              ]
+}
