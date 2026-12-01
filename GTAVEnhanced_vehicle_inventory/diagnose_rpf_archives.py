@@ -64,7 +64,7 @@ def main() -> int:
         "directory_entries", "binary_entries", "resource_entries", "rpf_binary_entries",
         "rpf_resource_entries", "vehicle_resource_entries", "root_is_directory",
         "candidate_name_used", "candidate_root_class", "candidate_root_name",
-        "candidate_root_h1", "candidate_root_h2", "raw_toc_first16"
+        "candidate_root_h1", "candidate_root_h2", "raw_toc_first16", "diagnostic_error"
     ]
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -117,18 +117,23 @@ def main() -> int:
                     for candidate in candidates:
                         try:
                             test = rpf.Archive(path, keys=keys, name=candidate)
-                            if test.all_entries and isinstance(test.all_entries[0], DirEntry):
-                                first = test.all_entries[0]
-                                row.update(candidate_name_used=candidate, candidate_root_class=type(first).__name__,
-                                           candidate_root_name=first.name, candidate_root_h1=f"0x{first.field_h1:08X}",
-                                           candidate_root_h2=f"0x{first.field_h2:08X}")
-                                break
+                            try:
+                                if test.all_entries and isinstance(test.all_entries[0], DirEntry):
+                                    first = test.all_entries[0]
+                                    row.update(candidate_name_used=candidate, candidate_root_class=type(first).__name__,
+                                               candidate_root_name=first.name, candidate_root_h1=f"0x{first.field_h1:08X}",
+                                               candidate_root_h2=f"0x{first.field_h2:08X}")
+                                    break
+                            finally:
+                                mapped = getattr(test, "_data", None)
+                                if isinstance(mapped, mmap.mmap):
+                                    mapped.close()
                         except Exception:
                             pass
                 print(f"[{index}/{len(set(targets))}] {rel}: {row['encryption_mode']}, root={row['first_entry_class']}", flush=True)
             except Exception as exc:
                 row["first_entry_class"] = "ERROR"
-                row["candidate_root_name"] = repr(exc)
+                row["diagnostic_error"] = repr(exc)
                 print(f"[{index}/{len(set(targets))}] {rel}: ERROR {exc}", flush=True)
             finally:
                 try:
