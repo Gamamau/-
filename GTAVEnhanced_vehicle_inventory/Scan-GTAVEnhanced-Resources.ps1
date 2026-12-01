@@ -17,10 +17,38 @@ try {
         Write-Host "Загружаю список архивов из твоего отчёта GitHub..."
         Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/rpf_archives.csv" -OutFile $InventoryCsv
     }
-    $Python = $null
-    if (Get-Command py.exe -ErrorAction SilentlyContinue) { & py.exe -3.10 --version *> $null; if ($LASTEXITCODE -eq 0) { $Python = "py.exe" } }
-    if (!$Python -and (Get-Command python.exe -ErrorAction SilentlyContinue)) { & python.exe --version *> $null; if ($LASTEXITCODE -eq 0) { $Python = "python.exe" } }
-    if (!$Python) { throw "Не найден Python 3.10+. Установи Python с python.org и включи Add Python to PATH." }
+
+    # Select a real Python 3.10+ interpreter. Merge native stderr into output:
+    # Windows PowerShell 5.1 otherwise treats native stderr as a terminating error
+    # when ErrorActionPreference is Stop.
+    $PythonExe = $null
+    $PythonPrefix = @()
+    $PyLauncher = Get-Command py.exe -ErrorAction SilentlyContinue
+    if ($PyLauncher) {
+        $Candidate = $PyLauncher.Source
+        $Probe = & $Candidate -3.10 -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>&1
+        if ($LASTEXITCODE -eq 0) {
+            $PythonExe = $Candidate
+            $PythonPrefix = @("-3.10")
+            Write-Host "Python: $($Probe -join ' ')"
+        }
+    }
+    if (!$PythonExe) {
+        $PythonCommand = Get-Command python.exe -ErrorAction SilentlyContinue
+        if ($PythonCommand) {
+            $Candidate = $PythonCommand.Source
+            $Probe = & $Candidate -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>&1
+            if ($LASTEXITCODE -eq 0) {
+                $VersionText = ($Probe -join "").Trim()
+                if ($VersionText -match '^(\d+)\.(\d+)$' -and ([int]$Matches[1] -gt 3 -or ([int]$Matches[1] -eq 3 -and [int]$Matches[2] -ge 10))) {
+                    $PythonExe = $Candidate
+                    Write-Host "Python: $VersionText"
+                }
+            }
+        }
+    }
+    if (!$PythonExe) { throw "Не найден рабочий Python 3.10+. Проверь установку Python и команду py -3.10." }
+
     $Zip = Join-Path $Work "source.zip"
     $Source = Join-Path $Work "gtav-enhanced-rpf-main"
     Write-Host "Загружаю совместимый RPF reader..."
@@ -34,16 +62,21 @@ try {
         Write-Host "Загружаю скрипт индексирования..."
         Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/scan_gtav_enhanced_resources.py" -OutFile $Scanner
     }
-    Write-Host "Устанавливаю одну Python-зависимость..."
-    if ($Python -eq "py.exe") { & py.exe -3.10 -m pip install -r $Requirements } else { & python.exe -m pip install -r $Requirements }
-    if ($LASTEXITCODE -ne 0) { throw "Не удалось установить зависимость Python." }
+
+    Write-Host "Устанавливаю Python-зависимость..."
+    $PipOutput = & $PythonExe @PythonPrefix -m pip install -r $Requirements 2>&1
+    $PipExit = $LASTEXITCODE
+    $PipOutput | ForEach-Object { Write-Host "$_" }
+    if ($PipExit -ne 0) { throw "Не удалось установить зависимость Python (код $PipExit)." }
+
     $OutCsv = Join-Path $PSScriptRoot "vehicle_resource_index.csv"
     $ErrCsv = Join-Path $PSScriptRoot "rpf_scan_errors.csv"
     Write-Host "Сканирую RPF через memory mapping, без распаковки архивов целиком."
-    if ($Python -eq "py.exe") { & py.exe -3.10 $Scanner --game $GamePath --archives-csv $InventoryCsv --output $OutCsv --errors $ErrCsv --reader $Source }
-    else { & python.exe $Scanner --game $GamePath --archives-csv $InventoryCsv --output $OutCsv --errors $ErrCsv --reader $Source }
+    $ScanOutput = & $PythonExe @PythonPrefix $Scanner --game $GamePath --archives-csv $InventoryCsv --output $OutCsv --errors $ErrCsv --reader $Source 2>&1
     $ScanExit = $LASTEXITCODE
+    $ScanOutput | ForEach-Object { Write-Host "$_" }
     if ($ScanExit -gt 2) { throw "Сканер завершился с кодом $ScanExit" }
+
     Write-Host ""
     Write-Host "Результаты:" -ForegroundColor Green
     Write-Host $OutCsv; Write-Host $ErrCsv; Write-Host "Лог: $Log"
