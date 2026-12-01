@@ -2551,6 +2551,13 @@ static float get_model_steering_lock(Hash modelHash){
 	return steeringLock;
 }
 
+static std::string vehicle_compare_delta(float delta, bool isSpeed){
+	std::string magnitude = vehicle_compare_value(std::fabs(delta), isSpeed);
+	if(delta > 0.0001f) return "+" + magnitude;
+	if(delta < -0.0001f) return "-" + magnitude;
+	return magnitude;
+}
+
 static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	float selectedSpeed, float selectedAcceleration, float selectedBraking, float selectedHandling, float selectedTraction,
 	float currentSpeed, float currentAcceleration, float currentBraking, float currentHandling, float currentTraction){
@@ -2561,18 +2568,17 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	const float panelWidth = 420.0f / (float)screen_w;
 	const float panelHeight = 0.235f;
 	const float panelX = x;
-	// MP_CAR_STATS' visible panel ends about 146px below its requested top at 1080p.
 	const float panelY = yBelowImage + (150.0f / (float)screen_h);
 	GRAPHICS::DRAW_RECT(panelX + panelWidth * 0.5f, panelY + panelHeight * 0.5f, panelWidth, panelHeight, 10, 12, 16, 225, 0);
 
-	draw_vehicle_compare_text(tr("VehicleMenu.CompareTitle", "Сравнение [выбранный / текущий]") + "  TAB",
+	draw_vehicle_compare_text(tr("VehicleMenu.CompareTitle", "Сравнение с текущим автомобилем") + "  TAB",
 		panelX + 0.006f, panelY + 0.003f, 0.17f, 245, 245, 245, 255);
 
 	const float rowTop = panelY + 0.029f;
 	const float rowHeight = 0.037f;
 	const float barX = panelX + 0.008f;
 	const float barWidth = panelWidth - 0.016f;
-	const float barHeight = 0.0035f;
+	const float barHeight = 0.0045f;
 	const std::string labels[5] = {
 		tr("VehicleMenu.StatTopSpeed", "Макс. скорость"),
 		tr("VehicleMenu.StatAcceleration", "Разгон"),
@@ -2584,21 +2590,24 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	const float currentValues[5] = { currentSpeed, currentAcceleration, currentBraking, currentHandling, currentTraction };
 	for(int i = 0; i < 5; ++i){
 		float rowY = rowTop + (i * rowHeight);
+		float delta = selectedValues[i] - currentValues[i];
+		bool selectedIsBetter = delta > 0.0001f;
+		bool valuesEqual = std::fabs(delta) < 0.0001f;
+		int selectedR = valuesEqual ? 190 : (selectedIsBetter ? 80 : 240);
+		int selectedG = valuesEqual ? 190 : (selectedIsBetter ? 210 : 80);
+		int selectedB = valuesEqual ? 190 : (selectedIsBetter ? 110 : 80);
 		std::string selectedText = i == 3 ? vehicle_compare_value(selectedValues[i], false) + "°" : vehicle_compare_value(selectedValues[i], i == 0);
-		std::string currentText = i == 3 ? vehicle_compare_value(currentValues[i], false) + "°" : vehicle_compare_value(currentValues[i], i == 0);
-		std::string values = labels[i] + ": " + selectedText + " / " + currentText;
-		draw_vehicle_compare_text(values, panelX + 0.007f, rowY, 0.145f, 238, 238, 238, 255);
+		std::string deltaText = i == 3 ? vehicle_compare_delta(delta, false) + "°" : vehicle_compare_delta(delta, i == 0);
+		std::string values = labels[i] + ": " + selectedText + " (" + deltaText + ")";
+		draw_vehicle_compare_text(values, panelX + 0.007f, rowY, 0.145f, selectedR, selectedG, selectedB, 255);
 
 		float comparisonMaximum = max(0.0001f, max(selectedValues[i], currentValues[i]));
 		float selectedPercent = selectedValues[i] * 100.0f / comparisonMaximum;
 		float currentPercent = currentValues[i] * 100.0f / comparisonMaximum;
-		bool selectedIsBetter = selectedValues[i] > currentValues[i];
-		bool valuesEqual = std::fabs(selectedValues[i] - currentValues[i]) < 0.0001f;
-		int selectedR = valuesEqual ? 190 : (selectedIsBetter ? 80 : 240);
-		int selectedG = valuesEqual ? 190 : (selectedIsBetter ? 210 : 80);
-		int selectedB = valuesEqual ? 190 : (selectedIsBetter ? 110 : 80);
-		draw_vehicle_compare_bar(barX, rowY + 0.019f, barWidth, barHeight, selectedPercent, selectedR, selectedG, selectedB);
-		draw_vehicle_compare_bar(barX, rowY + 0.027f, barWidth, barHeight, currentPercent, 100, 160, 225);
+		draw_vehicle_compare_bar(barX, rowY + 0.020f, barWidth, barHeight, selectedPercent, selectedR, selectedG, selectedB);
+		// White tick marks the current vehicle's value on the selected vehicle's bar.
+		float markerX = barX + barWidth * max(0.0f, min(100.0f, currentPercent)) / 100.0f;
+		GRAPHICS::DRAW_RECT(markerX, rowY + 0.02225f, 0.0012f, 0.012f, 245, 245, 245, 255, 0);
 	}
 }''', 1),
     ('''void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
@@ -2608,24 +2617,32 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
      '''void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
 	update_vehicle_compare_toggle();''', 1),
     ('''draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);''',
-     '''if(is_vehicle_preview_enabled()) draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
-
-	if(vehicleCompareEnabled){
-		Ped playerPed = PLAYER::PLAYER_PED_ID();
-		if(PED::IS_PED_IN_ANY_VEHICLE(playerPed, 0)){
-			Vehicle currentVehicle = PED::GET_VEHICLE_PED_IS_USING(playerPed);
-			if(currentVehicle != 0 && ENTITY::DOES_ENTITY_EXIST(currentVehicle)){
-				float currentSpeed = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(currentVehicle);
-				float currentAcceleration = VEHICLE::GET_VEHICLE_ACCELERATION(currentVehicle);
-				float currentBraking = VEHICLE::GET_VEHICLE_MAX_BRAKING(currentVehicle);
-				float currentTraction = VEHICLE::GET_VEHICLE_MAX_TRACTION(currentVehicle);
-				float selectedHandling = get_model_steering_lock(modelHash);
-				float currentHandling = get_vehicle_steering_lock(currentVehicle);
-				draw_vehicle_comparison_widget(x, yBelowImage,
-					estMaxSpeed, acceleration, braking, selectedHandling, traction,
-					currentSpeed, currentAcceleration, currentBraking, currentHandling, currentTraction);
-			}
+     '''Ped playerPed = PLAYER::PLAYER_PED_ID();
+	Vehicle currentVehicle = 0;
+	bool comparisonActive = false;
+	if(vehicleCompareEnabled && PED::IS_PED_IN_ANY_VEHICLE(playerPed, 0)){
+		currentVehicle = PED::GET_VEHICLE_PED_IS_USING(playerPed);
+		if(currentVehicle != 0 && ENTITY::DOES_ENTITY_EXIST(currentVehicle)){
+			comparisonActive = ENTITY::GET_ENTITY_MODEL(currentVehicle) != modelHash;
 		}
+	}
+
+	// Normal preview card is shown on foot, for the current model, or when TAB comparison is off.
+	// A different selected model replaces that stats card with the comparison layout.
+	if(is_vehicle_preview_enabled() && !comparisonActive){
+		draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
+	}
+
+	if(comparisonActive){
+		float currentSpeed = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(currentVehicle);
+		float currentAcceleration = VEHICLE::GET_VEHICLE_ACCELERATION(currentVehicle);
+		float currentBraking = VEHICLE::GET_VEHICLE_MAX_BRAKING(currentVehicle);
+		float currentTraction = VEHICLE::GET_VEHICLE_MAX_TRACTION(currentVehicle);
+		float selectedHandling = get_model_steering_lock(modelHash);
+		float currentHandling = get_vehicle_steering_lock(currentVehicle);
+		draw_vehicle_comparison_widget(x, yBelowImage,
+			estMaxSpeed, acceleration, braking, selectedHandling, traction,
+			currentSpeed, currentAcceleration, currentBraking, currentHandling, currentTraction);
 	}''', 1),
 ])
 
