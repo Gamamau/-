@@ -11,6 +11,9 @@ on:
       - ".github/workflows/build-russian-ent.yml"
       - "CustomSpeedometer.dll"
       - "CustomSpeedometer.defaults.ini"
+      - "vehicle_previews/**"
+      - "tools/import_vehicle_previews.py"
+      - "VEHICLE_PREVIEWS_RU.md"
 
 concurrency:
   group: russian-ent-${{ github.ref }}
@@ -105,6 +108,10 @@ jobs:
             Copy-Item "translation-project/CustomSpeedometer.defaults.ini" "$scriptsDir/CustomSpeedometer.ini"
           }
           Copy-Item "translation-project/translation.ini" "$staging/Enhanced Native Trainer/translation.ini"
+          if (Test-Path "translation-project/vehicle_previews") {
+            New-Item -ItemType Directory -Path "$staging/Enhanced Native Trainer/previews" -Force | Out-Null
+            Copy-Item "translation-project/vehicle_previews/*.png" "$staging/Enhanced Native Trainer/previews/" -ErrorAction SilentlyContinue
+          }
           if (Test-Path "ent-source/EnhancedNativeTrainer/Documents/previews") {
             Copy-Item "ent-source/EnhancedNativeTrainer/Documents/previews" -Destination "$staging/Enhanced Native Trainer/previews" -Recurse
           }
