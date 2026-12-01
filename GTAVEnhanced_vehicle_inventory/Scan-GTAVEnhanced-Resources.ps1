@@ -18,19 +18,27 @@ try {
         Invoke-WebRequest -UseBasicParsing -Uri "$RawBase/rpf_archives.csv" -OutFile $InventoryCsv
     }
 
-    # Select a real Python 3.10+ interpreter. Merge native stderr into output:
-    # Windows PowerShell 5.1 otherwise treats native stderr as a terminating error
-    # when ErrorActionPreference is Stop.
+    # Select an installed Python 3.10+ runtime through the Python launcher.
+    # Resolve sys.executable so later pip/scanner calls use the actual interpreter,
+    # not the launcher (which would require a version prefix on every invocation).
     $PythonExe = $null
-    $PythonPrefix = @()
     $PyLauncher = Get-Command py.exe -ErrorAction SilentlyContinue
     if ($PyLauncher) {
         $Candidate = $PyLauncher.Source
-        $Probe = & $Candidate -3.10 -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>&1
-        if ($LASTEXITCODE -eq 0) {
-            $PythonExe = $Candidate
-            $PythonPrefix = @("-3.10")
-            Write-Host "Python: $($Probe -join ' ')"
+        $PreviousEap = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        try {
+            $Probe = & $Candidate -3.12 -c "import sys; print(sys.executable)" 2>&1
+            $ProbeExit = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $PreviousEap
+        }
+        if ($ProbeExit -eq 0 -and $Probe) {
+            $PythonPath = ($Probe | Select-Object -Last 1).ToString().Trim()
+            if (Test-Path $PythonPath) {
+                $PythonExe = $PythonPath
+                Write-Host "Python 3.12: $PythonExe"
+            }
         }
     }
     if (!$PythonExe) {
