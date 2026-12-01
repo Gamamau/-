@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, csv, mmap, os, sys, traceback
+import argparse, csv, mmap, os, struct, sys, traceback
 from pathlib import Path
 TARGET_EXTS = {".yft", ".ytd", ".ydr", ".ydd", ".ybn"}
 
@@ -89,6 +89,71 @@ def main():
     import rpf_enhanced.crypto as crypto
     crypto.set_gta_hash_lut(keys.pc_lut)
     print("NG key selector: CodeWalker GTA5Hash + PC_LUT", flush=True)
+
+    def find_ng_key_override(blob, archive_name, archive_size):
+        if len(blob) < 32 or bytes(blob[:4]) != b"7FPR":
+            return None
+        _, entry_count, names_length, encryption = struct.unpack_from("<IIII", blob, 0)
+        if encryption != 0x0FEFFFFF or entry_count < 1:
+            return None
+        entries_end = 16 + entry_count * 16
+        names_end = entries_end + names_length
+        if names_end > len(blob) or names_length < 1:
+            return None
+        encrypted_first = bytes(blob[16:32])
+        original_selector = crypto.get_ng_key_index
+        expected = original_selector(archive_name, archive_size)
+
+        def root_entry_is_valid(index):
+            crypto.get_ng_key_index = lambda _name, _length, i=index: i
+            first = crypto.decrypt_ng(encrypted_first, keys, archive_name, archive_size)
+            name_offset, ident, child_index, child_count = struct.unpack("<IIII", first)
+            return (ident == 0x7FFFFF00
+                    and name_offset < names_length
+                    and child_index <= entry_count
+                    and child_count <= entry_count
+                    and child_index + child_count <= entry_count)
+
+        try:
+            try:
+                if root_entry_is_valid(expected):
+                    return None
+            except Exception:
+                pass
+            for index in range(101):
+                if index == expected:
+                    continue
+                try:
+                    if root_entry_is_valid(index):
+                        return index
+                except Exception:
+                    continue
+            return None
+        finally:
+            crypto.get_ng_key_index = original_selector
+
+    def open_archive(path=None, data=None, name=None, start=0, file_size=None):
+        if data is None:
+            archive_path = Path(path)
+            archive_name = name or archive_path.name
+            archive_size = archive_path.stat().st_size
+            with archive_path.open("rb") as fh:
+                with mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ) as mapped:
+                    override = find_ng_key_override(mapped, archive_name, archive_size)
+        else:
+            archive_name = name or "memory"
+            archive_size = file_size if file_size is not None else len(data)
+            override = find_ng_key_override(data, archive_name, archive_size)
+        original_selector = crypto.get_ng_key_index
+        if override is not None:
+            crypto.get_ng_key_index = lambda _name, _length, i=override: i
+            print(f"  Recovered NG key index for {archive_name}: {override}", flush=True)
+        try:
+            if data is None:
+                return Archive(path, keys=keys, name=name, start=start, file_size=file_size)
+            return Archive(path=path, keys=keys, data=data, name=name, start=start, file_size=archive_size)
+        finally:
+            crypto.get_ng_key_index = original_selector
     with open(a.archives_csv, encoding="utf-8-sig", newline="") as f: rows = list(csv.DictReader(f))
     if not rows or "relative_path" not in rows[0]: raise SystemExit("В CSV не найдена колонка relative_path.")
     outpath, errpath = Path(a.output), Path(a.errors)
@@ -108,8 +173,8 @@ def main():
                 if ext == ".rpf" and isinstance(ent, BinaryFileEntry):
                     try:
                         data = arc.extract(ent)
-                        if data[:4] != b"RPF7": continue
-                        sub = Archive(path=ent.path, keys=keys, data=data, name=ent.name, start=0, file_size=len(data))
+                        if data[:4] != b"7FPR": continue
+                        sub = open_archive(path=ent.path, data=data, name=ent.name, start=0, file_size=len(data))
                         stats["nested"] += 1
                         scan(sub, label, (nested_label+"/" if nested_label else "")+ent.path, depth+1)
                     except Exception as exc: errors.writerow([label+"::"+ent.path, str(exc)])
@@ -119,7 +184,7 @@ def main():
             print(f"[{i}/{len(rows)}] {label}", flush=True)
             if not path.is_file(): stats["failed"]+=1; errors.writerow([label,"Файл архива не найден"]); continue
             try:
-                arc = Archive(path, keys=keys); scan(arc,label)
+                arc = open_archive(path=path); scan(arc,label)
                 if isinstance(getattr(arc,"_data",None),mmap.mmap): arc._data.close()
                 stats["ok"]+=1
             except Exception as exc:
