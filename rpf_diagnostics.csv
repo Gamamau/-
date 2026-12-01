@@ -1,0 +1,12 @@
+﻿archive,file_exists,file_size,header_magic,version_ok,entry_count,names_length,encryption_raw,encryption_mode,first_entry_class,first_entry_name,first_entry_h1,first_entry_h2,directory_entries,binary_entries,resource_entries,rpf_binary_entries,rpf_resource_entries,vehicle_resource_entries,root_is_directory,candidate_name_used,candidate_root_class,candidate_root_name,candidate_root_h1,candidate_root_h2,raw_toc_first16,diagnostic_error
+x64c.rpf,True,1845954560,0x52504637,True,186,3072,0x0FEFFFFF,UNKNOWN,ResourceFileEntry,,0xA93B2FE0,0xAABEF9C3,0,90,96,0,0,0,False,,,,,,fa007ec2a2afee1e40c762479a59cdc6,
+x64e.rpf,True,2067353600,0x52504637,True,29,496,0x0FEFFFFF,UNKNOWN,ResourceFileEntry,,0x3BFE3657,0x9926CD81,0,13,16,0,0,0,False,,,,,,1ed70659d4d108dc7cd6a4f35f4ed06c,
+x64q.rpf,True,2482229248,0x52504637,True,41,512,0x0FEFFFFF,UNKNOWN,BinaryFileEntry,,0x78E8CD60,0x1B84426D,0,17,24,0,0,0,False,,,,,,4550518700d0b558be430760a6d024e1,
+update\x64\dlcpacks\mpChristmas2018\dlc.rpf,True,2900039680,0x52504637,True,360,7056,0x0FEFFFFF,UNKNOWN,BinaryFileEntry,,0xE6CD89AF,0x131FA0E3,0,174,186,0,0,0,False,,,,,,153036b98118c14e612e7f6ccf9245ea,
+update\x64\dlcpacks\mpHeist\dlc.rpf,True,2438424576,0x52504637,True,534,9408,0x0FEFFFFF,UNKNOWN,BinaryFileEntry,"R®5x2Ìç(
+¹Ú1»ô¨ß«wKTÛUt/ÃÀòú
+¡J30ëyä:à)ï¨ÕtÉ>ËXÕã^Ø»(¥ïÒZÁª»üÔ?GÍ ÷;oGMÐ*}¤æíH²(4W[~ÞË©Rg]¹,MO×B:Ù|òm(ÅÝ4âÎÝrhúÔ*/ñÌ¦Ï÷qÄ>c]seû¾ 7*uëyõ]øe«|X¾ÙÒánï;ÉádFâIÚø¼ré+<úÔ*/ñÌ¦Ï÷qÄ	Uª¾öHß¶0%
+ibË¯Æ¥+ý=.Èså@á8»6áVKÞ¡g9w>QT¦#úÔ*/ñÌ¦Ï÷qÄ;ÄcV´Øo²·9¨EöRÌí­Y¿¥âÔ¬&j÷í4ÃÑLÒ#-(/m	eòiêYÛrb+]'l¸DÏ´0¯0xkÇ,C3ã#rYÅ÷ÄeþÈãÝ50¡,Òße<è×çe",0x0B580E5B,0x4AC7A7A2,0,247,287,0,0,0,False,,,,,,44f531951dfc38dcb5047212c4838a09,
+x64\audio\sfx\SS_AC.rpf,True,288010240,0x52504637,True,48,448,0x0FEFFFFF,UNKNOWN,BinaryFileEntry,,0xAC790463,0x31198B9E,0,25,23,0,0,0,False,,,,,,8f46e1bd20f2d221d7cadb342704c652,
+x64\audio\sfx\S_FULL_AMB_F.rpf,True,199186432,0x52504637,True,62,2160,0x0FEFFFFF,UNKNOWN,BinaryFileEntry,"léÛ¥ì(+Èµ^ÙªðPÕr(m,»Å¨þ.á¿&ÊyoCºÏââ½ò}wòE  òÝw¼Ìß~ÕlW'<ðAF.ûWëP",0x48DC081C,0x5DC55C71,0,37,25,0,0,0,False,,,,,,df425fa9ce2839f45bcb01f45d563d89,
+x64a.rpf,True,101433344,0x52504637,True,641,11600,0x0FEFFFFF,UNKNOWN,DirEntry,,0x00000000,0x7FFFFF00,31,187,423,0,0,67,True,,,,,,8c734885bb2b3b5876672ecfa6341008,
