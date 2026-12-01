@@ -12,9 +12,9 @@ def patch_reader(root):
     rpf_text = rpf_source.read_text(encoding="utf-8")
     rpf_text = rpf_text.replace("NG = 0x0FFFFFFE", "NG = 0x0FEFFFFF")
     if "import mmap" not in rpf_text:
-        rpf_text = rpf_text.replace("import enum\\nimport struct", "import enum\\nimport mmap\\nimport struct", 1)
-    old_read = '            with open(self.path, "rb") as f:\\n                self._data = f.read()'
-    new_read = '            with open(self.path, "rb") as f:\\n                self._data = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)'
+        rpf_text = rpf_text.replace("import enum\nimport struct", "import enum\nimport mmap\nimport struct", 1)
+    old_read = '            with open(self.path, "rb") as f:\n                self._data = f.read()'
+    new_read = '            with open(self.path, "rb") as f:\n                self._data = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)'
     if old_read in rpf_text:
         rpf_text = rpf_text.replace(old_read, new_read, 1)
     if "mmap.mmap(f.fileno()" not in rpf_text:
@@ -26,10 +26,10 @@ def patch_reader(root):
     if "pc_lut: bytes" not in keys_text:
         field = "    ng_decrypt_tables: list[list[list[list[int]]]]  # [17][16][256] of u32"
         if field not in keys_text: raise RuntimeError("Не найдена структура GtaKeys для добавления PC_LUT.")
-        keys_text = keys_text.replace(field, field + "\\n    pc_lut: bytes", 1)
+        keys_text = keys_text.replace(field, field + "\n    pc_lut: bytes", 1)
         marker = "    tables_blob = inflated[_NG_KEYS_LEN:_NG_KEYS_LEN + _NG_TABLES_LEN]"
         if marker not in keys_text: raise RuntimeError("Не найден участок извлечения NG-таблиц.")
-        keys_text = keys_text.replace(marker, marker + "\\n    pc_lut = inflated[_NG_KEYS_LEN + _NG_TABLES_LEN:_INFLATED_LEN - _AWC_LEN]", 1)
+        keys_text = keys_text.replace(marker, marker + "\n    pc_lut = inflated[_NG_KEYS_LEN + _NG_TABLES_LEN:_INFLATED_LEN - _AWC_LEN]", 1)
         old_return = "    return GtaKeys(aes_key=aes_key, ng_keys=ng_keys, ng_decrypt_tables=tables)"
         new_return = "    return GtaKeys(aes_key=aes_key, ng_keys=ng_keys, ng_decrypt_tables=tables, pc_lut=pc_lut)"
         if old_return not in keys_text: raise RuntimeError("Не найден конструктор GtaKeys.")
