@@ -16,6 +16,7 @@ PROBLEM_ARCHIVES = [
 def patch_reader(reader: Path) -> None:
     source = reader / "rpf_enhanced" / "rpf.py"
     text = source.read_text(encoding="utf-8")
+    text = text.replace("NG = 0x0FFFFFFE", "NG = 0x0FEFFFFF")
     if "mmap.mmap(f.fileno()" not in text:
         text = text.replace("import enum\nimport struct", "import enum\nimport mmap\nimport struct", 1)
         old = '            with open(self.path, "rb") as f:\n                self._data = f.read()'
