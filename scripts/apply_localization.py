@@ -2559,56 +2559,76 @@ static std::string vehicle_compare_delta(float delta, bool isSpeed){
 	return magnitude;
 }
 
+static void draw_vehicle_single_stats_widget(float x, float yBelowImage,
+	float speed, float acceleration, float braking, float handling, float traction){
+	int screen_w, screen_h;
+	GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
+	if(screen_w <= 0 || screen_h <= 0) return;
+	const float panelWidth = 420.0f / (float)screen_w;
+	const float panelHeight = 0.178f;
+	const float panelX = x;
+	const float panelY = yBelowImage + (150.0f / (float)screen_h);
+	GRAPHICS::DRAW_RECT(panelX + panelWidth * 0.5f, panelY + panelHeight * 0.5f, panelWidth, panelHeight, 10, 12, 16, 225, 0);
+	draw_vehicle_compare_text(tr("VehicleMenu.CompareTitle", "Характеристики автомобиля"), panelX + 0.007f, panelY + 0.004f, 0.16f, 245, 245, 245, 255);
+	const std::string labels[5] = {
+		tr("VehicleMenu.StatTopSpeed", "Макс. скорость"), tr("VehicleMenu.StatAcceleration", "Разгон"),
+		tr("VehicleMenu.StatBraking", "Торможение"), tr("VehicleMenu.StatHandling", "Управляемость"),
+		tr("VehicleMenu.StatTraction", "Сцепление")
+	};
+	const float values[5] = { speed, acceleration, braking, handling, traction };
+	const float rowTop = panelY + 0.030f;
+	for(int i = 0; i < 5; ++i){
+		float rowY = rowTop + i * 0.028f;
+		draw_vehicle_compare_text(labels[i], panelX + 0.008f, rowY, 0.132f, 225, 228, 234, 255);
+		float maximum = max(0.0001f, values[i] * 1.15f);
+		draw_vehicle_compare_bar(panelX + 0.190f, rowY + 0.006f, 0.135f, 0.006f, values[i] * 100.0f / maximum, 125, 165, 205);
+		std::string value = i == 0 ? std::to_string((int)std::round(values[i] * 3.6f)) + " км/ч"
+			: (i == 3 ? vehicle_compare_value(values[i], false) + "/100" : vehicle_compare_value(values[i], false));
+		draw_vehicle_compare_text(value, panelX + panelWidth - 0.082f, rowY, 0.132f, 245, 245, 245, 255);
+	}
+}
+
 static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	float selectedSpeed, float selectedAcceleration, float selectedBraking, float selectedHandling, float selectedTraction,
 	float currentSpeed, float currentAcceleration, float currentBraking, float currentHandling, float currentTraction){
 	int screen_w, screen_h;
 	GRAPHICS::GET_SCREEN_RESOLUTION(&screen_w, &screen_h);
 	if(screen_w <= 0 || screen_h <= 0) return;
-
 	const float panelWidth = 420.0f / (float)screen_w;
-	const float panelHeight = 0.235f;
+	const float panelHeight = 0.205f;
 	const float panelX = x;
 	const float panelY = yBelowImage + (150.0f / (float)screen_h);
-	GRAPHICS::DRAW_RECT(panelX + panelWidth * 0.5f, panelY + panelHeight * 0.5f, panelWidth, panelHeight, 10, 12, 16, 225, 0);
-
-	draw_vehicle_compare_text(tr("VehicleMenu.CompareTitle", "Сравнение с текущим автомобилем") + "  TAB",
-		panelX + 0.006f, panelY + 0.003f, 0.17f, 245, 245, 245, 255);
-
-	const float rowTop = panelY + 0.029f;
-	const float rowHeight = 0.037f;
-	const float barX = panelX + 0.008f;
-	const float barWidth = panelWidth - 0.016f;
-	const float barHeight = 0.0045f;
+	GRAPHICS::DRAW_RECT(panelX + panelWidth * 0.5f, panelY + panelHeight * 0.5f, panelWidth, panelHeight, 10, 12, 16, 230, 0);
+	draw_vehicle_compare_text(tr("VehicleMenu.CompareTitle", "Сравнение с текущим автомобилем") + "  TAB", panelX + 0.007f, panelY + 0.004f, 0.16f, 245, 245, 245, 255);
 	const std::string labels[5] = {
-		tr("VehicleMenu.StatTopSpeed", "Макс. скорость"),
-		tr("VehicleMenu.StatAcceleration", "Разгон"),
-		tr("VehicleMenu.StatBraking", "Торможение"),
-		tr("VehicleMenu.StatHandling", "Управляемость"),
+		tr("VehicleMenu.StatTopSpeed", "Макс. скорость"), tr("VehicleMenu.StatAcceleration", "Разгон"),
+		tr("VehicleMenu.StatBraking", "Торможение"), tr("VehicleMenu.StatHandling", "Управляемость"),
 		tr("VehicleMenu.StatTraction", "Сцепление")
 	};
-	const float selectedValues[5] = { selectedSpeed, selectedAcceleration, selectedBraking, selectedHandling, selectedTraction };
-	const float currentValues[5] = { currentSpeed, currentAcceleration, currentBraking, currentHandling, currentTraction };
+	const float selected[5] = { selectedSpeed, selectedAcceleration, selectedBraking, selectedHandling, selectedTraction };
+	const float current[5] = { currentSpeed, currentAcceleration, currentBraking, currentHandling, currentTraction };
+	const float rowTop = panelY + 0.032f;
 	for(int i = 0; i < 5; ++i){
-		float rowY = rowTop + (i * rowHeight);
-		float delta = selectedValues[i] - currentValues[i];
-		bool selectedIsBetter = delta > 0.0001f;
-		bool valuesEqual = std::fabs(delta) < 0.0001f;
-		int selectedR = valuesEqual ? 190 : (selectedIsBetter ? 80 : 240);
-		int selectedG = valuesEqual ? 190 : (selectedIsBetter ? 210 : 80);
-		int selectedB = valuesEqual ? 190 : (selectedIsBetter ? 110 : 80);
-		std::string selectedText = i == 3 ? vehicle_compare_value(selectedValues[i], false) + "/100" : vehicle_compare_value(selectedValues[i], i == 0);
-		std::string deltaText = i == 3 ? vehicle_compare_delta(delta, false) : vehicle_compare_delta(delta, i == 0);
-		std::string values = labels[i] + ": " + selectedText + " (" + deltaText + ")";
-		draw_vehicle_compare_text(values, panelX + 0.007f, rowY, 0.145f, selectedR, selectedG, selectedB, 255);
-
-		float comparisonMaximum = max(0.0001f, max(selectedValues[i], currentValues[i]));
-		float selectedPercent = selectedValues[i] * 100.0f / comparisonMaximum;
-		float currentPercent = currentValues[i] * 100.0f / comparisonMaximum;
-		draw_vehicle_compare_bar(barX, rowY + 0.020f, barWidth, barHeight, selectedPercent, selectedR, selectedG, selectedB);
-		// White tick marks the current vehicle's value on the selected vehicle's bar.
-		float markerX = barX + barWidth * max(0.0f, min(100.0f, currentPercent)) / 100.0f;
-		GRAPHICS::DRAW_RECT(markerX, rowY + 0.02225f, 0.0012f, 0.012f, 245, 245, 245, 255, 0);
+		float rowY = rowTop + i * 0.032f;
+		float delta = selected[i] - current[i];
+		bool equal = std::fabs(delta) < 0.0001f;
+		bool better = delta > 0.0f;
+		int cr = equal ? 185 : (better ? 80 : 240);
+		int cg = equal ? 190 : (better ? 210 : 80);
+		int cb = equal ? 200 : (better ? 110 : 80);
+		draw_vehicle_compare_text(labels[i], panelX + 0.008f, rowY, 0.132f, 225, 228, 234, 255);
+		float maximum = max(0.0001f, max(selected[i], current[i]) * 1.10f);
+		float selectedPercent = selected[i] * 100.0f / maximum;
+		float currentPercent = current[i] * 100.0f / maximum;
+		draw_vehicle_compare_bar(panelX + 0.175f, rowY + 0.006f, 0.145f, 0.006f, selectedPercent, cr, cg, cb);
+		float markerX = panelX + 0.175f + 0.145f * max(0.0f, min(100.0f, currentPercent)) / 100.0f;
+		GRAPHICS::DRAW_RECT(markerX, rowY + 0.009f, 0.0012f, 0.013f, 245, 245, 245, 255, 0);
+		std::string from = i == 0 ? std::to_string((int)std::round(current[i] * 3.6f)) : vehicle_compare_value(current[i], false);
+		std::string to = i == 0 ? std::to_string((int)std::round(selected[i] * 3.6f)) : vehicle_compare_value(selected[i], false);
+		std::string deltaText = (delta > 0.0001f ? "+" : (delta < -0.0001f ? "-" : "")) + vehicle_compare_value(std::fabs(delta), false);
+		if(i == 0) deltaText = (delta > 0.0001f ? "+" : (delta < -0.0001f ? "-" : "")) + std::to_string((int)std::round(std::fabs(delta) * 3.6f));
+		draw_vehicle_compare_text(from + " → " + to, panelX + 0.326f, rowY, 0.125f, 245, 245, 245, 255);
+		draw_vehicle_compare_text(deltaText, panelX + panelWidth - 0.052f, rowY, 0.125f, cr, cg, cb, 255);
 	}
 }''', 1),
     ('''void draw_vehicle_model_stats_widget(MenuItem<int> choice, float x, float yBelowImage){
@@ -2631,40 +2651,9 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	// Normal preview card is shown on foot, for the current model, or when TAB comparison is off.
 	// A different selected model replaces that stats card with the comparison layout.
 	if(is_vehicle_preview_enabled() && !comparisonActive){
-		draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
-		// Add exact numeric values below the original Rockstar-style stats card.
-		// This keeps the familiar photo/card layout while making all five agreed
-		// comparison metrics readable in the non-comparison state as well.
-		if(screen_w > 0 && screen_h > 0){
-			float panelX = x;
-			float panelY = yBelowImage + (150.0f / (float)screen_h);
-			const float panelWidth = 420.0f / (float)screen_w;
-			const float panelHeight = 0.112f;
-			GRAPHICS::DRAW_RECT(panelX + panelWidth * 0.5f, panelY + panelHeight * 0.5f, panelWidth, panelHeight, 10, 12, 16, 215, 0);
-			const std::string labels[5] = {
-				tr("VehicleMenu.StatTopSpeed", "Макс. скорость"),
-				tr("VehicleMenu.StatAcceleration", "Разгон"),
-				tr("VehicleMenu.StatBraking", "Торможение"),
-				tr("VehicleMenu.StatHandling", "Управляемость"),
-				tr("VehicleMenu.StatTraction", "Сцепление")
-			};
-			const float values[5] = {
-				estMaxSpeed * 3.6f,
-				acceleration,
-				braking,
-				get_model_handling_score(modelHash),
-				traction
-			};
-			for(int i = 0; i < 5; ++i){
-				std::string value = i == 0
-					? std::to_string((int)std::round(values[i])) + " км/ч"
-					: (i == 3 ? vehicle_compare_value(values[i], false) + "/100" : vehicle_compare_value(values[i], false));
-				draw_vehicle_compare_text(labels[i], panelX + 0.007f, panelY + 0.004f + i * 0.021f, 0.135f, 220, 224, 232, 255);
-				draw_vehicle_compare_text(value, panelX + panelWidth - 0.075f, panelY + 0.004f + i * 0.021f, 0.135f, 245, 245, 245, 255);
-			}
-		}
+		draw_vehicle_single_stats_widget(x, yBelowImage,
+			estMaxSpeed, acceleration, braking, get_model_handling_score(modelHash), traction);
 	}
-
 	if(comparisonActive){
 		float currentSpeed = VEHICLE::GET_VEHICLE_ESTIMATED_MAX_SPEED(currentVehicle);
 		float currentAcceleration = VEHICLE::GET_VEHICLE_ACCELERATION(currentVehicle);
