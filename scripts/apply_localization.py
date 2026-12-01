@@ -2631,6 +2631,37 @@ static void draw_vehicle_comparison_widget(float x, float yBelowImage,
 	// A different selected model replaces that stats card with the comparison layout.
 	if(is_vehicle_preview_enabled() && !comparisonActive){
 		draw_vehicle_stats_widget(modelHash, stats, boxX, boxY, boxWidth, boxHeight);
+		// Add exact numeric values below the original Rockstar-style stats card.
+		// This keeps the familiar photo/card layout while making all five agreed
+		// comparison metrics readable in the non-comparison state as well.
+		if(screen_w > 0 && screen_h > 0){
+			float panelX = x;
+			float panelY = yBelowImage + (150.0f / (float)screen_h);
+			const float panelWidth = 420.0f / (float)screen_w;
+			const float panelHeight = 0.112f;
+			GRAPHICS::DRAW_RECT(panelX + panelWidth * 0.5f, panelY + panelHeight * 0.5f, panelWidth, panelHeight, 10, 12, 16, 215, 0);
+			const std::string labels[5] = {
+				tr("VehicleMenu.StatTopSpeed", "Макс. скорость"),
+				tr("VehicleMenu.StatAcceleration", "Разгон"),
+				tr("VehicleMenu.StatBraking", "Торможение"),
+				tr("VehicleMenu.StatHandling", "Управляемость"),
+				tr("VehicleMenu.StatTraction", "Сцепление")
+			};
+			const float values[5] = {
+				estMaxSpeed * 3.6f,
+				acceleration,
+				braking,
+				get_model_steering_lock(modelHash),
+				traction
+			};
+			for(int i = 0; i < 5; ++i){
+				std::string value = i == 0
+					? std::to_string((int)std::round(values[i])) + " км/ч"
+					: (i == 3 ? vehicle_compare_value(values[i], false) + "°" : vehicle_compare_value(values[i], false));
+				draw_vehicle_compare_text(labels[i], panelX + 0.007f, panelY + 0.004f + i * 0.021f, 0.135f, 220, 224, 232, 255);
+				draw_vehicle_compare_text(value, panelX + panelWidth - 0.075f, panelY + 0.004f + i * 0.021f, 0.135f, 245, 245, 245, 255);
+			}
+		}
 	}
 
 	if(comparisonActive){
