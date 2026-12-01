@@ -5,16 +5,75 @@ from pathlib import Path
 TARGET_EXTS = {".yft", ".ytd", ".ydr", ".ydd", ".ybn"}
 
 def patch_reader(root):
-    source = root / "rpf_enhanced" / "rpf.py"
-    text = source.read_text(encoding="utf-8")
-    if "mmap.mmap(f.fileno()" in text: return
-    old_import = "import enum\nimport struct"
-    if old_import not in text: raise RuntimeError("Неизвестная версия RPF reader: блок импортов изменился.")
-    text = text.replace(old_import, "import enum\nimport mmap\nimport struct", 1)
-    old = '            with open(self.path, "rb") as f:\n                self._data = f.read()'
-    new = '            with open(self.path, "rb") as f:\n                self._data = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)'
-    if old not in text: raise RuntimeError("Не удалось включить mmap для больших архивов.")
-    source.write_text(text.replace(old, new, 1), encoding="utf-8")
+    # The upstream reader currently selects NG keys with Jenkins hashing.
+    # CodeWalker's GTA5Hash.CalculateHash actually uses the 256-byte PC_LUT
+    # extracted from magic.dat. Preserve that table and use the exact algorithm.
+    rpf_source = root / "rpf_enhanced" / "rpf.py"
+    rpf_text = rpf_source.read_text(encoding="utf-8")
+    rpf_text = rpf_text.replace("NG = 0x0FFFFFFE", "NG = 0x0FEFFFFF")
+    if "import mmap" not in rpf_text:
+        rpf_text = rpf_text.replace("import enum\\nimport struct", "import enum\\nimport mmap\\nimport struct", 1)
+    old_read = '            with open(self.path, "rb") as f:\\n                self._data = f.read()'
+    new_read = '            with open(self.path, "rb") as f:\\n                self._data = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)'
+    if old_read in rpf_text:
+        rpf_text = rpf_text.replace(old_read, new_read, 1)
+    if "mmap.mmap(f.fileno()" not in rpf_text:
+        raise RuntimeError("Не удалось включить mmap для больших архивов.")
+    rpf_source.write_text(rpf_text, encoding="utf-8")
+
+    keys_source = root / "rpf_enhanced" / "keys.py"
+    keys_text = keys_source.read_text(encoding="utf-8")
+    if "pc_lut: bytes" not in keys_text:
+        field = "    ng_decrypt_tables: list[list[list[list[int]]]]  # [17][16][256] of u32"
+        if field not in keys_text: raise RuntimeError("Не найдена структура GtaKeys для добавления PC_LUT.")
+        keys_text = keys_text.replace(field, field + "\\n    pc_lut: bytes", 1)
+        marker = "    tables_blob = inflated[_NG_KEYS_LEN:_NG_KEYS_LEN + _NG_TABLES_LEN]"
+        if marker not in keys_text: raise RuntimeError("Не найден участок извлечения NG-таблиц.")
+        keys_text = keys_text.replace(marker, marker + "\\n    pc_lut = inflated[_NG_KEYS_LEN + _NG_TABLES_LEN:_INFLATED_LEN - _AWC_LEN]", 1)
+        old_return = "    return GtaKeys(aes_key=aes_key, ng_keys=ng_keys, ng_decrypt_tables=tables)"
+        new_return = "    return GtaKeys(aes_key=aes_key, ng_keys=ng_keys, ng_decrypt_tables=tables, pc_lut=pc_lut)"
+        if old_return not in keys_text: raise RuntimeError("Не найден конструктор GtaKeys.")
+        keys_text = keys_text.replace(old_return, new_return, 1)
+        keys_source.write_text(keys_text, encoding="utf-8")
+
+    crypto_source = root / "rpf_enhanced" / "crypto.py"
+    crypto_text = crypto_source.read_text(encoding="utf-8")
+    if "def set_gta_hash_lut" not in crypto_text:
+        old_hash = '''def get_ng_key_index(name: str, length: int) -> int:
+    """Index into the 101-key table, matching `GTACrypto.GetNGKey`."""
+    h = _jenkins_lower(name)
+    return (h + length + 101 - 40) % 101
+'''
+        new_hash = '''_GTA_HASH_LUT = None
+
+
+def set_gta_hash_lut(lut: bytes) -> None:
+    global _GTA_HASH_LUT
+    _GTA_HASH_LUT = bytes(lut)
+
+
+def _gta5_hash(name: str) -> int:
+    if _GTA_HASH_LUT is None:
+        raise RuntimeError("CodeWalker GTA5Hash requires PC_LUT from magic.dat")
+    result = 0
+    for ch in name:
+        code = ord(ch)
+        if code >= len(_GTA_HASH_LUT):
+            raise ValueError(f"Unsupported non-byte archive name character: {ch!r}")
+        temp = (1025 * (_GTA_HASH_LUT[code] + result)) & 0xFFFFFFFF
+        result = ((temp >> 6) ^ temp) & 0xFFFFFFFF
+    nine = (9 * result) & 0xFFFFFFFF
+    return (32769 * ((nine >> 11) ^ nine)) & 0xFFFFFFFF
+
+
+def get_ng_key_index(name: str, length: int) -> int:
+    """Index into the 101-key table using CodeWalker's GTA5Hash.CalculateHash."""
+    h = _gta5_hash(name)
+    return (h + length + 101 - 40) % 101
+'''
+        if old_hash not in crypto_text: raise RuntimeError("Не найден исходный выбор NG-ключа.")
+        crypto_text = crypto_text.replace(old_hash, new_hash, 1)
+        crypto_source.write_text(crypto_text, encoding="utf-8")
 
 def main():
     ap = argparse.ArgumentParser()
@@ -27,6 +86,9 @@ def main():
     from rpf_enhanced.rpf import Archive, FileEntry, BinaryFileEntry
     print("Извлекаю ключи из GTA5_Enhanced.exe (один раз)...", flush=True)
     keys = GtaKeys.from_enhanced_exe(str(exe))
+    import rpf_enhanced.crypto as crypto
+    crypto.set_gta_hash_lut(keys.pc_lut)
+    print("NG key selector: CodeWalker GTA5Hash + PC_LUT", flush=True)
     with open(a.archives_csv, encoding="utf-8-sig", newline="") as f: rows = list(csv.DictReader(f))
     if not rows or "relative_path" not in rows[0]: raise SystemExit("В CSV не найдена колонка relative_path.")
     outpath, errpath = Path(a.output), Path(a.errors)
